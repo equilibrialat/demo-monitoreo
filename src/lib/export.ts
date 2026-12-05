@@ -2,7 +2,7 @@ import jsPDF from "jspdf";
 import autoTable, { type UserOptions } from "jspdf-autotable";
 import * as XLSX from "xlsx";
 
-export const BRAND_NAVY: [number, number, number] = [28, 42, 58]; // #1C2A3A
+export const BRAND_NAVY: [number, number, number] = [28, 42, 58]; // #134e4a
 export const BRAND_LIGHT: [number, number, number] = [243, 244, 246];
 
 export type PdfSection =

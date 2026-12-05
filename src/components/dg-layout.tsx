@@ -10,10 +10,10 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { BackButton } from "@/components/back-button";
 import { Fragment, useState } from "react";
 
-const NAVY = "#0f1f3d";
-const NAVY_HOVER = "#172b52";
-const NAVY_ACTIVE = "#1e3870";
-const ACCENT = "#1d9e75";
+const NAVY = "#134e4a";
+const NAVY_HOVER = "#115e59";
+const NAVY_ACTIVE = "#0f766e";
+const ACCENT = "#0d9488";
 
 type NavLink = { to: string; label: string; icon: React.ComponentType<{ className?: string }>; badge?: { text: string; color: "red" | "amber" } };
 

@@ -122,7 +122,7 @@ function EntidadesDirectorio() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Buscar entidad…"
-              className="w-full rounded-md border border-[#e0dfd8] bg-white py-1.5 pl-8 pr-2 text-xs text-[#1a1a18] outline-none focus:border-[#0f1f3d]"
+              className="w-full rounded-md border border-[#e0dfd8] bg-white py-1.5 pl-8 pr-2 text-xs text-[#1a1a18] outline-none focus:border-[#134e4a]"
             />
           </div>
         </div>

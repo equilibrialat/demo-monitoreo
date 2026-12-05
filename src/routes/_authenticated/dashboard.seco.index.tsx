@@ -232,7 +232,7 @@ const SEM_META: Record<Sem, SemMeta> = {
     bar: "",
     fill: "dg-fill-green",
     label: "En meta",
-    disco: "#1d9e75",
+    disco: "#0d9488",
     palabra: "Al día",
   },
   amarillo: {
@@ -387,7 +387,7 @@ function LeyendaSemaforo() {
   // forma ("Ejecución ≥ {alto}%") y el idioma. Ningún número vive en el texto.
   const filas = [
     {
-      color: "#1d9e75",
+      color: "#0d9488",
       sig: t("leyenda.fin.alDia.sig"),
       rango: t("leyenda.fin.alDia.rango", { alto: UMBRAL_FIN_VERDE }),
     },
@@ -445,7 +445,7 @@ function LeyendaFisica() {
   // Mismo trato que la leyenda financiera, con los umbrales del eje físico.
   const filas = [
     {
-      color: "#1d9e75",
+      color: "#0d9488",
       sig: t("leyenda.fis.alDia.sig"),
       rango: t("leyenda.fis.alDia.rango", { alto: UMBRAL_FIS_VERDE }),
     },
@@ -755,7 +755,7 @@ function GrupoDeck({
   return (
     <div>
       <div className="mb-1.5 flex flex-wrap items-baseline gap-2">
-        <span className="text-[13px] font-semibold text-[#0f1f3d]">{displayGrupo(label, t)}</span>
+        <span className="text-[13px] font-semibold text-[#134e4a]">{displayGrupo(label, t)}</span>
         <span className="text-[11px] text-[#a09f9a]">
           {t("deck.iniciativas", { count: filas.length })}
         </span>
@@ -1015,7 +1015,7 @@ function ResumenFoco({ etiqueta, d }: { etiqueta: string; d: ResumenFocoDatos })
             <div className="dg-kpi-label" style={{ marginBottom: 2 }}>
               {t("foco.resumen.titulo")}
             </div>
-            <div className="text-[13px] font-semibold leading-snug text-[#0f1f3d]">{etiqueta}</div>
+            <div className="text-[13px] font-semibold leading-snug text-[#134e4a]">{etiqueta}</div>
             <div className="mt-0.5 text-[11px] text-[#a09f9a]">
               {t("foco.resumen.meta", { count: d.conteo })}
             </div>
@@ -1517,7 +1517,7 @@ function VistaSeco() {
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <div className="dg-page-title">{t("cabecera.titulo")}</div>
             {corte?.periodo && (
-              <span className="inline-flex items-center rounded-full border border-[#e0dfd8] bg-[#f5f5f2] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0f1f3d]">
+              <span className="inline-flex items-center rounded-full border border-[#e0dfd8] bg-[#f5f5f2] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#134e4a]">
                 {t("cabecera.pillReporte", { periodo: corte.periodo })}
               </span>
             )}
@@ -1543,7 +1543,7 @@ function VistaSeco() {
           </div>
           <div className="dg-page-sub">{t("cabecera.subtitulo")}</div>
           {fechaCorteLarga && (
-            <div className="dg-page-sub font-medium text-[#0f1f3d]">
+            <div className="dg-page-sub font-medium text-[#134e4a]">
               {t("cabecera.corteFinanciero", { fecha: fechaCorteLarga })}
             </div>
           )}

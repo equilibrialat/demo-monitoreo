@@ -219,7 +219,7 @@ function Mecanismos() {
                 onClick={() => !dis && setFuente(op)}
                 disabled={dis}
                 className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
-                  activo ? "border-[#0f1f3d] bg-[#0f1f3d] text-white" : "border-[#e0dfd8] bg-white text-[#5f5e5a] hover:bg-[#f5f5f2]"
+                  activo ? "border-[#134e4a] bg-[#134e4a] text-white" : "border-[#e0dfd8] bg-white text-[#5f5e5a] hover:bg-[#f5f5f2]"
                 } ${dis ? "cursor-default opacity-80" : ""}`}
               >
                 {op}
@@ -266,7 +266,7 @@ function Mecanismos() {
                   )}
                   <td><span className={`pill ${PILL_ESTADO[r.estTec]}`}>{ESTADO_LABEL[r.estTec]}</span></td>
                   <td style={{ textAlign: "right" }}>
-                    <Link to="/dashboard/direccion/entidad/$entidadId" params={{ entidadId: r.id }} className="inline-flex items-center gap-1 text-[11px] text-[#0f1f3d] hover:underline">
+                    <Link to="/dashboard/direccion/entidad/$entidadId" params={{ entidadId: r.id }} className="inline-flex items-center gap-1 text-[11px] text-[#134e4a] hover:underline">
                       Ver detalle <ArrowRight className="h-3 w-3" />
                     </Link>
                   </td>

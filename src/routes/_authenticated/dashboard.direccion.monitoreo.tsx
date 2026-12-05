@@ -471,7 +471,7 @@ function EnviosTrimestre({
               aria-pressed={activo}
               title={ESTADO_ENVIO_AYUDA[e]}
               className="text-left bg-white rounded-[11px] px-3.5 py-2.5 transition-shadow hover:shadow-sm"
-              style={{ border: activo ? "1.5px solid #0f1f3d" : "1px solid #e0dfd8" }}
+              style={{ border: activo ? "1.5px solid #134e4a" : "1px solid #e0dfd8" }}
             >
               <span className={`pill ${ENVIO_PILL[e]}`}>{ESTADO_ENVIO_LABEL[e]}</span>
               <div className="flex gap-4 mt-2 text-[11px] text-[#5f5e5a]">

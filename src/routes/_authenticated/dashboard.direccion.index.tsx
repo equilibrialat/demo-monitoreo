@@ -372,7 +372,7 @@ function PanelDireccion() {
                       onClick={() => !dis && setFuente(op)}
                       disabled={dis}
                       className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
-                        activo ? "border-[#0f1f3d] bg-[#0f1f3d] text-white" : "border-[#e0dfd8] bg-white text-[#5f5e5a] hover:bg-[#f5f5f2]"
+                        activo ? "border-[#134e4a] bg-[#134e4a] text-white" : "border-[#e0dfd8] bg-white text-[#5f5e5a] hover:bg-[#f5f5f2]"
                       } ${dis ? "cursor-default opacity-80" : ""}`}
                     >
                       {op}
@@ -472,7 +472,7 @@ function PanelDireccion() {
         <div className="dg-panel"><div className="dg-panel-body">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {timeline.map((t) => (
-              <div key={t.periodo} className={`rounded-md border p-2.5 ${t.esActual ? "border-[#0f1f3d] bg-[#f5f7fb]" : "border-[#e0dfd8]"}`}>
+              <div key={t.periodo} className={`rounded-md border p-2.5 ${t.esActual ? "border-[#134e4a] bg-[#f5f7fb]" : "border-[#e0dfd8]"}`}>
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-[12px] font-medium">{t.label} {tlYear}</span>
                   {t.esActual && <span className="pill pill-blue text-[9px]">actual</span>}
@@ -507,7 +507,7 @@ function PanelDireccion() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Buscar entidad…"
-              className="w-full rounded-md border border-[#e0dfd8] bg-white py-1.5 pl-8 pr-2 text-xs text-[#1a1a18] outline-none focus:border-[#0f1f3d]"
+              className="w-full rounded-md border border-[#e0dfd8] bg-white py-1.5 pl-8 pr-2 text-xs text-[#1a1a18] outline-none focus:border-[#134e4a]"
             />
           </div>
         </div>

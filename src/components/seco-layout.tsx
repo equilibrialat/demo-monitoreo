@@ -18,9 +18,9 @@ import { useT } from "@/i18n/seco";
  * dentro de ②③ (S1 absorbió la vieja sección ⑤ #avance-fisico).
  */
 
-const NAVY = "#0f1f3d";
-const NAVY_HOVER = "#172b52";
-const ACCENT = "#1d9e75";
+const NAVY = "#134e4a";
+const NAVY_HOVER = "#115e59";
+const ACCENT = "#0d9488";
 
 // Constante de módulo: guarda la CLAVE, nunca el texto. `t()` se llama recién en
 // el punto de render (dentro de SecoLayout), jamás a nivel de módulo. El `as const`
