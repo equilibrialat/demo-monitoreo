@@ -3,5 +3,5 @@ import { MelIndicadoresProgramaPanel } from "@/components/indicadores-programa/m
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/indicadores-programa/anual")({
   component: () => <MelIndicadoresProgramaPanel tipo_periodo="anual" />,
-  head: () => ({ meta: [{ title: "Indicadores de Programa · anual — SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Indicadores de Programa · anual — Monitoreo demo" }] }),
 });

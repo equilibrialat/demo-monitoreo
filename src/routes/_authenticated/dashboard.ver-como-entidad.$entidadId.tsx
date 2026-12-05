@@ -21,7 +21,7 @@ import { C, FUENTE, INTER_LINKS } from "@/components/informes/estilo";
 export const Route = createFileRoute("/_authenticated/dashboard/ver-como-entidad/$entidadId")({
   component: LayoutLectura,
   head: () => ({
-    meta: [{ title: `${VER_COMO_TITULO} · SeCompetitivo` }],
+    meta: [{ title: `${VER_COMO_TITULO} · Monitoreo demo` }],
     links: INTER_LINKS,
   }),
 });

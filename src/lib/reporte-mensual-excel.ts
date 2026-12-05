@@ -328,7 +328,7 @@ export async function armarReporteMensualExcel(
 ): Promise<{ bytes: Uint8Array; entidad: string }> {
   const [{ datos, nombreArchivo }, ExcelJS] = await Promise.all([leerDatos(p), cargarExcelJS()]);
   const wb = new ExcelJS.Workbook();
-  wb.creator = "Plataforma SeCompetitivo";
+  wb.creator = "Plataforma de monitoreo";
   wb.created = new Date();
   hojaReporteMensual(wb, datos);
   const buffer = await wb.xlsx.writeBuffer();

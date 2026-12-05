@@ -74,7 +74,7 @@ import {
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/importar-cnm")({
   component: Page,
   head: () => ({
-    meta: [{ title: "Importar valorizaciones CNM — Entidad Implementadora · SeCompetitivo" }],
+    meta: [{ title: "Importar valorizaciones CNM — Entidad Implementadora · Monitoreo demo" }],
   }),
 });
 

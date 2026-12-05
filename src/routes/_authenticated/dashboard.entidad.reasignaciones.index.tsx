@@ -24,7 +24,7 @@ import { formatFechaNumerica } from "@/lib/fecha";
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/reasignaciones/")({
   component: Page,
-  head: () => ({ meta: [{ title: "Reasignaciones — Entidad · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Reasignaciones — Entidad · Monitoreo demo" }] }),
 });
 
 type EstadoReasignacion = Database["public"]["Enums"]["estado_reasignacion"];

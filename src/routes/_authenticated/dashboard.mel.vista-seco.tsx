@@ -45,7 +45,7 @@ import { formatFechaHora } from "@/lib/fecha";
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/vista-seco")({
   component: Page,
-  head: () => ({ meta: [{ title: "Edición Vista SECO · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Edición Vista SECO · Monitoreo demo" }] }),
 });
 
 // ── Tipos del contrato leído ────────────────────────────────────────────────

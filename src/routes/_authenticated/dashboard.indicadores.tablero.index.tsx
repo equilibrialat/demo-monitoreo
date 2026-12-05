@@ -19,7 +19,7 @@ import { colorAvance, type ColorAvance } from "@/lib/semaforo";
 
 export const Route = createFileRoute("/_authenticated/dashboard/indicadores/tablero/")({
   component: Page,
-  head: () => ({ meta: [{ title: "Tablero de Control · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Tablero de Control · Monitoreo demo" }] }),
 });
 
 type Nivel = "impacto" | "resultado" | "producto";

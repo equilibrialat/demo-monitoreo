@@ -30,7 +30,7 @@ import { fmtValorIndicador } from "@/lib/indicadores-dashboards";
 
 export const Route = createFileRoute("/_authenticated/dashboard/indicadores/leyenda")({
   component: Page,
-  head: () => ({ meta: [{ title: "Leyenda de reporte · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Leyenda de reporte · Monitoreo demo" }] }),
 });
 
 type Nivel = "impacto" | "resultado" | "producto";
@@ -49,7 +49,7 @@ type Row = {
 
 // Roles que pueden ser responsables de reporte de indicadores de programa.
 const ROLES: { value: string; label: string }[] = [
-  { value: "responsable_mel", label: "MEL (Helvetas)" },
+  { value: "responsable_mel", label: "MEL (programa)" },
   { value: "asesora_politicas_publicas", label: "Asesora de Políticas Públicas (Mec. A)" },
   { value: "coordinador_cadenas_valor", label: "Coordinador de Cadenas de Valor (Mec. B)" },
   { value: "gestor_mecanismo_a", label: "Coordinador de Mecanismo A" },
@@ -97,7 +97,7 @@ function Page() {
   if (!usuario || usuario.perfil === "entidad_implementadora") {
     return (
       <div className="p-6 text-sm text-muted-foreground">
-        La leyenda de reporte es una vista interna del equipo SeCompetitivo.
+        La leyenda de reporte es una vista interna del equipo del programa.
       </div>
     );
   }

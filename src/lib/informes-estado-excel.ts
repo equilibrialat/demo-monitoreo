@@ -876,7 +876,7 @@ export async function escribirEstadoInformes(
   const cols = columnasInforme(d.q, d.anio, d.filas);
   const ents = armarEntidades(d, cols);
   const wb = new ExcelJS.Workbook();
-  wb.creator = "Plataforma SeCompetitivo";
+  wb.creator = "Plataforma de monitoreo";
   wb.created = d.corte;
   hojaDetalle(wb, d, cols, ents);
   hojaEstadoPorEntidad(wb, d, cols, ents);

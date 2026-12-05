@@ -1113,7 +1113,7 @@ export async function modeloInformeFinancieroTrimestral(p: ParamsInforme): Promi
     titulo,
     `TRIMESTRE: ${trimestre.largo} (${p.periodo})`,
     lineaEntidad,
-    `Generado por la plataforma SeCompetitivo el ${fechaHoyLima()}`,
+    `Generado por la plataforma de monitoreo el ${fechaHoyLima()}`,
   ];
 
   // Detalles por partida (mismas vistas y columnas del botón del trimestral).

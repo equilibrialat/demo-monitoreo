@@ -31,7 +31,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/dashboard/indicadores/proyectos")({
   component: Page,
-  head: () => ({ meta: [{ title: "Resultados de Iniciativas y Proyectos · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Resultados de Iniciativas y Proyectos · Monitoreo demo" }] }),
 });
 
 type VistaRow = {

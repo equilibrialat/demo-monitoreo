@@ -5,7 +5,7 @@ export const Route = createFileRoute(
   "/_authenticated/dashboard/administracion/conciliacion-bancaria",
 )({
   component: ConciliacionBancariaLector,
-  head: () => ({ meta: [{ title: "Conciliación bancaria — Administración · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Conciliación bancaria — Administración · Monitoreo demo" }] }),
 });
 
 // Reusa la lista de entidades; al elegir una, aterriza directo en la pestaña

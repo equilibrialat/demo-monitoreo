@@ -68,7 +68,7 @@ export const Route = createFileRoute(
   "/_authenticated/dashboard/entidad/contratos-nuevo",
 )({
   component: Page,
-  head: () => ({ meta: [{ title: "Registrar contrato / acuerdo · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Registrar contrato / acuerdo · Monitoreo demo" }] }),
   // El contrato del Mec B nace de un TDR aprobado: `?tdr=<uuid>` trae el TDR de
   // origen y prellena el formulario. Mismo precedente de lectura de search que
   // dashboard.entidad.reasignaciones.nueva.tsx:21.

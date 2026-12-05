@@ -6,7 +6,7 @@ import { TdrBandeja } from "@/components/tdr-bandeja";
 // hacer: es una ruta más de dashboard.direccion.*.
 export const Route = createFileRoute("/_authenticated/dashboard/direccion/tdr")({
   component: Page,
-  head: () => ({ meta: [{ title: "Aprobación de TDR · Dirección General · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Aprobación de TDR · Dirección General · Monitoreo demo" }] }),
 });
 
 function Page() {

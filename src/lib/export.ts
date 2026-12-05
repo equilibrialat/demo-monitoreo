@@ -45,7 +45,7 @@ export function generatePdf(opts: PdfDocOptions): jsPDF {
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(13);
-  doc.text("SeCompetitivo Fase III", margin, 28);
+  doc.text("Programa (demo)", margin, 28);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
   doc.text(opts.title, margin, 46);
@@ -129,7 +129,7 @@ export function generatePdf(opts: PdfDocOptions): jsPDF {
     doc.setPage(i);
     doc.setFontSize(8);
     doc.setTextColor(120, 120, 120);
-    const foot = opts.footer ?? `Generado por la Plataforma SeCompetitivo · ${fmtNow()}`;
+    const foot = opts.footer ?? `Generado por la Plataforma de monitoreo · ${fmtNow()}`;
     doc.text(foot, margin, pageH - 18);
     doc.text(`Página ${i} de ${total}`, pageW - margin, pageH - 18, { align: "right" });
   }

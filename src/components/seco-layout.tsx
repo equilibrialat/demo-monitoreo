@@ -53,7 +53,7 @@ export function SecoLayout() {
     <>
       <div className="seco-brand">
         <div className="lbl">{t("layout.marca.vista")}</div>
-        <div className="nm">SeCompetitivo</div>
+        <div className="nm">Monitoreo demo</div>
         <div className="fs">{t("layout.marca.fase")}</div>
       </div>
       <div className="seco-profile">
@@ -191,7 +191,7 @@ export function SecoLayout() {
               </SheetContent>
             </Sheet>
             <div className="seco-bc min-w-0 truncate">
-              <span className="hidden sm:inline">SeCompetitivo</span>
+              <span className="hidden sm:inline">Monitoreo demo</span>
               <span className="hidden sm:inline" style={{ color: "#a09f9a", fontSize: 11 }}>
                 ›
               </span>

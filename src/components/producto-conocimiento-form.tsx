@@ -34,7 +34,7 @@ export const PC_CONTRIBUCIONES = [
   "Política pública", "Fortalecimiento de capacidades", "Otros",
 ] as const;
 export const PC_CANALES = [
-  "Página web institucional", "Página web de SeCompetitivo", "Repositorio institucional",
+  "Página web institucional", "Página web del programa", "Repositorio institucional",
   "Evento o seminario", "Publicación impresa", "Redes sociales", "Otro",
 ] as const;
 

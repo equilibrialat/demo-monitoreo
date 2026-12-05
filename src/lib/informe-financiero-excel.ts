@@ -341,7 +341,7 @@ function escribirHoja(wb: ExcelJSTipos.Workbook, m: HojaModelo): Hoja {
 export async function escribirLibro(hojas: HojaModelo[]): Promise<Uint8Array> {
   const ExcelJS = await cargarExcelJS();
   const wb = new ExcelJS.Workbook();
-  wb.creator = "Plataforma SeCompetitivo";
+  wb.creator = "Plataforma de monitoreo";
   wb.created = new Date();
   for (const h of hojas) escribirHoja(wb, h);
   const buffer = await wb.xlsx.writeBuffer();

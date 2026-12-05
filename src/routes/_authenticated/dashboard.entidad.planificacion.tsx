@@ -30,7 +30,7 @@ import {
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/planificacion")({
   component: Page,
-  head: () => ({ meta: [{ title: "Planificación — Entidad Implementadora · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Planificación — Entidad Implementadora · Monitoreo demo" }] }),
 });
 
 type Resultado = { id: string; codigo: string; descripcion: string };

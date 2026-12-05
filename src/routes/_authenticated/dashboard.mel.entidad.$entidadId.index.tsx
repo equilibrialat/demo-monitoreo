@@ -4,7 +4,7 @@ import { PlanificacionView } from "./dashboard.entidad.planificacion";
 export const Route = createFileRoute("/_authenticated/dashboard/mel/entidad/$entidadId/")({
   component: Page,
   head: () => ({
-    meta: [{ title: "Planificación (lectura) — MEL · SeCompetitivo" }],
+    meta: [{ title: "Planificación (lectura) — MEL · Monitoreo demo" }],
   }),
 });
 

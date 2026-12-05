@@ -3,5 +3,5 @@ import { MelImportadorTramas } from "@/components/indicadores-programa/mel-impor
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/indicadores-programa/tramas")({
   component: () => <MelImportadorTramas />,
-  head: () => ({ meta: [{ title: "Cargar trama · MEL — SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Cargar trama · MEL — Monitoreo demo" }] }),
 });

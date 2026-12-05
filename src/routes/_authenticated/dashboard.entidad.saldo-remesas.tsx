@@ -14,7 +14,7 @@ import {
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/saldo-remesas")({
   component: SaldoRemesasEntidadPage,
-  head: () => ({ meta: [{ title: "Estado de desembolsos — Entidad Implementadora · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Estado de desembolsos — Entidad Implementadora · Monitoreo demo" }] }),
 });
 
 type SaldoRemesaRow = {
@@ -153,7 +153,7 @@ export function SaldoRemesasEntidadPage() {
           <div>
             <h1 className="text-2xl font-semibold tracking-tight">Estado de desembolsos</h1>
             <p className="text-sm text-muted-foreground">
-              Saldo pendiente por rendir y detalle de remesas recibidas de HELVETAS.
+              Saldo pendiente por rendir y detalle de remesas recibidas del programa.
             </p>
           </div>
           <div className="w-72">
@@ -193,7 +193,7 @@ export function SaldoRemesasEntidadPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              Recibido de HELVETAS
+              Recibido del programa
             </CardTitle>
           </CardHeader>
           <CardContent>

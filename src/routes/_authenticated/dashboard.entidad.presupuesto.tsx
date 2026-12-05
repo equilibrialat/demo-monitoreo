@@ -17,7 +17,7 @@ import { topePctFinanciero, fmtMontoExcedente } from "@/lib/excedente-financiero
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/presupuesto")({
   component: Page,
-  head: () => ({ meta: [{ title: "Presupuesto — Entidad Implementadora · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Presupuesto — Entidad Implementadora · Monitoreo demo" }] }),
 });
 
 function fmtUSD(n: number) {

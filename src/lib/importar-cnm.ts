@@ -325,7 +325,7 @@ function instruccionesCnm(mecanismo: MecanismoCnm, tipos: TipoCnmPlantilla[]): V
   const tipo = rotuloTipo(mecanismo);
 
   t(
-    `Importar valorizaciones de contrapartida no monetaria (CNM) a la plataforma SeCompetitivo (Mecanismo ${mecanismo})`,
+    `Importar valorizaciones de contrapartida no monetaria (CNM) a la plataforma de monitoreo (Mecanismo ${mecanismo})`,
     `Llena la hoja "${HOJA_CNM}": una fila por valorización, desde la fila 2. No cambies los encabezados ni el orden de las columnas.`,
     "La hoja trae ejemplos ficticios en las primeras filas. Las filas cuya Descripción empieza con EJEMPLO no se cargan aunque no las borres.",
   );

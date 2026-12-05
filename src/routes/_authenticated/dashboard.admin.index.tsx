@@ -4,7 +4,7 @@ import { Users, Building2, UserCog, HardDrive, ScrollText, Settings, ShieldAlert
 
 export const Route = createFileRoute("/_authenticated/dashboard/admin/")({
   component: Page,
-  head: () => ({ meta: [{ title: "Panel Admin · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Panel Admin · Monitoreo demo" }] }),
 });
 
 const TILES = [
@@ -31,7 +31,7 @@ function Page() {
       </div>
       <div>
         <h1 className="text-2xl font-bold text-foreground">Panel de Administración</h1>
-        <p className="text-sm text-muted-foreground">Gestión integral de la plataforma SeCompetitivo</p>
+        <p className="text-sm text-muted-foreground">Gestión integral de la plataforma de monitoreo</p>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {TILES.map((t) => (

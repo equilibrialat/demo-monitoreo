@@ -51,7 +51,7 @@ const CSS_IMPRESION = `
     size: A4 landscape;
     margin: 12mm;
     @bottom-center {
-      content: "SeCompetitivo · Reporte de encuesta · Hoja " counter(page) " de " counter(pages);
+      content: "Monitoreo demo · Reporte de encuesta · Hoja " counter(page) " de " counter(pages);
       font-family: system-ui, sans-serif;
       font-size: 8pt;
       color: #666;
@@ -181,7 +181,7 @@ export function ReporteEncuesta({ id }: { id: string }) {
               {encuesta.cerrada_at && ` · cerrada el ${formatFechaHora(encuesta.cerrada_at)}`}
             </p>
             <p className="hidden text-sm text-muted-foreground print:block">
-              SeCompetitivo · Generado el {generadoEn}
+              Monitoreo demo · Generado el {generadoEn}
               {incluirDemo && " · Incluye entidades de prueba"}
             </p>
           </div>

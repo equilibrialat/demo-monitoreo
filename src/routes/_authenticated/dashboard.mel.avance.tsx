@@ -24,7 +24,7 @@ export const Route = createFileRoute(
     const m = search.mec;
     return m === "A" || m === "B" ? { mec: m } : {};
   },
-  head: () => ({ meta: [{ title: "Avance de ejecución — MEL · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Avance de ejecución — MEL · Monitoreo demo" }] }),
 });
 
 /**

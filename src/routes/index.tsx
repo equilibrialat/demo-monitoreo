@@ -3,19 +3,18 @@ import { useAuth } from "@/lib/auth-context";
 import { PERFIL_DASHBOARD } from "@/lib/perfiles";
 import { AuthStatus } from "@/components/auth-status";
 import { ArrowRight, BarChart3, ClipboardCheck, Bell, Wallet } from "lucide-react";
-import logosBanner from "@/assets/logos-helvetas-seco-secompetitivo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "SeCompetitivo Fase III — Plataforma de gestión" },
+      { title: "DEMO · Plataforma de monitoreo (datos ficticios)" },
       {
         name: "description",
         content:
-          "Plataforma de planificación, seguimiento físico-financiero y reportería del programa SeCompetitivo Fase III, financiado por Helvetas Perú.",
+          "Versión de demostración de una plataforma de planificación, seguimiento físico-financiero y reportería. Todos los datos son ficticios.",
       },
-      { property: "og:title", content: "SeCompetitivo Fase III" },
+      { property: "og:title", content: "DEMO · Plataforma de monitoreo" },
       {
         property: "og:description",
         content:
@@ -40,7 +39,7 @@ function Index() {
   return <Landing />;
 }
 
-const PERU_RED = "#D91A21";
+const PERU_RED = "#0f766e";
 
 function TriangleMark({ className = "" }: { className?: string }) {
   return (
@@ -69,8 +68,8 @@ function Landing() {
           <div className="flex items-center gap-3">
             <TriangleMark className="w-7 h-7" />
             <span className="text-base sm:text-lg font-extrabold tracking-tight uppercase">
-              SeCompetitivo{" "}
-              <span className="font-normal text-slate-400">III</span>
+              Plataforma de monitoreo{" "}
+              <span className="font-normal text-slate-400">demo</span>
             </span>
           </div>
           <Link
@@ -106,18 +105,17 @@ function Landing() {
                 className="inline-block px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white"
                 style={{ backgroundColor: PERU_RED }}
               >
-                Fase III
+                Demo · datos ficticios
               </span>
               <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight">
-                Gestión estratégica para la{" "}
-                <span style={{ color: PERU_RED }}>competitividad</span>{" "}
-                nacional.
+                Monitoreo, evaluación y aprendizaje{" "}
+                <span style={{ color: PERU_RED }}>en un solo lugar</span>.
               </h1>
               <p className="mt-6 text-base sm:text-xl text-slate-600 leading-relaxed max-w-2xl">
                 Plataforma integral de planificación, seguimiento físico y
                 financiero, tesorería y reportería para las entidades del
-                programa SeCompetitivo — con trazabilidad y validación por
-                niveles.
+                programa, con trazabilidad y validación por niveles. Esta es una
+                versión de demostración: entidades, personas y montos son ficticios.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
@@ -174,22 +172,6 @@ function Landing() {
           </div>
         </section>
 
-        {/* Banda de financiadores */}
-        <section className="border-b border-slate-100">
-          <div className="mx-auto max-w-7xl px-6 py-12">
-            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400 text-center mb-6">
-              Con el respaldo de
-            </p>
-            <div className="flex justify-center">
-              <img
-                src={logosBanner.url}
-                alt="SeCompetitivo · Embajada de Suiza en el Perú · SECO · Helvetas Perú"
-                className="w-full max-w-4xl h-auto"
-                loading="lazy"
-              />
-            </div>
-          </div>
-        </section>
       </main>
 
       {/* Footer */}
@@ -210,7 +192,7 @@ function Landing() {
                 Equilibria
               </a>{" "}
               <span className="text-slate-500">
-                — aceleradora de impacto · para Helvetas Perú
+                — aceleradora de impacto
               </span>
             </p>
             <span className="text-slate-600 mt-1">

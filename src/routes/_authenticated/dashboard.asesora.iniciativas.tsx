@@ -11,7 +11,7 @@ import { semaforoDesdePct, SEMAFORO_DOT, SEMAFORO_LABEL, SEMAFORO_TEXT, type Sem
 
 export const Route = createFileRoute("/_authenticated/dashboard/asesora/iniciativas")({
   component: Page,
-  head: () => ({ meta: [{ title: "Iniciativas — Asesora · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Iniciativas — Asesora · Monitoreo demo" }] }),
 });
 
 /**

@@ -24,7 +24,7 @@ import { ArrowLeft, Save, Send } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/dashboard/indicadores/reportar")({
   component: Page,
-  head: () => ({ meta: [{ title: "Reportar indicadores · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Reportar indicadores · Monitoreo demo" }] }),
 });
 
 type TipoPeriodo = "trimestral" | "semestral" | "anual";

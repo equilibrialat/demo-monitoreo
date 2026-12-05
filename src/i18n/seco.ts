@@ -41,7 +41,7 @@ export const ES = {
   // entran por placeholder y nunca viajan literales dentro de la cadena.
   "cabecera.pillReporte": "Reporte {periodo}",
   "cabecera.subtitulo":
-    "SeCompetitivo Fase III · Mecanismos A y B · cifras marco en francos suizos (CHF) · ejecución en dólares (USD)",
+    "Programa (demo) · Mecanismos A y B · cifras marco en francos suizos (CHF) · ejecución en dólares (USD)",
   "cabecera.corteFinanciero": "Cifras financieras: acumulado del programa · al {fecha}",
   "cabecera.cargando": "Cargando cifras del programa…",
   "cabecera.vacio":
@@ -182,7 +182,7 @@ export const ES = {
   "consolidacion.pendiente": "Ejecución pendiente de carga.",
   // S6·2b · layout (seco-layout.tsx)
   "layout.marca.vista": "Vista SECO",
-  "layout.marca.fase": "Fase III · HELVETAS / SECO",
+  "layout.marca.fase": "Versión de demostración",
   "layout.perfil.nombreFallback": "Usuario SECO",
   "layout.perfil.soloLectura": "Solo lectura",
   "layout.nav.seccion": "Reporte del programa",
@@ -206,7 +206,7 @@ export const EN: Partial<Record<ClaveI18n, string>> = {
   // Período y fecha de corte siguen entrando por placeholder, igual que en ES.
   "cabecera.pillReporte": "Report {periodo}",
   "cabecera.subtitulo":
-    "SeCompetitivo Phase III · Mechanisms A and B · framework figures in Swiss francs (CHF) · execution in US dollars (USD)",
+    "Programme (demo) · Mechanisms A and B · framework figures in Swiss francs (CHF) · execution in US dollars (USD)",
   "cabecera.corteFinanciero": "Financial figures: programme cumulative · as at {fecha}",
   "cabecera.cargando": "Loading programme figures…",
   "cabecera.vacio":
@@ -318,7 +318,7 @@ export const EN: Partial<Record<ClaveI18n, string>> = {
   "consolidacion.pendiente": "Execution pending upload.",
   // S6·2b · layout (seco-layout.tsx)
   "layout.marca.vista": "SECO View",
-  "layout.marca.fase": "Phase III · HELVETAS / SECO",
+  "layout.marca.fase": "Demo version",
   "layout.perfil.nombreFallback": "SECO User",
   "layout.perfil.soloLectura": "Read only",
   "layout.nav.seccion": "Programme Report",

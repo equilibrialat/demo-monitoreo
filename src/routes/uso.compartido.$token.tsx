@@ -49,7 +49,7 @@ export const Route = createFileRoute("/uso/compartido/$token")({
   component: VistaPublica,
   head: () => ({
     meta: [
-      { title: "Uso de la plataforma · SeCompetitivo" },
+      { title: "Uso de la plataforma · Monitoreo demo" },
       { name: "robots", content: "noindex, nofollow" },
       // Que el token de la URL no viaje en el Referer a otros sitios.
       { name: "referrer", content: "no-referrer" },
@@ -124,7 +124,7 @@ function VistaUsoPublica({ token }: { token: string }) {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h1 className="text-2xl font-bold">
-                Uso de la plataforma SeCompetitivo
+                Uso de la plataforma de monitoreo
                 <span className="font-normal text-muted-foreground"> · Vista de solo lectura</span>
               </h1>
               <p className="text-sm text-muted-foreground print:hidden">

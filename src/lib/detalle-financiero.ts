@@ -583,11 +583,11 @@ const GUIA: Record<string, EntradaGuia> = {
   motivo: () => ["Motivo de la exoneración de IGV, si la hay.", REGISTRADO],
   total: ({ L }) => ["Monto total del comprobante en soles, con IGV.", `${L.subS} + ${L.igv}.`],
   remesa: () => [
-    "Remesa de HELVETAS que financia el comprobante.",
+    "Remesa del programa que financia el comprobante.",
     "Elegida al registrar el comprobante.",
   ],
   tcr: () => [
-    "Tipo de cambio de la remesa (soles por dólar). Es el que usa HELVETAS para llevar el gasto a dólares.",
+    "Tipo de cambio de la remesa (soles por dólar). Es el que usa el programa para llevar el gasto a dólares.",
     "Dato de la remesa. Tres decimales.",
   ],
   subTcr: ({ L }) => [

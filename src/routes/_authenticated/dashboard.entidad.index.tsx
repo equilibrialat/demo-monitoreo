@@ -21,7 +21,7 @@ import {
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/")({
   component: InicioEntidad,
-  head: () => ({ meta: [{ title: "Inicio — Entidad Implementadora · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Inicio — Entidad Implementadora · Monitoreo demo" }] }),
 });
 
 export function fmtUSD(n: number | null | undefined) {

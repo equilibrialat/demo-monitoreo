@@ -3,5 +3,5 @@ import { MelConectoresPage } from "@/components/indicadores-programa/mel-conecto
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/indicadores-programa/conectores")({
   component: () => <MelConectoresPage />,
-  head: () => ({ meta: [{ title: "Conectores · MEL — SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Conectores · MEL — Monitoreo demo" }] }),
 });

@@ -83,7 +83,7 @@ const CSS_IMPRESION = `
     size: A4 landscape;
     margin: 12mm;
     @bottom-center {
-      content: "SeCompetitivo · Uso de la plataforma · Hoja " counter(page) " de " counter(pages);
+      content: "Monitoreo demo · Uso de la plataforma · Hoja " counter(page) " de " counter(pages);
       font-family: system-ui, sans-serif;
       font-size: 8pt;
       color: #666;

@@ -26,5 +26,5 @@ function ResultadoAdicionalesGuard() {
 // (RLS) + el gate blando por perfil dentro del panel.
 export const Route = createFileRoute("/_authenticated/dashboard/indicadores/resultado-adicionales")({
   component: ResultadoAdicionalesGuard,
-  head: () => ({ meta: [{ title: "Indicadores de resultado (adicionales) — SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Indicadores de resultado (adicionales) — Monitoreo demo" }] }),
 });

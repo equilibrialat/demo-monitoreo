@@ -24,7 +24,7 @@ import { IndicadoresProgramaKpiCard } from "@/components/indicadores-programa/kp
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/")({
   component: Page,
-  head: () => ({ meta: [{ title: "Panel MEL — SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Panel MEL — Monitoreo demo" }] }),
 });
 
 function Page() {
@@ -119,7 +119,7 @@ function Page() {
       <AvisoReasignacionesMel />
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Panel de control — Programa SeCompetitivo</h1>
+          <h1 className="text-2xl font-bold text-foreground">Panel de control — Programa Monitoreo demo</h1>
           <p className="text-sm text-muted-foreground">
             Visión consolidada · Mec. A ({mecA.length}) + Mec. B ({mecB.length}) · {etiquetaTrim(q)}
           </p>
@@ -161,7 +161,7 @@ function Page() {
             label="Generar informe PDF"
             build={() => ({
               title: `Informe consolidado · ${q}`,
-              subtitle: "Programa SeCompetitivo Fase III",
+              subtitle: "Programa Programa (demo)",
               orientation: "landscape",
               meta: [
                 { label: "Entidades", value: `${rows.length} (${mecA.length} Mec.A · ${mecB.length} Mec.B)` },

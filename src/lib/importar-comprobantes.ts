@@ -641,7 +641,7 @@ function filasInstruccionesB(
   const vacia = () => filas.push([]);
 
   t(
-    "Importar comprobantes a la plataforma SeCompetitivo (Mecanismo B)",
+    "Importar comprobantes a la plataforma de monitoreo (Mecanismo B)",
     "Llena cada partida en su hoja: SECO (cofinanciamiento SECO) y Contrapartida monetaria. La contrapartida no monetaria NO va en este archivo: se registra en su formulario de valorización.",
   );
   vacia();

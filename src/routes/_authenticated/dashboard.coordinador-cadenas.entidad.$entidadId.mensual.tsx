@@ -6,7 +6,7 @@ export const Route = createFileRoute(
 )({
   component: Page,
   head: () => ({
-    meta: [{ title: "Reporte mensual (lectura) — Coordinación de cadenas · SeCompetitivo" }],
+    meta: [{ title: "Reporte mensual (lectura) — Coordinación de cadenas · Monitoreo demo" }],
   }),
 });
 

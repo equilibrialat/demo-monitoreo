@@ -5,7 +5,7 @@ export const Route = createFileRoute(
   "/_authenticated/dashboard/administracion/entidad/$entidadId",
 )({
   component: LayoutAdministracionEntidad,
-  head: () => ({ meta: [{ title: "Entidad (lectura) — Administración · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Entidad (lectura) — Administración · Monitoreo demo" }] }),
 });
 
 // Ruta padre = layout: renderiza el shell (encabezado + pestañas + banner de

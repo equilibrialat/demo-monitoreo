@@ -85,7 +85,7 @@ export const Route = createFileRoute(
 )({
   component: Page,
   head: () => ({
-    meta: [{ title: "Importar comprobantes — Entidad Implementadora · SeCompetitivo" }],
+    meta: [{ title: "Importar comprobantes — Entidad Implementadora · Monitoreo demo" }],
   }),
 });
 

@@ -112,8 +112,8 @@ export function DireccionGeneralLayout() {
     <>
       <div className="dg-brand">
         <div className="lbl">Plataforma</div>
-        <div className="nm">SeCompetitivo</div>
-        <div className="fs">Fase III · HELVETAS / SECO</div>
+        <div className="nm">Monitoreo demo</div>
+        <div className="fs">Versión de demostración</div>
       </div>
       <div className="dg-profile">
         <div className="dg-pill">
@@ -306,7 +306,7 @@ export function DireccionGeneralLayout() {
             </Sheet>
             <BackButton />
             <div className="dg-bc min-w-0 truncate">
-              <span className="hidden sm:inline">SeCompetitivo</span>
+              <span className="hidden sm:inline">Monitoreo demo</span>
               <span className="hidden sm:inline" style={{ color: "#a09f9a", fontSize: 11 }}>›</span>
               <span className="cur truncate">{title}</span>
             </div>

@@ -13,7 +13,7 @@ import { semaforoDesdePct, promedioPct, SEMAFORO_TEXT, SEMAFORO_LABEL } from "@/
 
 export const Route = createFileRoute("/_authenticated/dashboard/direccion/")({
   component: PanelDireccion,
-  head: () => ({ meta: [{ title: "Panel de dirección — SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Panel de dirección — Monitoreo demo" }] }),
 });
 
 const COLOR_EJEC = "#4F9D69";

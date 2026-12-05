@@ -17,7 +17,7 @@ import { formatFechaNumerica } from "@/lib/fecha";
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/anual")({
   component: AnualEntidadPage,
-  head: () => ({ meta: [{ title: "Informe anual (Anexo 10) — SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Informe anual (Anexo 10) — Monitoreo demo" }] }),
 });
 
 type Estado = "no_iniciado" | "en_progreso" | "enviado" | "en_revision" | "observado" | "aprobado";

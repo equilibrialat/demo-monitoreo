@@ -663,7 +663,7 @@ export function AppSidebar({
   // aprobación o aprobación final).
   const { data: informesEspera = 0 } = useInformesEsperaCount(tieneInformes(usuario.perfil));
   const orgLabel = PERFILES_INTERNOS.includes(usuario.perfil)
-    ? "Equipo SeCompetitivo"
+    ? "Equipo del programa"
     : (entidadNombre ?? "Entidad implementadora");
 
   return (
@@ -671,11 +671,11 @@ export function AppSidebar({
       <SidebarHeader className="border-b border-sidebar-border px-3 py-4">
         {!collapsed ? (
           <div className="flex flex-col leading-tight">
-            <span className="text-base font-semibold text-sidebar-foreground">SeCompetitivo</span>
+            <span className="text-base font-semibold text-sidebar-foreground">Monitoreo demo</span>
             <span className="text-[10px] uppercase tracking-wider text-sidebar-foreground/60">
               {enLectura
                 ? `${entidadLectura.nombre} · Mec ${entidadLectura.mecanismo}`
-                : "Fase III · HELVETAS / SECO"}
+                : "Versión de demostración"}
             </span>
           </div>
         ) : (

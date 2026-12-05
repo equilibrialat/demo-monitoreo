@@ -55,7 +55,7 @@ import { colorAvance, type ColorAvance } from "@/lib/semaforo";
 
 export const Route = createFileRoute("/_authenticated/dashboard/indicadores/tablero/$codigo")({
   component: Page,
-  head: () => ({ meta: [{ title: "Dashboard de indicador · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Dashboard de indicador · Monitoreo demo" }] }),
 });
 
 type CatRow = {

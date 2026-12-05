@@ -14,7 +14,7 @@ import { Network, LayoutDashboard, LineChart, Activity, GraduationCap, BookOpenT
 
 export const Route = createFileRoute("/_authenticated/dashboard/indicadores/")({
   component: Page,
-  head: () => ({ meta: [{ title: "Tablero de Indicadores · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Tablero de Indicadores · Monitoreo demo" }] }),
 });
 
 type Seccion = {
@@ -86,7 +86,7 @@ function Page() {
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-2 sm:p-4">
       <header className="space-y-2 text-center">
-        <h1 className="text-2xl font-semibold">Tablero de Indicadores del Programa SeCompetitivo</h1>
+        <h1 className="text-2xl font-semibold">Tablero de Indicadores del Programa Monitoreo demo</h1>
         <p className="mx-auto max-w-3xl text-sm text-muted-foreground">
           Herramienta de gestión estratégica para monitorear el avance en el cumplimiento de los
           indicadores del marco lógico del Programa, así como las metas físicas y financieras de los

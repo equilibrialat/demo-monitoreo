@@ -48,7 +48,7 @@ export const Route = createFileRoute(
   "/_authenticated/dashboard/indicadores/fisico-financiero",
 )({
   component: Page,
-  head: () => ({ meta: [{ title: "Progreso Físico-Financiero · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Progreso Físico-Financiero · Monitoreo demo" }] }),
 });
 
 type Mecanismo = "A" | "B";

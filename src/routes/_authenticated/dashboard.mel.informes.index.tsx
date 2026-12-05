@@ -7,7 +7,7 @@ import { INTER_LINKS } from "@/components/informes/estilo";
 export const Route = createFileRoute("/_authenticated/dashboard/mel/informes/")({
   component: () => <PaginaInformes base="/dashboard/mel/informes" />,
   head: () => ({
-    meta: [{ title: "Informes — MEL · SeCompetitivo" }],
+    meta: [{ title: "Informes — MEL · Monitoreo demo" }],
     links: INTER_LINKS,
   }),
 });

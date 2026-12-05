@@ -1460,7 +1460,7 @@ export async function armarInformeTrimestralTecnico(
 ): Promise<{ bytes: Uint8Array; entidad: string }> {
   const [d, ExcelJS] = await Promise.all([leerDatos(p), cargarExcelJS()]);
   const wb = new ExcelJS.Workbook();
-  wb.creator = "Plataforma SeCompetitivo";
+  wb.creator = "Plataforma de monitoreo";
   wb.created = new Date();
   hojaInforme(wb, d);
   hojaProductos(wb, d);

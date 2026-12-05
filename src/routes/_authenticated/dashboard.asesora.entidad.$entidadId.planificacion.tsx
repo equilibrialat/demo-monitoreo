@@ -3,7 +3,7 @@ import { PlanificacionView } from "./dashboard.entidad.planificacion";
 
 export const Route = createFileRoute("/_authenticated/dashboard/asesora/entidad/$entidadId/planificacion")({
   component: Page,
-  head: () => ({ meta: [{ title: "Planificación (lectura) — Asesora · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Planificación (lectura) — Asesora · Monitoreo demo" }] }),
 });
 
 function Page() {

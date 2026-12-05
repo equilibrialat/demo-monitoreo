@@ -30,7 +30,7 @@ import {
 
 export const Route = createFileRoute("/_authenticated/dashboard/indicadores/marco-logico")({
   component: Page,
-  head: () => ({ meta: [{ title: "ML e Indicadores del Programa · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "ML e Indicadores del Programa · Monitoreo demo" }] }),
 });
 
 type Nivel = "impacto" | "resultado" | "producto";
@@ -117,7 +117,7 @@ function Page() {
     <div className="mx-auto max-w-6xl space-y-6 p-2 sm:p-4">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold">Marco Lógico del Programa SeCompetitivo</h1>
+          <h1 className="text-2xl font-semibold">Marco Lógico del Programa</h1>
           <p className="text-sm text-muted-foreground">
             Estructura del marco lógico y catálogo de indicadores con fichas técnicas descargables.
           </p>

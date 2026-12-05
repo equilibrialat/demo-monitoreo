@@ -129,7 +129,7 @@ function UsoPlataforma() {
           <div>
             <h1 className="text-2xl font-bold">
               Uso de la plataforma
-              <span className="hidden print:inline"> · SeCompetitivo</span>
+              <span className="hidden print:inline"> · Monitoreo demo</span>
             </h1>
             <p className="text-sm text-muted-foreground">
               En qué días entra y trabaja cada entidad. Se cuentan días, no guardados.

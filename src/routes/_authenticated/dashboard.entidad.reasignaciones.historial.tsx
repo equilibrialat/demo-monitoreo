@@ -22,7 +22,7 @@ type RecursoInfoDe = (recursoPptoId: string) => { socio: string; tipo: string };
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/reasignaciones/historial")({
   component: HistorialReasignacionesEntidad,
-  head: () => ({ meta: [{ title: "Historial de reasignaciones — Entidad · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Historial de reasignaciones — Entidad · Monitoreo demo" }] }),
 });
 
 const ESTADO_VARIANT: Record<string, "default" | "secondary" | "destructive" | "outline"> = {

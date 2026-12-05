@@ -24,7 +24,7 @@ import { hrefExterno } from "@/components/contratos-tablero";
 
 export const Route = createFileRoute("/_authenticated/dashboard/repositorio-entregables")({
   component: Page,
-  head: () => ({ meta: [{ title: "Repositorio de entregables — SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Repositorio de entregables — Monitoreo demo" }] }),
 });
 
 // Repositorio de entregables — pantalla única read-only de seguimiento técnico

@@ -29,7 +29,7 @@ import { formatFechaNumerica } from "@/lib/fecha";
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/indicadores-programa/revision")({
   component: Page,
-  head: () => ({ meta: [{ title: "Revisión de indicadores · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Revisión de indicadores · Monitoreo demo" }] }),
 });
 
 type Estado = "enviado" | "observado" | "aprobado" | "borrador" | "en_revision";

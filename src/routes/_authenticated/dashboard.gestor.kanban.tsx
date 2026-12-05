@@ -5,7 +5,7 @@ import { TableroProductos } from "@/components/tablero-productos";
 export const Route = createFileRoute("/_authenticated/dashboard/gestor/kanban")({
   component: Page,
   head: () => ({
-    meta: [{ title: "Tablero de productos — Coordinador de Mecanismo A · SeCompetitivo" }],
+    meta: [{ title: "Tablero de productos — Coordinador de Mecanismo A · Monitoreo demo" }],
   }),
 });
 

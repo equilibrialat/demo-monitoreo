@@ -325,14 +325,14 @@ function instruccionesMecA(clases: ClaseDocumento[], tipos: TipoGastoPlantilla[]
   const vacia = () => filas.push([]);
 
   t(
-    "Importar comprobantes a la plataforma SeCompetitivo (Mecanismo A)",
+    "Importar comprobantes a la plataforma de monitoreo (Mecanismo A)",
     "Llena cada partida en su hoja: SECO (cofinanciamiento SECO) y Contrapartida monetaria. La contrapartida no monetaria (CNM) NO va en este archivo: se registra en su formulario.",
   );
   vacia();
   t(
     "ANTES DE LLENAR: registra tus contratos en la plataforma",
     "Registra antes en la plataforma los contratos con todos sus productos (menú Contratos). Las filas que mencionen un contrato o un producto que no esté registrado no se cargan.",
-    "N° de contrato: basta el número y el año (por ejemplo 109-2026). La plataforma lo encuentra aunque esté registrado como N° 109-2026-SeCompetitivo (Fase III).",
+    "N° de contrato: basta el número y el año (por ejemplo 109-2026). La plataforma lo encuentra aunque esté registrado como N° 109-2026-PROG (Fase III).",
   );
   vacia();
   t(

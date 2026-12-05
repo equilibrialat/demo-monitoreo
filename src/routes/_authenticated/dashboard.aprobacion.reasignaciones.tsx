@@ -43,7 +43,7 @@ import { formatFechaHora, formatFechaNumerica } from "@/lib/fecha";
 
 export const Route = createFileRoute("/_authenticated/dashboard/aprobacion/reasignaciones")({
   component: Page,
-  head: () => ({ meta: [{ title: "Reasignaciones · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Reasignaciones · Monitoreo demo" }] }),
 });
 
 const ESTADO_VARIANT: Record<string, "default" | "secondary" | "destructive" | "outline"> = {

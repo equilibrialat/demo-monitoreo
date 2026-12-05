@@ -55,7 +55,7 @@ import { MapaPeru } from "@/components/mapa-peru";
 
 export const Route = createFileRoute("/_authenticated/dashboard/indicadores/capacitacion")({
   component: Page,
-  head: () => ({ meta: [{ title: "Fortalecimiento de Capacidades · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Fortalecimiento de Capacidades · Monitoreo demo" }] }),
 });
 
 const COD = { CAP: "R2.P3.I1", ADQ: "R2.I5", CERT: "R2.P5.I2" } as const;

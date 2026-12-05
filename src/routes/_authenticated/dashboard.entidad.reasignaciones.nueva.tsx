@@ -24,7 +24,7 @@ import { montoUSD } from "@/lib/moneda";
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/reasignaciones/nueva")({
   component: Page,
-  head: () => ({ meta: [{ title: "Nueva reasignación — Entidad · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Nueva reasignación — Entidad · Monitoreo demo" }] }),
   // REAS-F3e: los enlaces "reasignar" de captura precargan fuente, socio,
   // actividad y tipo (código de tipo_gasto_catalogo) como destino.
   validateSearch: (s: Record<string, unknown>): {
@@ -139,7 +139,7 @@ function PreviewPanel({
           <div className="rounded-md border border-amber-400 bg-amber-50 text-amber-900 p-3 text-sm">
             <div className="font-semibold">Opción A — remisión fuera de plataforma</div>
             <div className="text-xs mt-1">
-              Este nivel exige {p.modo_remision ?? "remisión"} ante HELVETAS/SECO. La solicitud puede registrarse, pero la decisión formal se gestiona por fuera. No bloquea el envío.
+              Este nivel exige {p.modo_remision ?? "remisión"} ante el financiador. La solicitud puede registrarse, pero la decisión formal se gestiona por fuera. No bloquea el envío.
             </div>
           </div>
         )}

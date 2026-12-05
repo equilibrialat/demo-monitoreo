@@ -9,7 +9,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/login")({
   component: LoginPage,
   head: () => ({
-    meta: [{ title: "Ingresar — SeCompetitivo Fase III" }],
+    meta: [{ title: "Ingresar — Programa (demo)" }],
   }),
 });
 
@@ -59,10 +59,10 @@ function LoginPage() {
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
           <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            SeCompetitivo
+            Monitoreo demo
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Fase III · HELVETAS / SECO
+            Versión de demostración
           </p>
         </div>
 

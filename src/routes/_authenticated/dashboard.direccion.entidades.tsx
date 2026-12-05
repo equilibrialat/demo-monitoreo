@@ -11,7 +11,7 @@ import { pasaFiltroCore, useCoreEntidad, VALOR_TODOS_CORE } from "@/lib/core-ent
 
 export const Route = createFileRoute("/_authenticated/dashboard/direccion/entidades")({
   component: EntidadesDirectorio,
-  head: () => ({ meta: [{ title: "Entidades — Dirección · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Entidades — Dirección · Monitoreo demo" }] }),
 });
 
 type MecFilter = "Todos" | "A" | "B";

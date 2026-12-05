@@ -134,7 +134,7 @@ function PanelEnlaces() {
             <Input
               value={nombre}
               onChange={(e) => setNombre(e.target.value)}
-              placeholder='Ej. "Para Dirección HELVETAS"'
+              placeholder='Ej. "Para Dirección del programa"'
               maxLength={120}
             />
           </label>

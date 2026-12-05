@@ -17,7 +17,7 @@ import { enviarReporte, fetchCabecera } from "@/lib/no-objecion";
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/semestral")({
   component: SemestralEntidadPage,
-  head: () => ({ meta: [{ title: "Reporte semestral técnico — Entidad · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Reporte semestral técnico — Entidad · Monitoreo demo" }] }),
 });
 
 type Estado = "no_iniciado" | "en_progreso" | "enviado" | "en_revision" | "observado" | "aprobado";

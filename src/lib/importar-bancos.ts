@@ -362,7 +362,7 @@ function ejemplosMovimiento(): Partial<Record<ClaveMovimiento, ValorCelda>>[] {
     {
       fecha: serialExcel(2026, 7, 1),
       num_operacion: "000123",
-      razon_social: "HELVETAS Swiss Intercooperation",
+      razon_social: "Organización administradora (demo)",
       concepto: `${PREFIJO_EJEMPLO}ingreso de la remesa N° 3`,
       ingreso: 85000,
     },
@@ -394,7 +394,7 @@ function instruccionesBancos(): ValorCelda[][] {
   const vacia = () => filas.push([]);
 
   t(
-    "Importar el auxiliar de bancos a la plataforma SeCompetitivo (Mecanismo B · Fuente SECO · Soles)",
+    "Importar el auxiliar de bancos a la plataforma de monitoreo (Mecanismo B · Fuente SECO · Soles)",
     "El archivo tiene dos hojas de datos: Movimientos y Saldos de apertura. Puedes llenar una o las dos. No cambies los encabezados ni el orden de las columnas.",
     "Las filas de ejemplo (Concepto o Mes que empieza con EJEMPLO) no se cargan aunque no las borres.",
   );

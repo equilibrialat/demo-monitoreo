@@ -3,5 +3,5 @@ import { EntidadIndicadoresProgramaPanel } from "@/components/indicadores-progra
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/indicadores-programa/trimestral")({
   component: () => <EntidadIndicadoresProgramaPanel tipo_periodo="trimestral" />,
-  head: () => ({ meta: [{ title: "Indicadores de Programa · trimestral — SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Indicadores de Programa · trimestral — Monitoreo demo" }] }),
 });

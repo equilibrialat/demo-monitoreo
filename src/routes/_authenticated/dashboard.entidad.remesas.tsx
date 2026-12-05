@@ -27,7 +27,7 @@ import {
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/remesas")({
   component: RemesasEntidadPage,
-  head: () => ({ meta: [{ title: "Remesas — Entidad Implementadora · SeCompetitivo" }] }),
+  head: () => ({ meta: [{ title: "Remesas — Entidad Implementadora · Monitoreo demo" }] }),
 });
 
 type RemesaRow = {
