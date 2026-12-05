@@ -16,6 +16,13 @@ WHERE actividad_id IN (SELECT actividad_id FROM v_linea_saldo WHERE entidad_id I
 GROUP BY actividad_id, fuente, periodo
 ON CONFLICT DO NOTHING;
 
+-- 1b) ppto_trimestral (lo leen el trimestral financiero, la vista semestral del gestor y v_reporte_trimestral*)
+INSERT INTO ppto_trimestral (recurso_ppto_id, periodo, cantidad, ppto_usd, is_demo)
+SELECT ls.recurso_ppto_id, '2026-Q'||q.n, NULL, round(ls.ppto_vigente_usd * q.pct, 2), false
+FROM v_linea_saldo ls CROSS JOIN (VALUES (1,0.20),(2,0.25),(3,0.30),(4,0.25)) q(n,pct)
+WHERE ls.entidad_id IN ('c5a8a359-4efd-4104-95dc-ceaabdd6eda1','a8f85d3f-5259-4cbb-ba59-46f803eb036e')
+ON CONFLICT DO NOTHING;
+
 -- 2) Reasignaciones, con las funciones de la plataforma (clasificación y pasos reales)
 --    Mec A: recomposición interna en A0 → procedimiento "monitoreo" → se aplica al enviar (aprobada)
 --    Mec B: R1 → R2 (17.6 %) → "aprobacion_fn" → enviada; paso 1 visado por el CORE, paso 2 pendiente
