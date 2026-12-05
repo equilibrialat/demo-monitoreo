@@ -1,0 +1,201 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  /* A1-a — superficies de las tablas de planificación y avance de ejecución.
+     Son OPACAS a propósito: la cabecera fija y la primera columna congelada se
+     pintan encima de las filas que pasan por debajo, y con alfa se lee el texto
+     encimado. Neutras (derivadas de --border y --muted), para no competir con
+     los semáforos rojo/verde/gris, los montos en ámbar ni la etiqueta VIGENTE. */
+  --color-tabla-cabecera: var(--tabla-cabecera);
+  --color-tabla-bloque-a: var(--tabla-bloque-a);
+  --color-tabla-bloque-b: var(--tabla-bloque-b);
+  --color-tabla-nivel-1: var(--tabla-nivel-1);
+  --color-tabla-nivel-2: var(--tabla-nivel-2);
+  --color-tabla-nivel-3: var(--tabla-nivel-3);
+  --color-tabla-total: var(--tabla-total);
+  --color-tabla-alerta: var(--tabla-alerta);
+  --color-tabla-alerta-suave: var(--tabla-alerta-suave);
+  --color-tabla-hover: var(--tabla-hover);
+  /* Texto secundario DENTRO de esas tablas: --muted-foreground cae a 3.9:1 sobre
+     el fondo de cabecera y a 4.2:1 sobre el fondo de bloque. Este tono cumple AA
+     (>= 4.5:1) sobre todas las superficies nuevas. */
+  --color-tabla-suave: var(--tabla-suave);
+  /* QW-02 — franjas del bloque financiero del Avance de ejecución.
+     A (ejecución: lo pagado, define el semáforo): azul suave.
+     B (avance acumulado: pagado + contratado, referencial): gris cálido, sin
+     tono de semáforo (ni verde, ni ámbar, ni rojo). */
+  --color-tabla-franja-ejec: var(--tabla-franja-ejec);
+  --color-tabla-franja-ejec-texto: var(--tabla-franja-ejec-texto);
+  --color-tabla-franja-avance: var(--tabla-franja-avance);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.129 0.042 264.695);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.208 0.042 265.755);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  /* SeCompetitivo institutional sidebar (#1C2A3A) */
+  --sidebar: oklch(0.255 0.030 248);
+  --sidebar-foreground: oklch(0.97 0.005 248);
+  --sidebar-primary: oklch(0.62 0.14 240);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.33 0.035 248);
+  --sidebar-accent-foreground: oklch(0.99 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.62 0.14 240);
+  /* A1-a — tablas (ver @theme inline) */
+  --tabla-cabecera: oklch(0.933 0.012 255.5);
+  --tabla-bloque-a: oklch(0.979 0.004 255.5);
+  --tabla-bloque-b: oklch(0.956 0.008 255.5);
+  --tabla-nivel-1: oklch(0.997 0.001 247.8);
+  --tabla-nivel-2: oklch(0.990 0.002 247.8);
+  --tabla-nivel-3: oklch(0.984 0.003 247.9);
+  --tabla-total: oklch(0.987 0.003 247.8);
+  --tabla-alerta: oklch(0.995 0.009 95.1);
+  --tabla-alerta-suave: oklch(0.997 0.005 95.1);
+  --tabla-hover: oklch(0.981 0.004 247.9);
+  --tabla-suave: oklch(0.515 0.046 257.4);
+  --tabla-franja-ejec: oklch(0.955 0.024 245);
+  --tabla-franja-ejec-texto: oklch(0.36 0.11 255);
+  --tabla-franja-avance: oklch(0.962 0.009 75);
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+  /* A1-a — tablas (ver @theme inline) */
+  --tabla-cabecera: oklch(0.298 0.035 266.8);
+  --tabla-bloque-a: oklch(0.237 0.040 266.2);
+  --tabla-bloque-b: oklch(0.268 0.037 266.5);
+  --tabla-nivel-1: oklch(0.215 0.042 265.2);
+  --tabla-nivel-2: oklch(0.230 0.042 264.1);
+  --tabla-nivel-3: oklch(0.244 0.041 262.9);
+  --tabla-total: oklch(0.237 0.041 263.5);
+  --tabla-alerta: oklch(0.270 0.045 80.0);
+  --tabla-alerta-suave: oklch(0.245 0.030 80.0);
+  --tabla-hover: oklch(0.251 0.041 262.4);
+  --tabla-suave: oklch(0.720 0.040 256.8);
+  --tabla-franja-ejec: oklch(0.285 0.060 252);
+  --tabla-franja-ejec-texto: oklch(0.86 0.070 245);
+  --tabla-franja-avance: oklch(0.272 0.012 70);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}

@@ -1,0 +1,12 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { TableroProductos } from "@/components/tablero-productos";
+
+// Tablero de productos (opción F), en lectura. El MEL ve todo, con filtro de mecanismo.
+export const Route = createFileRoute("/_authenticated/dashboard/mel/kanban")({
+  component: Page,
+  head: () => ({ meta: [{ title: "Tablero de productos — MEL · SeCompetitivo" }] }),
+});
+
+function Page() {
+  return <TableroProductos conFiltroMecanismo />;
+}
