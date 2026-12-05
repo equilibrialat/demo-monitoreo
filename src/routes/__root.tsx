@@ -91,38 +91,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Monitoreo Secompetitivo app" },
+      { title: "DEMO · Plataforma de monitoreo (datos ficticios)" },
       {
         name: "description",
         content:
-          "SeCompetitivo Hub is a platform for managing, monitoring, and reporting on the SeCompetitivo program.",
+          "Versión de demostración de la plataforma de monitoreo. Todas las entidades, personas y montos son ficticios.",
       },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Monitoreo Secompetitivo app" },
-      {
-        property: "og:description",
-        content:
-          "SeCompetitivo Hub is a platform for managing, monitoring, and reporting on the SeCompetitivo program.",
-      },
+      { name: "robots", content: "noindex, nofollow" },
+      { property: "og:title", content: "DEMO · Plataforma de monitoreo (datos ficticios)" },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
-      { name: "twitter:title", content: "Monitoreo Secompetitivo app" },
-      {
-        name: "twitter:description",
-        content:
-          "SeCompetitivo Hub is a platform for managing, monitoring, and reporting on the SeCompetitivo program.",
-      },
-      {
-        property: "og:image",
-        content:
-          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/350ee7d0-2956-4bd8-974d-54166c4026d7/id-preview-d7287d2f--113c9336-3dd5-4b97-ba9f-d90bfc9779d5.lovable.app-1779576603935.png",
-      },
-      {
-        name: "twitter:image",
-        content:
-          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/350ee7d0-2956-4bd8-974d-54166c4026d7/id-preview-d7287d2f--113c9336-3dd5-4b97-ba9f-d90bfc9779d5.lovable.app-1779576603935.png",
-      },
     ],
     links: [
       {
@@ -144,6 +121,29 @@ function RootShell({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <div
+          role="status"
+          aria-label="Versión de demostración con datos ficticios"
+          style={{
+            position: "fixed",
+            top: 6,
+            left: "50%",
+            transform: "translateX(-50%)",
+            zIndex: 2147483647,
+            pointerEvents: "none",
+            background: "#b45309",
+            color: "#ffffff",
+            fontSize: 12,
+            fontWeight: 600,
+            letterSpacing: "0.02em",
+            padding: "3px 12px",
+            borderRadius: 999,
+            boxShadow: "0 1px 4px rgba(0,0,0,0.25)",
+            whiteSpace: "nowrap",
+          }}
+        >
+          DEMO · datos ficticios
+        </div>
         <AuthProvider>
           {children}
           <Toaster richColors position="top-right" closeButton />
