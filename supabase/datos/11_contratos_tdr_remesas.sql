@@ -1,0 +1,12 @@
+-- demo-monitoreo · 11 · Contratos, TDR y remesas ficticios. Solo para el proyecto Supabase 'demo-monitoreo'.
+-- Respeta los triggers de la plataforma (sobrecompromiso, TC, guardián de TDR): por eso cada contrato
+-- va sobre una línea SECO con saldo libre. Se corre sin sesión de usuario (auth.uid() nulo).
+-- Contenido aplicado el 2026-12-05:
+--   Remesas Mec B (Cooperativa Agraria Valle Verde): R1 S/ 180,000 aprobada, R2 S/ 150,000 aprobada, R3 S/ 120,000 enviada.
+--   Contrato Mec B CV-2026-001 (S/ 30,000, A112 servicios de consultoría): P1 conforme, P2 en ejecución.
+--   Contrato Mec A IRIP-OS-2026-014 (USD 8,000, A212 servicios de terceros): P1 espera de no objeción, P2 planificado.
+--   TDR Mec B (A221): N.º 1 aprobado por el CORE (S/ 7,500), N.º 2 esperando al CORE (S/ 6,000).
+-- Los bloques DO exactos están en el historial de la sesión del 2026-12-05; para rehacer, borrar con:
+--   DELETE FROM contrato_producto WHERE is_demo; DELETE FROM contrato WHERE is_demo;
+--   DELETE FROM tdr WHERE entidad_id IN (SELECT id FROM entidades WHERE nombre LIKE '%(demo)');
+--   DELETE FROM desembolsos WHERE is_demo;
