@@ -1,3 +1,4 @@
+import { iniciarRenombrado } from "@/lib/demo-renombrar";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -156,6 +157,8 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  useEffect(() => iniciarRenombrado(), []);
 
   useEffect(() => {
     const handleGlobalError = (event: ErrorEvent) => {
