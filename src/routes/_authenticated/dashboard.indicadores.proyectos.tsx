@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/select";
 import { ArrowLeft, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { demoWb } from "@/lib/demo-renombrar";
 
 export const Route = createFileRoute("/_authenticated/dashboard/indicadores/proyectos")({
   component: Page,
@@ -171,7 +172,7 @@ function Page() {
     const ws = XLSX.utils.json_to_sheet(data);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "Indicadores por proyecto");
-    XLSX.writeFile(wb, "resultados_iniciativas_proyectos.xlsx");
+    XLSX.writeFile(demoWb(wb), "resultados_iniciativas_proyectos.xlsx");
   };
 
   return (

@@ -38,6 +38,7 @@ import {
 } from "@/lib/admin-descargas-tecnicos";
 import { MensualView } from "./dashboard.entidad.mensual";
 import { TrimestralView } from "./dashboard.entidad.trimestral";
+import { demoWb } from "@/lib/demo-renombrar";
 
 export const Route = createFileRoute("/_authenticated/dashboard/admin/descargas")({
   component: Page,
@@ -272,7 +273,7 @@ function DescargasReportes() {
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, hoja, NOMBRE_HOJA_PARTIDA[partida]);
         XLSX.utils.book_append_sheet(wb, guia, NOMBRE_HOJA_GUIA);
-        const bytes = XLSX.write(wb, { type: "array", bookType: "xlsx" }) as ArrayBuffer;
+        const bytes = XLSX.write(demoWb(wb), { type: "array", bookType: "xlsx" }) as ArrayBuffer;
         agregar(archivos, `${nombreArchivo(e.nombre)}_${partida}_${trimestre}`, "xlsx", new Uint8Array(bytes));
       } catch (err) {
         console.error(err);

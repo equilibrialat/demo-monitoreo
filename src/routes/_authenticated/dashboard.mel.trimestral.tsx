@@ -10,6 +10,7 @@ import { estilosInformeLegible, seccionInformeLegible, type BloqueWord } from "@
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { TrimestralView } from "./dashboard.entidad.trimestral";
+import { demoDocxBlob } from "@/lib/demo-renombrar";
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/trimestral")({
   component: Page,
@@ -114,7 +115,7 @@ function Page() {
           ...informes.map((x) => ({ properties: sec, children: x.bloques })),
         ],
       });
-      const blob = await Packer.toBlob(doc);
+      const blob = await demoDocxBlob(await Packer.toBlob(doc));
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;

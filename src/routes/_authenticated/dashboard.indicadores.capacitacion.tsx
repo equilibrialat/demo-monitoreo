@@ -52,6 +52,7 @@ import { cn } from "@/lib/utils";
 import { parseMeta } from "@/components/indicadores-programa/use-avance-programa";
 import { rangoEtario, ORDEN_ETARIO, avanceAgregado, type ContribPublicaRow } from "@/lib/indicadores-dashboards";
 import { MapaPeru } from "@/components/mapa-peru";
+import { demoWb } from "@/lib/demo-renombrar";
 
 export const Route = createFileRoute("/_authenticated/dashboard/indicadores/capacitacion")({
   component: Page,
@@ -302,7 +303,7 @@ function Page() {
       ),
       "Certificación x depto",
     );
-    XLSX.writeFile(wb, "fortalecimiento_capacidades.xlsx");
+    XLSX.writeFile(demoWb(wb), "fortalecimiento_capacidades.xlsx");
   };
 
   return (

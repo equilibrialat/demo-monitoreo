@@ -46,6 +46,7 @@ import {
   armarBloquesTrimestralTecnico, estilosInformeLegible, seccionInformeLegible,
   type BloqueWord, type InformeTrimestralTecnico, type ResultadoInforme,
 } from "@/lib/trimestral-tecnico-word";
+import { demoDocxBlob } from "@/lib/demo-renombrar";
 
 // Bloque "Financiero por producto" del trimestral técnico: oculto a pedido de Luva (9-nov).
 const MOSTRAR_FINANCIERO_POR_PRODUCTO = false;
@@ -1883,7 +1884,7 @@ function Panel({
       styles: estilosInformeLegible(),
       sections: [{ properties: seccionInformeLegible(docx), children: bloques }],
     });
-    const blob = await docx.Packer.toBlob(doc);
+    const blob = await demoDocxBlob(await docx.Packer.toBlob(doc));
     if (onWordBlob) { onWordBlob(blob); return; }
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");

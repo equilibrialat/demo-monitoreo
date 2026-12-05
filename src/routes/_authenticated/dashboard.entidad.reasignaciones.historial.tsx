@@ -14,6 +14,7 @@ import { MontoMovimientoCell } from "@/components/reasignacion-movimientos";
 import { useEtiquetaTipoGasto } from "@/lib/tipo-gasto-etiqueta";
 import { formatFechaHora, formatFechaNumerica, hoyLima } from "@/lib/fecha";
 import { montoUSD } from "@/lib/moneda";
+import { demoWb } from "@/lib/demo-renombrar";
 
 // REAS-F3b-10: rótulo de un recurso (actividad · tipo · socio; socio solo en CM/CNM).
 type LineaDe = (recursoPptoId: string) => string | null;
@@ -228,7 +229,7 @@ function downloadHistorialXlsx(opts: {
   const slug = (entidad || "entidad")
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-zA-Z0-9-_]+/g, "_").replace(/_+/g, "_").replace(/^_|_$/g, "").toLowerCase();
-  XLSX.writeFile(wb, `historial_reasignaciones_${slug}_${hoyLima()}.xlsx`);
+  XLSX.writeFile(demoWb(wb), `historial_reasignaciones_${slug}_${hoyLima()}.xlsx`);
   toast.success("Excel descargado");
 }
 

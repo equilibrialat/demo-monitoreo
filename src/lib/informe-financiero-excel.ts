@@ -1,5 +1,6 @@
 import type * as ExcelJSTipos from "exceljs";
 import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
+import { demoExcelJS } from "@/lib/demo-renombrar";
 
 // Escritura con formato del Informe financiero trimestral (ExcelJS).
 //
@@ -344,6 +345,7 @@ export async function escribirLibro(hojas: HojaModelo[]): Promise<Uint8Array> {
   wb.creator = "Plataforma de monitoreo";
   wb.created = new Date();
   for (const h of hojas) escribirHoja(wb, h);
+  demoExcelJS(wb);
   const buffer = await wb.xlsx.writeBuffer();
   return ordenarSheetPr(new Uint8Array(buffer as ArrayBuffer));
 }

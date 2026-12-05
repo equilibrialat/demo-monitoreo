@@ -39,6 +39,7 @@ import {
   fetchAvanceMetasAdicionales, fetchMetasAdicionales, fmtNumMeta, pctMeta, promedioPctMetas,
   type MetaAdicional,
 } from "@/lib/metas-actividad";
+import { demoDocxBlob } from "@/lib/demo-renombrar";
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/mensual")({
   component: Page,
@@ -1024,7 +1025,7 @@ function ReportePanel({
       styles: estilosReporteMensual(),
       sections: [{ properties: seccionReporteMensual(docx), children: armarBloquesReporteMensual(docx, datos) }],
     });
-    const blob = await docx.Packer.toBlob(doc);
+    const blob = await demoDocxBlob(await docx.Packer.toBlob(doc));
     if (onWordBlob) { onWordBlob(blob); return; }
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");

@@ -11,6 +11,7 @@ import * as XLSX from "xlsx";
 import { supabase } from "@/integrations/supabase/client";
 import { normalizarEncabezado } from "@/lib/importar-cnm";
 import type { ValorCelda } from "@/lib/importar-comprobantes";
+import { demoWb } from "@/lib/demo-renombrar";
 
 export const HOJA_PENDIENTES = "Cuentas pendientes";
 
@@ -66,7 +67,7 @@ export function descargarPlantillaPendientes(nombreArchivo = "Plantilla_cuentas_
   const ws = XLSX.utils.aoa_to_sheet([COLUMNAS_PENDIENTES.map((c) => c.header)]);
   ws["!cols"] = COLUMNAS_PENDIENTES.map((c) => ({ wch: c.ancho }));
   XLSX.utils.book_append_sheet(wb, ws, HOJA_PENDIENTES);
-  XLSX.writeFile(wb, nombreArchivo);
+  XLSX.writeFile(demoWb(wb), nombreArchivo);
 }
 
 const CLAVE_POR_ENCABEZADO = new Map<string, ClavePendiente>(

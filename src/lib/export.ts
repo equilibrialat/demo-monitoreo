@@ -1,6 +1,7 @@
 import jsPDF from "jspdf";
 import autoTable, { type UserOptions } from "jspdf-autotable";
 import * as XLSX from "xlsx";
+import { demoWb, renombrarProfundo } from "@/lib/demo-renombrar";
 
 export const BRAND_NAVY: [number, number, number] = [28, 42, 58]; // #134e4a
 export const BRAND_LIGHT: [number, number, number] = [243, 244, 246];
@@ -33,7 +34,8 @@ function fmtNow() {
   });
 }
 
-export function generatePdf(opts: PdfDocOptions): jsPDF {
+export function generatePdf(optsOriginal: PdfDocOptions): jsPDF {
+  const opts = renombrarProfundo(optsOriginal);
   const doc = new jsPDF({ orientation: opts.orientation ?? "portrait", unit: "pt", format: "a4" });
   const pageW = doc.internal.pageSize.getWidth();
   const pageH = doc.internal.pageSize.getHeight();
@@ -156,7 +158,7 @@ export function downloadExcel(sheets: ExcelSheet[], filename: string) {
     ws["!cols"] = s.columns.map((c) => ({ wch: c.width ?? Math.max(12, c.header.length + 2) }));
     XLSX.utils.book_append_sheet(wb, ws, s.name.slice(0, 31));
   });
-  XLSX.writeFile(wb, filename.endsWith(".xlsx") ? filename : `${filename}.xlsx`);
+  XLSX.writeFile(demoWb(wb), filename.endsWith(".xlsx") ? filename : `${filename}.xlsx`);
 }
 
 export function safeSlug(s: string) {

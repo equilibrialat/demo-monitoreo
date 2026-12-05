@@ -14,6 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { cn } from "@/lib/utils";
 import { formatFechaHora } from "@/lib/fecha";
 import { enviarReporte, fetchCabecera } from "@/lib/no-objecion";
+import { demoDocxBlob } from "@/lib/demo-renombrar";
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/semestral")({
   component: SemestralEntidadPage,
@@ -453,7 +454,7 @@ function Panel({
     }
 
     const doc = new Document({ sections: [{ children: sections }] });
-    const blob = await Packer.toBlob(doc);
+    const blob = await demoDocxBlob(await Packer.toBlob(doc));
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = `reporte-semestral-${(entidad?.nombre ?? "entidad").replace(/\s+/g, "-")}-${periodo}.docx`;

@@ -7,6 +7,7 @@ import {
   type InformeHistorialNodo,
   type TipoInforme,
 } from "@/lib/informes";
+import { demoExcelJS } from "@/lib/demo-renombrar";
 
 // INFORMES-1B-11. Excel con el estado de los informes de un trimestre, para la
 // pantalla "Informes" (todos los roles). Toma como modelo el Excel que Luva armó
@@ -884,6 +885,7 @@ export async function escribirEstadoInformes(
   hojaMensualesAprobados(wb, d, cols, ents);
   hojaBandeja(wb, d, cols, ents);
   hojaObservaciones(wb, cols, ents);
+  demoExcelJS(wb);
   const buffer = await wb.xlsx.writeBuffer();
   return new Uint8Array(buffer as ArrayBuffer);
 }

@@ -43,6 +43,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { demoWb } from "@/lib/demo-renombrar";
 
 export const Route = createFileRoute(
   "/_authenticated/dashboard/indicadores/fisico-financiero",
@@ -375,7 +376,7 @@ function Page() {
     }));
     const ws = XLSX.utils.json_to_sheet(resumen);
     XLSX.utils.book_append_sheet(wb, ws, `Físico-financiero ${fuente}`.slice(0, 31));
-    XLSX.writeFile(wb, `progreso_fisico_financiero_${fuente.toLowerCase()}.xlsx`);
+    XLSX.writeFile(demoWb(wb), `progreso_fisico_financiero_${fuente.toLowerCase()}.xlsx`);
   };
 
   const toneFis = estadoDePct(total.pctFisico);

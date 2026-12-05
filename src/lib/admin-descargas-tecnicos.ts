@@ -1,6 +1,7 @@
 import { fetchCabecerasControl } from "@/lib/no-objecion";
 import { fetchEntidadesConMensualIniciado } from "@/lib/mel-shared";
 import { estadoDesdeMotor, fetchEnviosTrimestre, type EstadoEnvio } from "@/lib/dg-envios";
+import { demoDocxBlob } from "@/lib/demo-renombrar";
 
 // Apoyo de la descarga masiva de reportes técnicos del admin (Word por entidad
 // dentro de un ZIP). El Word de cada entidad lo genera su propio reporte
@@ -64,5 +65,5 @@ export async function wordSinReporte(params: {
       },
     ],
   });
-  return Packer.toBlob(doc);
+  return demoDocxBlob(await Packer.toBlob(doc));
 }

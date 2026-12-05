@@ -21,6 +21,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import * as XLSX from "xlsx";
 import type { EstadoFilaImportacion, ValorCelda } from "@/lib/importar-comprobantes";
+import { demoWb } from "@/lib/demo-renombrar";
 
 export type MecanismoCnm = "A" | "B";
 
@@ -390,7 +391,7 @@ export function descargarPlantillaCnm(
   XLSX.utils.book_append_sheet(wb, hojaInstrucciones(instruccionesCnm(mecanismo, tipos)), "Instrucciones");
   const filas = ejemplosCnm(tipos).map((v) => filaDeHoja(mecanismo, v));
   XLSX.utils.book_append_sheet(wb, hojaDatos(mecanismo, filas), HOJA_CNM);
-  XLSX.writeFile(wb, nombreArchivo);
+  XLSX.writeFile(demoWb(wb), nombreArchivo);
 }
 
 /** Filas no cargadas: la hoja "Contrapartida no monetaria" con los valores
@@ -404,5 +405,5 @@ export function descargarFilasNoCargadasCnm(
   const wb = XLSX.utils.book_new();
   const aoa = filas.map(({ original, motivo }) => [...filaDeHoja(mecanismo, original), motivo ?? ""]);
   XLSX.utils.book_append_sheet(wb, hojaDatos(mecanismo, aoa, ["Motivo"]), HOJA_CNM);
-  XLSX.writeFile(wb, nombreArchivo);
+  XLSX.writeFile(demoWb(wb), nombreArchivo);
 }

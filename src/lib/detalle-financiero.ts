@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { etiquetaClaseDoc, type ClaseDocumento } from "@/lib/clase-documento";
 import { etiquetaClasificacionMecA } from "@/components/comprobante-form-mec-a";
 import { numerarPorPartida } from "@/lib/item-correlativo";
+import { demoWb } from "@/lib/demo-renombrar";
 
 // Detalle financiero del trimestral, UNA partida por archivo (pedido de
 // Carmen, 23-oct-2026; orden y nombres fijados por Luva el 25-oct-2026).
@@ -940,8 +941,7 @@ export async function descargarDetalleFinanciero(
   XLSX.utils.book_append_sheet(wb, hoja, NOMBRE_HOJA_DETALLE[p.partida]);
   XLSX.utils.book_append_sheet(wb, guia, NOMBRE_HOJA_GUIA);
   const safe = (s: string) => s.replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 60);
-  XLSX.writeFile(
-    wb,
+  XLSX.writeFile(demoWb(wb),
     `detalle_financiero_${p.partida}_${safe(p.entidadNombre || entidad || "entidad")}_${p.periodo}.xlsx`,
   );
   return registros;

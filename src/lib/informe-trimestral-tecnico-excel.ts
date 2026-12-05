@@ -5,6 +5,7 @@ import { esCodigoOperativo } from "@/lib/marco-logico";
 import { colorAvance, LEYENDA_SEMAFORO, type ColorAvance } from "@/lib/semaforo";
 import { topePctFinanciero } from "@/lib/excedente-financiero";
 import { formatFechaNumerica, hoyLima } from "@/lib/fecha";
+import { demoExcelJS } from "@/lib/demo-renombrar";
 
 // Fila 189: descarga Excel del informe trimestral técnico de la entidad, con el
 // formato que Fabiola Panduro (MEL, HELVETAS) envió el 25-nov-2026 y el estilo
@@ -1469,6 +1470,7 @@ export async function armarInformeTrimestralTecnico(
     hojaCobertura(wb, d);
     hojaDetalle(wb, d);
   } else hojaFormatoAnterior(wb, d);
+  demoExcelJS(wb);
   const buffer = await wb.xlsx.writeBuffer();
   return {
     bytes: ordenarSheetPr(new Uint8Array(buffer as ArrayBuffer)),

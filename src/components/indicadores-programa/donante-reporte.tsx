@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { parseMeta, metaProgramadaLabel } from "./use-avance-programa";
+import { demoWb } from "@/lib/demo-renombrar";
 
 type TipoPeriodo = "trimestral" | "semestral" | "anual";
 
@@ -179,7 +180,7 @@ export function DonanteReporte() {
     }
 
     const fname = `Reporte_donante_${tipoLabel(tipo)}_${periodoLabel(tipo, numero)}_${anio}.xlsx`;
-    XLSX.writeFile(wb, fname);
+    XLSX.writeFile(demoWb(wb), fname);
   };
 
   const validatedCount = consolRows.filter((r) => r.c.validado_mel).length;

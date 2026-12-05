@@ -14,6 +14,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { cn } from "@/lib/utils";
 import { formatFechaCorta, formatRangoFechaCorta } from "@/lib/fecha";
 import type { CnmDescargaRow } from "@/lib/cnm-tipos";
+import { demoWb } from "@/lib/demo-renombrar";
 
 type Fuente = "SECO" | "CM" | "CNM";
 type FiltroFuente = "TODAS" | Fuente;
@@ -592,7 +593,7 @@ export function TrimestralReporteFinanciero({
       appendLevelSheets(wb, consolSeco, true);
       XLSX.utils.book_append_sheet(wb, sheetDetSeco(detSeco), "Detalle");
       XLSX.utils.book_append_sheet(wb, sheetConsolSeco(consolSeco), "Consolidado General");
-      XLSX.writeFile(wb, `Consolidado_SECO_${stem}.xlsx`);
+      XLSX.writeFile(demoWb(wb), `Consolidado_Donante_${stem}.xlsx`);
       toast.success("Excel SECO generado");
     } catch (e) { toast.error(e instanceof Error ? e.message : "Error"); }
   }
@@ -602,7 +603,7 @@ export function TrimestralReporteFinanciero({
       appendLevelSheets(wb, consolCm, false);
       XLSX.utils.book_append_sheet(wb, sheetDetCm(detCm), "Detalle");
       XLSX.utils.book_append_sheet(wb, sheetConsolCp(consolCm), "Consolidado General");
-      XLSX.writeFile(wb, `Contrapartida_Monetaria_${stem}.xlsx`);
+      XLSX.writeFile(demoWb(wb), `Contrapartida_Monetaria_${stem}.xlsx`);
       toast.success("Excel CM generado");
     } catch (e) { toast.error(e instanceof Error ? e.message : "Error"); }
   }
@@ -612,7 +613,7 @@ export function TrimestralReporteFinanciero({
       appendLevelSheets(wb, consolCnm, false);
       XLSX.utils.book_append_sheet(wb, sheetDetCnm(detCnm), "Detalle");
       XLSX.utils.book_append_sheet(wb, sheetConsolCp(consolCnm), "Consolidado General");
-      XLSX.writeFile(wb, `Contrapartida_No_Monetaria_${stem}.xlsx`);
+      XLSX.writeFile(demoWb(wb), `Contrapartida_No_Monetaria_${stem}.xlsx`);
       toast.success("Excel CNM generado");
     } catch (e) { toast.error(e instanceof Error ? e.message : "Error"); }
   }
@@ -622,7 +623,7 @@ export function TrimestralReporteFinanciero({
       appendLevelSheets(wb, consolContrap, false);
       XLSX.utils.book_append_sheet(wb, sheetContrapSocio(contrap.filter((r) => r.fuente === "CM" || r.fuente === "CNM")), "Resumen por socio");
       XLSX.utils.book_append_sheet(wb, sheetConsolCp(consolContrap), "Consolidado General");
-      XLSX.writeFile(wb, `Consolidado_Contrapartida_${stem}.xlsx`);
+      XLSX.writeFile(demoWb(wb), `Consolidado_Contrapartida_${stem}.xlsx`);
       toast.success("Excel Contrapartida generado");
     } catch (e) { toast.error(e instanceof Error ? e.message : "Error"); }
   }

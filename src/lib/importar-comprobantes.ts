@@ -25,6 +25,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import * as XLSX from "xlsx";
 import type { ClaseDocumento } from "@/lib/clase-documento";
+import { demoWb } from "@/lib/demo-renombrar";
 
 /** Las 25 claves de cada objeto de p_filas, siempre presentes. */
 export const CLAVES_IMPORTACION = [
@@ -741,7 +742,7 @@ export function descargarPlantillaComprobantes<K extends string = ClaveImportaci
     const filas = plantilla.ejemplos(hoja.partida, tipos).map((v) => filaDeHoja(hoja, v));
     XLSX.utils.book_append_sheet(wb, hojaDatos(hoja, filas), hoja.nombre);
   }
-  XLSX.writeFile(wb, nombreArchivo);
+  XLSX.writeFile(demoWb(wb), nombreArchivo);
 }
 
 /** Filas no cargadas: hojas "SECO" y "Contrapartida monetaria" con sus
@@ -760,5 +761,5 @@ export function descargarFilasNoCargadas<K extends string = ClaveImportacion>(
       .map(({ original, motivo }) => [...filaDeHoja(hoja, original), motivo ?? ""]);
     XLSX.utils.book_append_sheet(wb, hojaDatos(hoja, aoa, ["Motivo"]), hoja.nombre);
   }
-  XLSX.writeFile(wb, nombreArchivo);
+  XLSX.writeFile(demoWb(wb), nombreArchivo);
 }

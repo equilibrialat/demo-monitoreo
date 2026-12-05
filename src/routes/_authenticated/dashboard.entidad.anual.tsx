@@ -14,6 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { IndicadoresSECOAnual } from "@/components/indicadores-programa/seco-anual";
 import { Label } from "@/components/ui/label";
 import { formatFechaNumerica } from "@/lib/fecha";
+import { demoDocxBlob } from "@/lib/demo-renombrar";
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/anual")({
   component: AnualEntidadPage,
@@ -652,7 +653,7 @@ export function AnualView({
     }
 
     const doc = new Document({ sections: [{ children }] });
-    const blob = await Packer.toBlob(doc);
+    const blob = await demoDocxBlob(await Packer.toBlob(doc));
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = `informe-anual-${(entidadQ.data?.nombre ?? "entidad").replace(/\s+/g, "-")}-${anio}.docx`;

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Download, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { demoDocxBlob } from "@/lib/demo-renombrar";
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/mensual")({
   component: Page,
@@ -88,7 +89,7 @@ function Page() {
       }
 
       const doc = new Document({ sections: [{ children }] });
-      const blob = await Packer.toBlob(doc);
+      const blob = await demoDocxBlob(await Packer.toBlob(doc));
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;

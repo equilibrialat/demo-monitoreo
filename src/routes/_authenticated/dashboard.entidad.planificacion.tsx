@@ -27,6 +27,7 @@ import {
   TooltipTrigger,
   TooltipProvider,
 } from "@/components/ui/tooltip";
+import { demoWb } from "@/lib/demo-renombrar";
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/planificacion")({
   component: Page,
@@ -1652,7 +1653,7 @@ export function PlanificacionView({
       if (!esCarga) XLSX.utils.book_append_sheet(wb, ws2, "Reasignaciones aplicadas");
       const suffix = esCarga ? "_carga" : version ? `_R${version.orden}` : "_vigente";
       const fname = `planificacion_${safeSlug(entidadNombre)}${suffix}_${todayStamp()}.xlsx`;
-      XLSX.writeFile(wb, fname);
+      XLSX.writeFile(demoWb(wb), fname);
       toast.success(
         esCarga
           ? "Planificación de carga descargada"

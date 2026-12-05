@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { hoyLima } from "@/lib/fecha";
+import { demoWb } from "@/lib/demo-renombrar";
 
 type TipoPeriodo = "trimestral" | "semestral" | "anual";
 
@@ -688,7 +689,7 @@ function Vista({ conector }: { conector: ConectorRow }) {
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "Consolidado");
     const fname = `Conector_${conector.nombre.replace(/[^a-zA-Z0-9_-]/g, "_")}_${periodoLabel(conector).replace(/\s+/g, "_")}_${hoyLima()}.xlsx`;
-    XLSX.writeFile(wb, fname);
+    XLSX.writeFile(demoWb(wb), fname);
   };
 
   if (loading) return <div className="text-sm text-muted-foreground">Cargando consolidado…</div>;

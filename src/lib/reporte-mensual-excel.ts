@@ -28,6 +28,7 @@ import {
   type ActividadEntrada,
   type ReporteMensualDatos,
 } from "@/lib/reporte-mensual-datos";
+import { demoExcelJS } from "@/lib/demo-renombrar";
 
 // Excel del reporte mensual técnico (acuerdo del 20-nov-2026: el mensual se
 // descarga en Word y en Excel). Mismo contenido y orden que el Word, en una
@@ -331,6 +332,7 @@ export async function armarReporteMensualExcel(
   wb.creator = "Plataforma de monitoreo";
   wb.created = new Date();
   hojaReporteMensual(wb, datos);
+  demoExcelJS(wb);
   const buffer = await wb.xlsx.writeBuffer();
   return { bytes: ordenarSheetPr(new Uint8Array(buffer as ArrayBuffer)), entidad: nombreArchivo };
 }

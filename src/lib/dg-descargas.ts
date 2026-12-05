@@ -7,6 +7,7 @@ import {
   type ContextoDetalle,
   type PartidaDetalle,
 } from "@/lib/detalle-financiero";
+import { demoWb } from "@/lib/demo-renombrar";
 
 // Descargas del financiero trimestral fuera de la pantalla de la entidad:
 //   - ZIP por partida del administrador (hojaPartidaTrimestre),
@@ -65,6 +66,6 @@ export async function descargarFinancieroTrimestre(params: {
   // Una guía por partida, después de las tres hojas de datos.
   for (const [partida, guia] of guias) XLSX.utils.book_append_sheet(wb, guia, `Guía ${partida}`);
   const nombre = entidadNombre.replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 60);
-  XLSX.writeFile(wb, `Financiero_trimestral_${nombre}_${periodo}.xlsx`);
+  XLSX.writeFile(demoWb(wb), `Financiero_trimestral_${nombre}_${periodo}.xlsx`);
   return { seco: n.SECO, cm: n.CM, cnm: n.CNM };
 }

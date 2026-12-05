@@ -71,3 +71,79 @@ export function iniciarRenombrado(): () => void {
     obsTitulo.disconnect();
   };
 }
+
+// ── Descargas ────────────────────────────────────────────────────────────────
+// Mismo cambio en los archivos que se descargan (Excel, Word, PDF).
+
+/** Recorre objetos y arreglos simples y cambia los textos. Deja intactas funciones y clases. */
+export function renombrarProfundo<T>(x: T): T {
+  if (typeof x === "string") return renombrarTexto(x) as unknown as T;
+  if (Array.isArray(x)) return x.map((v) => renombrarProfundo(v)) as unknown as T;
+  if (x && typeof x === "object" && Object.getPrototypeOf(x) === Object.prototype) {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(x as Record<string, unknown>)) out[k] = renombrarProfundo(v);
+    return out as T;
+  }
+  return x;
+}
+
+/** Libro de SheetJS (xlsx): celdas de texto y nombres de hojas. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function demoWb<W extends { SheetNames: string[]; Sheets: Record<string, any> }>(wb: W): W {
+  const nuevosNombres: string[] = [];
+  const nuevasHojas: Record<string, unknown> = {};
+  for (const nombre of wb.SheetNames) {
+    const hoja = wb.Sheets[nombre];
+    for (const ref of Object.keys(hoja)) {
+      if (ref.startsWith("!")) continue;
+      const c = hoja[ref];
+      if (c && typeof c.v === "string") {
+        c.v = renombrarTexto(c.v);
+        if (typeof c.w === "string") c.w = renombrarTexto(c.w);
+      }
+    }
+    const n = renombrarTexto(nombre);
+    nuevosNombres.push(n);
+    nuevasHojas[n] = hoja;
+  }
+  wb.SheetNames = nuevosNombres;
+  wb.Sheets = nuevasHojas;
+  return wb;
+}
+
+/** Libro de ExcelJS: celdas de texto (también texto enriquecido) y nombres de hojas. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function demoExcelJS(wb: any): void {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  wb.eachSheet((ws: any) => {
+    if (typeof ws.name === "string" && ws.name.includes("SECO")) ws.name = renombrarTexto(ws.name);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    ws.eachRow({ includeEmpty: false }, (row: any) => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      row.eachCell({ includeEmpty: false }, (cell: any) => {
+        const v = cell.value;
+        if (typeof v === "string") {
+          if (v.includes("SECO")) cell.value = renombrarTexto(v);
+        } else if (v && Array.isArray(v.richText)) {
+          cell.value = {
+            ...v,
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            richText: v.richText.map((r: any) => ({ ...r, text: renombrarTexto(r.text ?? "") })),
+          };
+        }
+      });
+    });
+  });
+}
+
+/** Documento Word ya generado: cambia el texto dentro del archivo. */
+export async function demoDocxBlob(blob: Blob): Promise<Blob> {
+  const { unzipSync, zipSync, strFromU8, strToU8 } = await import("fflate");
+  const archivos = unzipSync(new Uint8Array(await blob.arrayBuffer()));
+  for (const nombre of Object.keys(archivos)) {
+    if (!nombre.endsWith(".xml")) continue;
+    const xml = strFromU8(archivos[nombre]);
+    if (xml.includes("SECO")) archivos[nombre] = strToU8(renombrarTexto(xml));
+  }
+  return new Blob([zipSync(archivos)], { type: blob.type });
+}

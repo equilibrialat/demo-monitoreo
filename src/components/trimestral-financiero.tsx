@@ -12,6 +12,7 @@ import {
 } from "@/components/clasificacion-cascade";
 import { ComprobanteFormMecA } from "@/components/comprobante-form-mec-a";
 import { colorAvance } from "@/lib/semaforo";
+import { demoWb } from "@/lib/demo-renombrar";
 
 type Mecanismo = "A" | "B";
 type Fuente = "SECO" | "CM" | "CNM";
@@ -145,7 +146,7 @@ export function TrimestralFinanciero({
       XLSX.utils.book_append_sheet(wb, ws, "Detallado Gastos");
       const safe = (s: string) => s.replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 60);
       const entidadNombre = String((rows[0] as { entidad?: string }).entidad ?? "entidad");
-      XLSX.writeFile(wb, `detallado_gastos_mecA_${safe(entidadNombre)}.xlsx`);
+      XLSX.writeFile(demoWb(wb), `detallado_gastos_mecA_${safe(entidadNombre)}.xlsx`);
     } catch (e) {
       console.error(e);
       toast.error("No se pudo generar la descarga.");

@@ -27,6 +27,7 @@ import {
   type EstadoFilaImportacion,
   type ValorCelda,
 } from "@/lib/importar-comprobantes";
+import { demoWb } from "@/lib/demo-renombrar";
 
 /** Nombres exactos de las hojas de datos (plantilla y no cargadas). */
 export const HOJA_MOVIMIENTOS = "Movimientos";
@@ -350,7 +351,7 @@ export function descargarFilasNoCargadasBancos(
   ]);
   XLSX.utils.book_append_sheet(wb, hojaDatos(HOJA_MOV, aoaMov, ["Motivo"]), HOJA_MOVIMIENTOS);
   XLSX.utils.book_append_sheet(wb, hojaDatos(HOJA_APE, aoaApe, ["Motivo"]), HOJA_APERTURAS);
-  XLSX.writeFile(wb, nombreArchivo);
+  XLSX.writeFile(demoWb(wb), nombreArchivo);
 }
 
 // ─── Plantilla ──────────────────────────────────────────────────────────────
@@ -451,5 +452,5 @@ export function descargarPlantillaBancos(nombreArchivo: string): void {
   XLSX.utils.book_append_sheet(wb, hojaDatos(HOJA_MOV, mov), HOJA_MOVIMIENTOS);
   const ape = ejemplosApertura().map((v) => filaDeHoja(HOJA_APE, v));
   XLSX.utils.book_append_sheet(wb, hojaDatos(HOJA_APE, ape, [], FILAS_CON_FORMATO), HOJA_APERTURAS);
-  XLSX.writeFile(wb, nombreArchivo);
+  XLSX.writeFile(demoWb(wb), nombreArchivo);
 }
