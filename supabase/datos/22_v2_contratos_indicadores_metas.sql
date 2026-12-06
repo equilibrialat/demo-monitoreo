@@ -49,8 +49,18 @@ BEGIN
     RETURNING id INTO v_c;
     INSERT INTO contrato_producto (contrato_id, num_producto, nombre, actividad_id, tipo_gasto_cat_id, fuente, monto_soles, plazo_limite_entrega, fecha_presentacion, fecha_recepcion, estado_producto, fecha_no_objecion, is_demo) VALUES
      (v_c, 1, 'Línea de base de calidad de taza', v_act, v_cat, 'SECO', 9000, DATE '2026-08-31', DATE '2026-08-28', NULL, 'conforme', DATE '2026-09-04', false),
-     (v_c, 2, 'Informe de la campaña principal', v_act, v_cat, 'SECO', 9000, DATE '2026-11-30', NULL, DATE '2026-11-28', 'en_ejecucion', NULL, false),
+     (v_c, 2, 'Informe de la campaña principal', v_act, v_cat, 'SECO', 9000, DATE '2026-12-15', NULL, DATE '2026-11-28', 'en_ejecucion', NULL, false),
      (v_c, 3, 'Informe final y protocolo de beneficio', v_act, v_cat, 'SECO', 9000, DATE '2027-02-28', NULL, NULL, 'planificado', NULL, false);
+    -- Pago del producto 1 (octubre: el financiero Q3 de la Asociación está aprobado y bloquea Q3).
+    -- Ojo: con un comprobante, el trigger fn_bloquea_edicion_contrato_producto impide editar
+    -- cualquier producto del contrato; cambiar plazos antes de registrar pagos.
+    INSERT INTO comprobantes (ruc, fecha, fuente, moneda, is_demo, num_doc, periodo, concepto, clase_doc, igv_soles, proveedor, tipo_gasto,
+                              importe_usd, tipo_cambio, actividad_id, clasificacion, exonerado_igv, importe_soles, tipo_gasto_cat_id,
+                              total_registro_usd, contrato_producto_id, cierra_producto)
+    SELECT '20000000004', DATE '2026-10-09', 'SECO', 'PEN', false, 'E001-0112', '2026-Q4', 'Pago producto 1 · línea de base de calidad de taza', 'RHP', 0,
+           'Laboratorio de Catación Amazónico EIRL (demo)', 'servicios_consultoria', 2400, 3.75, cp.actividad_id, 'contrato', false, 9000,
+           cp.tipo_gasto_cat_id, 2400, cp.id, true
+    FROM contrato_producto cp WHERE cp.contrato_id = v_c AND cp.num_producto = 1;
   END IF;
 
   -- 4) TDR de la Asociación esperando el visado del CORE
