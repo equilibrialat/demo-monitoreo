@@ -21,6 +21,26 @@ Lo que se dejó fuera a propósito al copiar: archivo `.env` con claves, configu
 
 Ver `.env.example`. Las claves son las del proyecto Supabase `demo-monitoreo` y nunca se suben al repositorio.
 
+## Dónde vive
+
+- Base: Supabase, organización **Demo**, proyecto `demo-monitoreo` (id `waybiccwmrrbdvudhlug`). Antes de escribir en la base, confirma que es este proyecto.
+- Publicación: Cloudflare Workers, se despliega sola desde `main`: https://demo-monitoreo.diego-602.workers.dev
+
+## Cómo se arma la base (en orden)
+
+1. `supabase/estructura/01` a `06`: tipos, tablas, restricciones, funciones, vistas, llaves, triggers y RLS.
+2. `supabase/catalogos/07` y `07b`: catálogos y configuración (sin datos reales).
+3. Usuarios `@demo-monitoreo.test` (uno por perfil, más admin) y las 2 entidades ficticias.
+4. `supabase/datos/10` a `15`: datos ficticios. Todos se pueden volver a correr sin borrar nada.
+   - 10 · reportes mensuales jul-oct y trimestrales/financieros Q2-Q3
+   - 11 · contratos, TDR y remesas
+   - 12 · tablero de productos e `is_demo=false`
+   - 13 · contenido del trimestral técnico Q2 y Q3
+   - 14 · indicadores (asignación, contribuciones, avance)
+   - 15 · metas trimestrales 2026, `ppto_trimestral` y reasignaciones
+
 ## Estado
 
-Versión 1 en construcción: 2 entidades ficticias (una Mec A y una Mec B) y los 8 perfiles.
+Versión 1 terminada (2026-12-05): 2 entidades ficticias (Instituto Regional de Innovación Productiva, Mec A; Cooperativa Agraria Valle Verde, Mec B) y todos los perfiles. "SECO" se muestra como "Donante" solo en pantalla y descargas (`src/lib/demo-renombrar.ts`); la base no cambia.
+
+Pantallas que abren vacías a propósito: valorización de contrapartida no monetaria, informe anual y productos de conocimiento. Los productos "por vencer" del tablero pasan a vencido después del 18-dic-2026.
