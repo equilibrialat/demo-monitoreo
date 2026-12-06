@@ -15,6 +15,7 @@ import { AuthStatus } from "@/components/auth-status";
 import { registrarIngresoDelDia } from "@/lib/registrar-ingreso";
 import { EncuestaModalGlobal } from "@/components/encuesta-modal-global";
 import { entidadIdDeRutaLectura } from "@/lib/ver-como-entidad";
+import { DemoRecorrido } from "@/components/demo-recorrido";
 
 export const Route = createFileRoute("/_authenticated")({
   component: AuthenticatedLayout,
@@ -74,7 +75,12 @@ function AuthenticatedLayout() {
   // ML-01: dentro de "Ver como entidad", Dirección usa el layout estándar para
   // que el sidebar sea el menú real de la entidad.
   if (usuario.perfil === "direccion_general" && !entidadIdDeRutaLectura(pathname)) {
-    return <DireccionGeneralLayout />;
+    return (
+      <>
+        <DireccionGeneralLayout />
+        <DemoRecorrido />
+      </>
+    );
   }
 
   // Usuario SECO: layout propio de solo lectura (sin sidebar de edición ni acceso
@@ -83,6 +89,7 @@ function AuthenticatedLayout() {
     return (
       <IdiomaProvider>
         <SecoLayout />
+        <DemoRecorrido />
       </IdiomaProvider>
     );
   }
@@ -123,6 +130,7 @@ function AuthenticatedLayout() {
       </div>
       {/* Encuesta pendiente: solo entidad_implementadora (el componente decide). */}
       <EncuestaModalGlobal />
+      <DemoRecorrido />
     </SidebarProvider>
   );
 }
