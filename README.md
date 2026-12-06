@@ -38,9 +38,12 @@ Ver `.env.example`. Las claves son las del proyecto Supabase `demo-monitoreo` y 
    - 13 · contenido del trimestral técnico Q2 y Q3
    - 14 · indicadores (asignación, contribuciones, avance)
    - 15 · metas trimestrales 2026, `ppto_trimestral` y reasignaciones
+5. `supabase/datos/20` a `22` (versión 2): Agencia (Mec A, atrasada) y Asociación (Mec B, adelantada) con todos sus datos. Antes, crear en Supabase Auth los usuarios `entidad.c@` y `entidad.d@demo-monitoreo.test`.
+
+El recorrido guiado por perfil está en `src/components/demo-recorrido.tsx`.
 
 ## Estado
 
-Versión 1 terminada (2026-12-05): 2 entidades ficticias (Instituto Regional de Innovación Productiva, Mec A; Cooperativa Agraria Valle Verde, Mec B) y todos los perfiles. "SECO" se muestra como "Donante" solo en pantalla y descargas (`src/lib/demo-renombrar.ts`); la base no cambia.
+Versión 2 terminada (2026-12-05): 4 entidades ficticias (2 de Mec A y 2 de Mec B, con ritmos distintos), todos los perfiles y recorrido guiado. "SECO" se muestra como "Donante" solo en pantalla y descargas (`src/lib/demo-renombrar.ts`); la base no cambia.
 
 Pantallas que abren vacías a propósito: valorización de contrapartida no monetaria, informe anual y productos de conocimiento. Los productos "por vencer" del tablero pasan a vencido después del 18-dic-2026.
