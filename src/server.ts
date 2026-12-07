@@ -68,6 +68,9 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    // DEMO: deja el env del Worker (secretos de Cloudflare) a mano para las
+    // funciones del servidor, p. ej. el ingreso directo de la portada.
+    (globalThis as { __WORKER_ENV__?: unknown }).__WORKER_ENV__ = env;
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

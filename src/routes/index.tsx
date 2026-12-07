@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { ingresoDemo, type PerfilIngreso } from "@/lib/ingreso-demo.functions";
 import { PERFIL_DASHBOARD } from "@/lib/perfiles";
 import { AuthStatus } from "@/components/auth-status";
-import { ArrowRight, BarChart3, ClipboardCheck, Bell, Wallet, Building2, LineChart, Landmark, HandCoins, Loader2 } from "lucide-react";
+import { ArrowRight, Building2, LineChart, Landmark, HandCoins, Loader2 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -128,43 +128,6 @@ function Landing() {
             <IngresoPorPerfil />
           </div>
         </section>
-
-        {/* Capacidades */}
-        <section className="bg-slate-50 border-y border-slate-100">
-          <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20">
-            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400 mb-8">
-              Capacidades clave
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-              <Capability
-                index="01"
-                accent
-                icon={<ClipboardCheck className="h-5 w-5" />}
-                title="Planificación"
-                desc="Resultados, productos, actividades y recursos con cuadre presupuestario."
-              />
-              <Capability
-                index="02"
-                icon={<BarChart3 className="h-5 w-5" />}
-                title="Avance físico-financiero"
-                desc="Semáforos por meta y ejecución, con reportes mensuales y trimestrales."
-              />
-              <Capability
-                index="03"
-                icon={<Wallet className="h-5 w-5" />}
-                title="Tesorería y contratos"
-                desc="Comprobantes, desembolsos, conciliación bancaria y contratos."
-              />
-              <Capability
-                index="04"
-                icon={<Bell className="h-5 w-5" />}
-                title="Alertas y validación"
-                desc="Centro de alertas configurable y flujo de aprobación por niveles."
-              />
-            </div>
-          </div>
-        </section>
-
       </main>
 
       {/* Footer */}
@@ -293,40 +256,6 @@ function IngresoPorPerfil() {
           </span>
         </button>
       ))}
-    </div>
-  );
-}
-
-function Capability({
-  index,
-  icon,
-  title,
-  desc,
-  accent = false,
-}: {
-  index: string;
-  icon: React.ReactNode;
-  title: string;
-  desc: string;
-  accent?: boolean;
-}) {
-  return (
-    <div
-      className="group bg-white p-7 border-t-4 shadow-sm hover:shadow-md transition-shadow"
-      style={{ borderTopColor: accent ? PERU_RED : "#0f172a" }}
-    >
-      <div className="flex items-center justify-between mb-6">
-        <div className="w-11 h-11 bg-slate-100 flex items-center justify-center text-slate-900">
-          {icon}
-        </div>
-        <span className="text-xs font-bold text-slate-300 tracking-widest">
-          {index}
-        </span>
-      </div>
-      <h3 className="text-base font-bold uppercase tracking-tight text-slate-900 mb-2">
-        {title}
-      </h3>
-      <p className="text-sm text-slate-500 leading-relaxed">{desc}</p>
     </div>
   );
 }
