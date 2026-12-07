@@ -144,9 +144,9 @@ export const ES = {
   "mecA.titulo": "Modalidad Institucional · iniciativas por área estratégica",
   "mecA.subtitulo":
     "Cofinanciamiento del Donante · cifras en dólares (USD) · avance físico por indicadores (método provisional) · semáforo financiero calculado por la plataforma",
-  "mecA.cargando": "Cargando iniciativas del Modalidad Institucional…",
-  "mecA.error": "No se pudieron cargar las iniciativas del Modalidad Institucional.",
-  "mecA.vacio": "Sin iniciativas del Modalidad Institucional para mostrar.",
+  "mecA.cargando": "Cargando iniciativas de la Modalidad Institucional…",
+  "mecA.error": "No se pudieron cargar las iniciativas de la Modalidad Institucional.",
+  "mecA.vacio": "Sin iniciativas de la Modalidad Institucional para mostrar.",
 
   // ── ③ Mecanismo B ────────────────────────────────────────────────────────
   // Subtítulo idéntico al de ②, pero con clave propia: son dos secciones y una
@@ -154,9 +154,9 @@ export const ES = {
   "mecB.titulo": "Modalidad Productiva · iniciativas por cadena de valor",
   "mecB.subtitulo":
     "Cofinanciamiento del Donante · cifras en dólares (USD) · avance físico por indicadores (método provisional) · semáforo financiero calculado por la plataforma",
-  "mecB.cargando": "Cargando iniciativas del Modalidad Productiva…",
-  "mecB.error": "No se pudieron cargar las iniciativas del Modalidad Productiva.",
-  "mecB.vacio": "Sin iniciativas del Modalidad Productiva para mostrar.",
+  "mecB.cargando": "Cargando iniciativas de la Modalidad Productiva…",
+  "mecB.error": "No se pudieron cargar las iniciativas de la Modalidad Productiva.",
+  "mecB.vacio": "Sin iniciativas de la Modalidad Productiva para mostrar.",
 
   // ── ④ Ejecución del financiamiento SECO ──────────────────────────────────
   // Cuatro de estas cadenas coinciden textualmente con claves de `deck.*` /

@@ -90,14 +90,14 @@ function Page() {
           <h1 className="text-2xl font-bold">Avance de ejecución</h1>
           <p className="text-sm text-muted-foreground">
             Vista de solo lectura del avance de ejecución por iniciativa, con desglose por
-            resultado → producto → actividad (expandir / agrupar). Filtrable por mecanismo A/B.
+            resultado → producto → actividad (expandir / agrupar). Filtrable por modalidad.
           </p>
         </div>
         <div className="flex items-center gap-2">
           <Select value={mec} onValueChange={(v) => { setMec(v as "all" | "A" | "B"); setEntidadId(null); }}>
             <SelectTrigger className="w-36"><SelectValue placeholder="Mecanismo" /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">Todos los mec.</SelectItem>
+              <SelectItem value="all">Todas las modalidades</SelectItem>
               <SelectItem value="A">Mecanismo A</SelectItem>
               <SelectItem value="B">Mecanismo B</SelectItem>
             </SelectContent>
