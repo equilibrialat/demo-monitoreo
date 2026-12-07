@@ -20,20 +20,10 @@ const CUENTAS: Record<PerfilIngreso, { email: string; secreto: string }> = {
   donante: { email: "donante@demo-monitoreo.test", secreto: "DEMO_CLAVE_DONANTE" },
 };
 
-// Lee un secreto del Worker: primero process.env y, si no está, el env de
-// Cloudflare (cloudflare:workers). Nunca devuelve el valor al navegador.
+// Lee un secreto del Worker (Cloudflare lo expone en process.env con nodejs_compat).
+// Nunca devuelve el valor al navegador.
 async function leerSecreto(nombre: string): Promise<string | undefined> {
-  const desdeProcess = typeof process !== "undefined" ? process.env?.[nombre] : undefined;
-  if (desdeProcess) return desdeProcess;
-  try {
-    const mod = (await import(/* @vite-ignore */ "cloudflare:workers" as string)) as {
-      env?: Record<string, unknown>;
-    };
-    const v = mod.env?.[nombre];
-    return typeof v === "string" ? v : undefined;
-  } catch {
-    return undefined;
-  }
+  return typeof process !== "undefined" ? process.env?.[nombre] : undefined;
 }
 
 export const ingresoDemo = createServerFn({ method: "POST" })
