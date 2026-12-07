@@ -1,8 +1,12 @@
 import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
+import { useState } from "react";
+import { toast } from "sonner";
 import { useAuth } from "@/lib/auth-context";
+import { supabase } from "@/integrations/supabase/client";
+import { ingresoDemo, type PerfilIngreso } from "@/lib/ingreso-demo.functions";
 import { PERFIL_DASHBOARD } from "@/lib/perfiles";
 import { AuthStatus } from "@/components/auth-status";
-import { ArrowRight, BarChart3, ClipboardCheck, Bell, Wallet } from "lucide-react";
+import { ArrowRight, BarChart3, ClipboardCheck, Bell, Wallet, Building2, LineChart, Landmark, HandCoins, Loader2 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -77,7 +81,7 @@ function Landing() {
             className="inline-flex items-center gap-1.5 rounded-sm bg-slate-900 px-5 py-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white hover:bg-[color:var(--peru-red)] transition-colors active:scale-[0.97]"
             style={{ ["--peru-red" as never]: PERU_RED }}
           >
-            Ingresar <ArrowRight className="h-4 w-4" />
+            Ingresar con correo <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </header>
@@ -117,22 +121,11 @@ function Landing() {
                 programa, con trazabilidad y validación por niveles. Esta es una
                 versión de demostración: entidades, personas y montos son ficticios.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link
-                  to="/login"
-                  className="inline-flex items-center gap-1.5 rounded-sm bg-slate-900 px-6 py-3 text-sm font-semibold uppercase tracking-wider text-white hover:bg-[color:var(--peru-red)] transition-colors active:scale-[0.97]"
-                  style={{ ["--peru-red" as never]: PERU_RED }}
-                >
-                  Ingresar a la plataforma <ArrowRight className="h-4 w-4" />
-                </Link>
-                <a
-                  href="mailto:luva@equilibria.lat"
-                  className="inline-flex items-center rounded-sm border border-slate-200 px-6 py-3 text-sm font-semibold uppercase tracking-wider text-slate-700 hover:border-slate-900 hover:text-slate-900 transition-colors"
-                >
-                  ¿Necesitas ayuda?
-                </a>
-              </div>
+              <p className="mt-8 text-sm font-semibold uppercase tracking-wider text-slate-500">
+                Elige un perfil y entra directo, sin contraseña
+              </p>
             </div>
+            <IngresoPorPerfil />
           </div>
         </section>
 
@@ -213,6 +206,93 @@ function Landing() {
           </div>
         </div>
       </footer>
+    </div>
+  );
+}
+
+const PERFILES: {
+  id: PerfilIngreso;
+  nombre: string;
+  quien: string;
+  ve: string;
+  Icono: typeof Building2;
+}[] = [
+  {
+    id: "socio",
+    nombre: "Socio implementador",
+    quien: "Entidad A · Modalidad Institucional",
+    ve: "Planifica, registra su avance y gastos, y envía sus informes.",
+    Icono: Building2,
+  },
+  {
+    id: "monitoreo",
+    nombre: "Monitoreo",
+    quien: "Usuario de Monitoreo",
+    ve: "Sigue a las cuatro entidades, revisa informes y da la no objeción.",
+    Icono: LineChart,
+  },
+  {
+    id: "administracion",
+    nombre: "Administración",
+    quien: "Usuario de Administración",
+    ve: "Valida la parte financiera, los desembolsos y los contratos.",
+    Icono: Landmark,
+  },
+  {
+    id: "donante",
+    nombre: "Donante",
+    quien: "Usuario Donante · solo lectura",
+    ve: "Ve el avance del programa y los informes ya revisados.",
+    Icono: HandCoins,
+  },
+];
+
+function IngresoPorPerfil() {
+  const [entrando, setEntrando] = useState<PerfilIngreso | null>(null);
+
+  const entrar = async (perfil: PerfilIngreso) => {
+    setEntrando(perfil);
+    try {
+      await supabase.auth.signOut();
+      const tokens = await ingresoDemo({ data: { perfil } });
+      const { error } = await supabase.auth.setSession(tokens);
+      if (error) throw error;
+      // La portada redirige sola al panel del perfil cuando hay sesión.
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "No se pudo ingresar a la demo.");
+      setEntrando(null);
+    }
+  };
+
+  return (
+    <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {PERFILES.map(({ id, nombre, quien, ve, Icono }) => (
+        <button
+          key={id}
+          type="button"
+          onClick={() => entrar(id)}
+          disabled={entrando !== null}
+          className="group text-left rounded-sm border border-slate-200 bg-white p-5 hover:border-slate-900 hover:shadow-sm transition-all disabled:opacity-60 active:scale-[0.99]"
+        >
+          <div className="flex items-center gap-2">
+            <Icono className="h-5 w-5" style={{ color: PERU_RED }} />
+            <span className="text-base font-extrabold tracking-tight">{nombre}</span>
+          </div>
+          <p className="mt-1 text-xs text-slate-500">{quien}</p>
+          <p className="mt-3 text-sm text-slate-600 leading-relaxed">{ve}</p>
+          <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-900 group-hover:text-[color:var(--peru-red)]" style={{ ["--peru-red" as never]: PERU_RED }}>
+            {entrando === id ? (
+              <>
+                Entrando <Loader2 className="h-4 w-4 animate-spin" />
+              </>
+            ) : (
+              <>
+                Entrar <ArrowRight className="h-4 w-4" />
+              </>
+            )}
+          </span>
+        </button>
+      ))}
     </div>
   );
 }
