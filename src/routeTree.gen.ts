@@ -92,6 +92,7 @@ import { Route as AuthenticatedDashboardDireccionMonitoreoRouteImport } from './
 import { Route as AuthenticatedDashboardDireccionNoObjecionRouteImport } from './routes/_authenticated/dashboard.direccion.no-objecion'
 import { Route as AuthenticatedDashboardDireccionSemestralRouteImport } from './routes/_authenticated/dashboard.direccion.semestral'
 import { Route as AuthenticatedDashboardDireccionTdrRouteImport } from './routes/_authenticated/dashboard.direccion.tdr'
+import { Route as AuthenticatedDashboardDonanteIndexRouteImport } from './routes/_authenticated/dashboard.donante.index'
 import { Route as AuthenticatedDashboardEntidadIndexRouteImport } from './routes/_authenticated/dashboard.entidad.index'
 import { Route as AuthenticatedDashboardEntidadAlertasRouteImport } from './routes/_authenticated/dashboard.entidad.alertas'
 import { Route as AuthenticatedDashboardEntidadAnualRouteImport } from './routes/_authenticated/dashboard.entidad.anual'
@@ -140,11 +141,11 @@ import { Route as AuthenticatedDashboardMelKanbanRouteImport } from './routes/_a
 import { Route as AuthenticatedDashboardMelMensualRouteImport } from './routes/_authenticated/dashboard.mel.mensual'
 import { Route as AuthenticatedDashboardMelPlanificacionesRouteImport } from './routes/_authenticated/dashboard.mel.planificaciones'
 import { Route as AuthenticatedDashboardMelReportesDonanteRouteImport } from './routes/_authenticated/dashboard.mel.reportes-donante'
-import { Route as AuthenticatedDashboardMelSemaforoSecoRouteImport } from './routes/_authenticated/dashboard.mel.semaforo-seco'
+import { Route as AuthenticatedDashboardMelSemaforoDonanteRouteImport } from './routes/_authenticated/dashboard.mel.semaforo-donante'
 import { Route as AuthenticatedDashboardMelSemestralRouteImport } from './routes/_authenticated/dashboard.mel.semestral'
+import { Route as AuthenticatedDashboardMelTdrRouteImport } from './routes/_authenticated/dashboard.mel.tdr'
 import { Route as AuthenticatedDashboardMelTrimestralRouteImport } from './routes/_authenticated/dashboard.mel.trimestral'
-import { Route as AuthenticatedDashboardMelVistaSecoRouteImport } from './routes/_authenticated/dashboard.mel.vista-seco'
-import { Route as AuthenticatedDashboardSecoIndexRouteImport } from './routes/_authenticated/dashboard.seco.index'
+import { Route as AuthenticatedDashboardMelVistaDonanteRouteImport } from './routes/_authenticated/dashboard.mel.vista-donante'
 import { Route as AuthenticatedDashboardVerComoEntidadIndexRouteImport } from './routes/_authenticated/dashboard.ver-como-entidad.index'
 import { Route as AuthenticatedDashboardVerComoEntidadEntidadIdRouteImport } from './routes/_authenticated/dashboard.ver-como-entidad.$entidadId'
 import { Route as AuthenticatedDashboardAdministracionEntidadEntidadIdRouteImport } from './routes/_authenticated/dashboard.administracion.entidad.$entidadId'
@@ -730,6 +731,12 @@ const AuthenticatedDashboardDireccionTdrRoute =
     path: '/dashboard/direccion/tdr',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedDashboardDonanteIndexRoute =
+  AuthenticatedDashboardDonanteIndexRouteImport.update({
+    id: '/dashboard/donante/',
+    path: '/dashboard/donante/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedDashboardEntidadIndexRoute =
   AuthenticatedDashboardEntidadIndexRouteImport.update({
     id: '/dashboard/entidad/',
@@ -1018,10 +1025,10 @@ const AuthenticatedDashboardMelReportesDonanteRoute =
     path: '/dashboard/mel/reportes-donante',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedDashboardMelSemaforoSecoRoute =
-  AuthenticatedDashboardMelSemaforoSecoRouteImport.update({
-    id: '/dashboard/mel/semaforo-seco',
-    path: '/dashboard/mel/semaforo-seco',
+const AuthenticatedDashboardMelSemaforoDonanteRoute =
+  AuthenticatedDashboardMelSemaforoDonanteRouteImport.update({
+    id: '/dashboard/mel/semaforo-donante',
+    path: '/dashboard/mel/semaforo-donante',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedDashboardMelSemestralRoute =
@@ -1030,22 +1037,22 @@ const AuthenticatedDashboardMelSemestralRoute =
     path: '/dashboard/mel/semestral',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedDashboardMelTdrRoute =
+  AuthenticatedDashboardMelTdrRouteImport.update({
+    id: '/dashboard/mel/tdr',
+    path: '/dashboard/mel/tdr',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedDashboardMelTrimestralRoute =
   AuthenticatedDashboardMelTrimestralRouteImport.update({
     id: '/dashboard/mel/trimestral',
     path: '/dashboard/mel/trimestral',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedDashboardMelVistaSecoRoute =
-  AuthenticatedDashboardMelVistaSecoRouteImport.update({
-    id: '/dashboard/mel/vista-seco',
-    path: '/dashboard/mel/vista-seco',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedDashboardSecoIndexRoute =
-  AuthenticatedDashboardSecoIndexRouteImport.update({
-    id: '/dashboard/seco/',
-    path: '/dashboard/seco/',
+const AuthenticatedDashboardMelVistaDonanteRoute =
+  AuthenticatedDashboardMelVistaDonanteRouteImport.update({
+    id: '/dashboard/mel/vista-donante',
+    path: '/dashboard/mel/vista-donante',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedDashboardVerComoEntidadIndexRoute =
@@ -1793,10 +1800,11 @@ export interface FileRoutesByFullPath {
   '/dashboard/mel/mensual': typeof AuthenticatedDashboardMelMensualRoute
   '/dashboard/mel/planificaciones': typeof AuthenticatedDashboardMelPlanificacionesRoute
   '/dashboard/mel/reportes-donante': typeof AuthenticatedDashboardMelReportesDonanteRoute
-  '/dashboard/mel/semaforo-seco': typeof AuthenticatedDashboardMelSemaforoSecoRoute
+  '/dashboard/mel/semaforo-donante': typeof AuthenticatedDashboardMelSemaforoDonanteRoute
   '/dashboard/mel/semestral': typeof AuthenticatedDashboardMelSemestralRoute
+  '/dashboard/mel/tdr': typeof AuthenticatedDashboardMelTdrRoute
   '/dashboard/mel/trimestral': typeof AuthenticatedDashboardMelTrimestralRoute
-  '/dashboard/mel/vista-seco': typeof AuthenticatedDashboardMelVistaSecoRoute
+  '/dashboard/mel/vista-donante': typeof AuthenticatedDashboardMelVistaDonanteRoute
   '/dashboard/ver-como-entidad/$entidadId': typeof AuthenticatedDashboardVerComoEntidadEntidadIdRouteWithChildren
   '/dashboard/admin/': typeof AuthenticatedDashboardAdminIndexRoute
   '/dashboard/administracion/': typeof AuthenticatedDashboardAdministracionIndexRoute
@@ -1804,12 +1812,12 @@ export interface FileRoutesByFullPath {
   '/dashboard/coordinador-cadenas/': typeof AuthenticatedDashboardCoordinadorCadenasIndexRoute
   '/dashboard/coordinador-regional/': typeof AuthenticatedDashboardCoordinadorRegionalIndexRoute
   '/dashboard/direccion/': typeof AuthenticatedDashboardDireccionIndexRoute
+  '/dashboard/donante/': typeof AuthenticatedDashboardDonanteIndexRoute
   '/dashboard/entidad/': typeof AuthenticatedDashboardEntidadIndexRoute
   '/dashboard/gestor/': typeof AuthenticatedDashboardGestorIndexRoute
   '/dashboard/indicadores/': typeof AuthenticatedDashboardIndicadoresIndexRoute
   '/dashboard/informes/': typeof AuthenticatedDashboardInformesIndexRoute
   '/dashboard/mel/': typeof AuthenticatedDashboardMelIndexRoute
-  '/dashboard/seco/': typeof AuthenticatedDashboardSecoIndexRoute
   '/dashboard/ver-como-entidad/': typeof AuthenticatedDashboardVerComoEntidadIndexRoute
   '/dashboard/administracion/entidad/$entidadId': typeof AuthenticatedDashboardAdministracionEntidadEntidadIdRouteWithChildren
   '/dashboard/asesora/entidad/$entidadId': typeof AuthenticatedDashboardAsesoraEntidadEntidadIdRouteWithChildren
@@ -2018,22 +2026,23 @@ export interface FileRoutesByTo {
   '/dashboard/mel/mensual': typeof AuthenticatedDashboardMelMensualRoute
   '/dashboard/mel/planificaciones': typeof AuthenticatedDashboardMelPlanificacionesRoute
   '/dashboard/mel/reportes-donante': typeof AuthenticatedDashboardMelReportesDonanteRoute
-  '/dashboard/mel/semaforo-seco': typeof AuthenticatedDashboardMelSemaforoSecoRoute
+  '/dashboard/mel/semaforo-donante': typeof AuthenticatedDashboardMelSemaforoDonanteRoute
   '/dashboard/mel/semestral': typeof AuthenticatedDashboardMelSemestralRoute
+  '/dashboard/mel/tdr': typeof AuthenticatedDashboardMelTdrRoute
   '/dashboard/mel/trimestral': typeof AuthenticatedDashboardMelTrimestralRoute
-  '/dashboard/mel/vista-seco': typeof AuthenticatedDashboardMelVistaSecoRoute
+  '/dashboard/mel/vista-donante': typeof AuthenticatedDashboardMelVistaDonanteRoute
   '/dashboard/admin': typeof AuthenticatedDashboardAdminIndexRoute
   '/dashboard/administracion': typeof AuthenticatedDashboardAdministracionIndexRoute
   '/dashboard/asesora': typeof AuthenticatedDashboardAsesoraIndexRoute
   '/dashboard/coordinador-cadenas': typeof AuthenticatedDashboardCoordinadorCadenasIndexRoute
   '/dashboard/coordinador-regional': typeof AuthenticatedDashboardCoordinadorRegionalIndexRoute
   '/dashboard/direccion': typeof AuthenticatedDashboardDireccionIndexRoute
+  '/dashboard/donante': typeof AuthenticatedDashboardDonanteIndexRoute
   '/dashboard/entidad': typeof AuthenticatedDashboardEntidadIndexRoute
   '/dashboard/gestor': typeof AuthenticatedDashboardGestorIndexRoute
   '/dashboard/indicadores': typeof AuthenticatedDashboardIndicadoresIndexRoute
   '/dashboard/informes': typeof AuthenticatedDashboardInformesIndexRoute
   '/dashboard/mel': typeof AuthenticatedDashboardMelIndexRoute
-  '/dashboard/seco': typeof AuthenticatedDashboardSecoIndexRoute
   '/dashboard/ver-como-entidad': typeof AuthenticatedDashboardVerComoEntidadIndexRoute
   '/dashboard/asesora/indicadores-programa/anual': typeof AuthenticatedDashboardAsesoraIndicadoresProgramaAnualRoute
   '/dashboard/asesora/indicadores-programa/semestral': typeof AuthenticatedDashboardAsesoraIndicadoresProgramaSemestralRoute
@@ -2242,10 +2251,11 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/mel/mensual': typeof AuthenticatedDashboardMelMensualRoute
   '/_authenticated/dashboard/mel/planificaciones': typeof AuthenticatedDashboardMelPlanificacionesRoute
   '/_authenticated/dashboard/mel/reportes-donante': typeof AuthenticatedDashboardMelReportesDonanteRoute
-  '/_authenticated/dashboard/mel/semaforo-seco': typeof AuthenticatedDashboardMelSemaforoSecoRoute
+  '/_authenticated/dashboard/mel/semaforo-donante': typeof AuthenticatedDashboardMelSemaforoDonanteRoute
   '/_authenticated/dashboard/mel/semestral': typeof AuthenticatedDashboardMelSemestralRoute
+  '/_authenticated/dashboard/mel/tdr': typeof AuthenticatedDashboardMelTdrRoute
   '/_authenticated/dashboard/mel/trimestral': typeof AuthenticatedDashboardMelTrimestralRoute
-  '/_authenticated/dashboard/mel/vista-seco': typeof AuthenticatedDashboardMelVistaSecoRoute
+  '/_authenticated/dashboard/mel/vista-donante': typeof AuthenticatedDashboardMelVistaDonanteRoute
   '/_authenticated/dashboard/ver-como-entidad/$entidadId': typeof AuthenticatedDashboardVerComoEntidadEntidadIdRouteWithChildren
   '/_authenticated/dashboard/admin/': typeof AuthenticatedDashboardAdminIndexRoute
   '/_authenticated/dashboard/administracion/': typeof AuthenticatedDashboardAdministracionIndexRoute
@@ -2253,12 +2263,12 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/coordinador-cadenas/': typeof AuthenticatedDashboardCoordinadorCadenasIndexRoute
   '/_authenticated/dashboard/coordinador-regional/': typeof AuthenticatedDashboardCoordinadorRegionalIndexRoute
   '/_authenticated/dashboard/direccion/': typeof AuthenticatedDashboardDireccionIndexRoute
+  '/_authenticated/dashboard/donante/': typeof AuthenticatedDashboardDonanteIndexRoute
   '/_authenticated/dashboard/entidad/': typeof AuthenticatedDashboardEntidadIndexRoute
   '/_authenticated/dashboard/gestor/': typeof AuthenticatedDashboardGestorIndexRoute
   '/_authenticated/dashboard/indicadores/': typeof AuthenticatedDashboardIndicadoresIndexRoute
   '/_authenticated/dashboard/informes/': typeof AuthenticatedDashboardInformesIndexRoute
   '/_authenticated/dashboard/mel/': typeof AuthenticatedDashboardMelIndexRoute
-  '/_authenticated/dashboard/seco/': typeof AuthenticatedDashboardSecoIndexRoute
   '/_authenticated/dashboard/ver-como-entidad/': typeof AuthenticatedDashboardVerComoEntidadIndexRoute
   '/_authenticated/dashboard/administracion/entidad/$entidadId': typeof AuthenticatedDashboardAdministracionEntidadEntidadIdRouteWithChildren
   '/_authenticated/dashboard/asesora/entidad/$entidadId': typeof AuthenticatedDashboardAsesoraEntidadEntidadIdRouteWithChildren
@@ -2472,10 +2482,11 @@ export interface FileRouteTypes {
     | '/dashboard/mel/mensual'
     | '/dashboard/mel/planificaciones'
     | '/dashboard/mel/reportes-donante'
-    | '/dashboard/mel/semaforo-seco'
+    | '/dashboard/mel/semaforo-donante'
     | '/dashboard/mel/semestral'
+    | '/dashboard/mel/tdr'
     | '/dashboard/mel/trimestral'
-    | '/dashboard/mel/vista-seco'
+    | '/dashboard/mel/vista-donante'
     | '/dashboard/ver-como-entidad/$entidadId'
     | '/dashboard/admin/'
     | '/dashboard/administracion/'
@@ -2483,12 +2494,12 @@ export interface FileRouteTypes {
     | '/dashboard/coordinador-cadenas/'
     | '/dashboard/coordinador-regional/'
     | '/dashboard/direccion/'
+    | '/dashboard/donante/'
     | '/dashboard/entidad/'
     | '/dashboard/gestor/'
     | '/dashboard/indicadores/'
     | '/dashboard/informes/'
     | '/dashboard/mel/'
-    | '/dashboard/seco/'
     | '/dashboard/ver-como-entidad/'
     | '/dashboard/administracion/entidad/$entidadId'
     | '/dashboard/asesora/entidad/$entidadId'
@@ -2697,22 +2708,23 @@ export interface FileRouteTypes {
     | '/dashboard/mel/mensual'
     | '/dashboard/mel/planificaciones'
     | '/dashboard/mel/reportes-donante'
-    | '/dashboard/mel/semaforo-seco'
+    | '/dashboard/mel/semaforo-donante'
     | '/dashboard/mel/semestral'
+    | '/dashboard/mel/tdr'
     | '/dashboard/mel/trimestral'
-    | '/dashboard/mel/vista-seco'
+    | '/dashboard/mel/vista-donante'
     | '/dashboard/admin'
     | '/dashboard/administracion'
     | '/dashboard/asesora'
     | '/dashboard/coordinador-cadenas'
     | '/dashboard/coordinador-regional'
     | '/dashboard/direccion'
+    | '/dashboard/donante'
     | '/dashboard/entidad'
     | '/dashboard/gestor'
     | '/dashboard/indicadores'
     | '/dashboard/informes'
     | '/dashboard/mel'
-    | '/dashboard/seco'
     | '/dashboard/ver-como-entidad'
     | '/dashboard/asesora/indicadores-programa/anual'
     | '/dashboard/asesora/indicadores-programa/semestral'
@@ -2920,10 +2932,11 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/mel/mensual'
     | '/_authenticated/dashboard/mel/planificaciones'
     | '/_authenticated/dashboard/mel/reportes-donante'
-    | '/_authenticated/dashboard/mel/semaforo-seco'
+    | '/_authenticated/dashboard/mel/semaforo-donante'
     | '/_authenticated/dashboard/mel/semestral'
+    | '/_authenticated/dashboard/mel/tdr'
     | '/_authenticated/dashboard/mel/trimestral'
-    | '/_authenticated/dashboard/mel/vista-seco'
+    | '/_authenticated/dashboard/mel/vista-donante'
     | '/_authenticated/dashboard/ver-como-entidad/$entidadId'
     | '/_authenticated/dashboard/admin/'
     | '/_authenticated/dashboard/administracion/'
@@ -2931,12 +2944,12 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/coordinador-cadenas/'
     | '/_authenticated/dashboard/coordinador-regional/'
     | '/_authenticated/dashboard/direccion/'
+    | '/_authenticated/dashboard/donante/'
     | '/_authenticated/dashboard/entidad/'
     | '/_authenticated/dashboard/gestor/'
     | '/_authenticated/dashboard/indicadores/'
     | '/_authenticated/dashboard/informes/'
     | '/_authenticated/dashboard/mel/'
-    | '/_authenticated/dashboard/seco/'
     | '/_authenticated/dashboard/ver-como-entidad/'
     | '/_authenticated/dashboard/administracion/entidad/$entidadId'
     | '/_authenticated/dashboard/asesora/entidad/$entidadId'
@@ -3619,6 +3632,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardDireccionTdrRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/dashboard/donante/': {
+      id: '/_authenticated/dashboard/donante/'
+      path: '/dashboard/donante'
+      fullPath: '/dashboard/donante/'
+      preLoaderRoute: typeof AuthenticatedDashboardDonanteIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dashboard/entidad/': {
       id: '/_authenticated/dashboard/entidad/'
       path: '/dashboard/entidad'
@@ -3955,11 +3975,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardMelReportesDonanteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/dashboard/mel/semaforo-seco': {
-      id: '/_authenticated/dashboard/mel/semaforo-seco'
-      path: '/dashboard/mel/semaforo-seco'
-      fullPath: '/dashboard/mel/semaforo-seco'
-      preLoaderRoute: typeof AuthenticatedDashboardMelSemaforoSecoRouteImport
+    '/_authenticated/dashboard/mel/semaforo-donante': {
+      id: '/_authenticated/dashboard/mel/semaforo-donante'
+      path: '/dashboard/mel/semaforo-donante'
+      fullPath: '/dashboard/mel/semaforo-donante'
+      preLoaderRoute: typeof AuthenticatedDashboardMelSemaforoDonanteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/dashboard/mel/semestral': {
@@ -3969,6 +3989,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardMelSemestralRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/dashboard/mel/tdr': {
+      id: '/_authenticated/dashboard/mel/tdr'
+      path: '/dashboard/mel/tdr'
+      fullPath: '/dashboard/mel/tdr'
+      preLoaderRoute: typeof AuthenticatedDashboardMelTdrRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dashboard/mel/trimestral': {
       id: '/_authenticated/dashboard/mel/trimestral'
       path: '/dashboard/mel/trimestral'
@@ -3976,18 +4003,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardMelTrimestralRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/dashboard/mel/vista-seco': {
-      id: '/_authenticated/dashboard/mel/vista-seco'
-      path: '/dashboard/mel/vista-seco'
-      fullPath: '/dashboard/mel/vista-seco'
-      preLoaderRoute: typeof AuthenticatedDashboardMelVistaSecoRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/dashboard/seco/': {
-      id: '/_authenticated/dashboard/seco/'
-      path: '/dashboard/seco'
-      fullPath: '/dashboard/seco/'
-      preLoaderRoute: typeof AuthenticatedDashboardSecoIndexRouteImport
+    '/_authenticated/dashboard/mel/vista-donante': {
+      id: '/_authenticated/dashboard/mel/vista-donante'
+      path: '/dashboard/mel/vista-donante'
+      fullPath: '/dashboard/mel/vista-donante'
+      preLoaderRoute: typeof AuthenticatedDashboardMelVistaDonanteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/dashboard/ver-como-entidad/': {
@@ -5030,10 +5050,11 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardMelMensualRoute: typeof AuthenticatedDashboardMelMensualRoute
   AuthenticatedDashboardMelPlanificacionesRoute: typeof AuthenticatedDashboardMelPlanificacionesRoute
   AuthenticatedDashboardMelReportesDonanteRoute: typeof AuthenticatedDashboardMelReportesDonanteRoute
-  AuthenticatedDashboardMelSemaforoSecoRoute: typeof AuthenticatedDashboardMelSemaforoSecoRoute
+  AuthenticatedDashboardMelSemaforoDonanteRoute: typeof AuthenticatedDashboardMelSemaforoDonanteRoute
   AuthenticatedDashboardMelSemestralRoute: typeof AuthenticatedDashboardMelSemestralRoute
+  AuthenticatedDashboardMelTdrRoute: typeof AuthenticatedDashboardMelTdrRoute
   AuthenticatedDashboardMelTrimestralRoute: typeof AuthenticatedDashboardMelTrimestralRoute
-  AuthenticatedDashboardMelVistaSecoRoute: typeof AuthenticatedDashboardMelVistaSecoRoute
+  AuthenticatedDashboardMelVistaDonanteRoute: typeof AuthenticatedDashboardMelVistaDonanteRoute
   AuthenticatedDashboardVerComoEntidadEntidadIdRoute: typeof AuthenticatedDashboardVerComoEntidadEntidadIdRouteWithChildren
   AuthenticatedDashboardAdminIndexRoute: typeof AuthenticatedDashboardAdminIndexRoute
   AuthenticatedDashboardAdministracionIndexRoute: typeof AuthenticatedDashboardAdministracionIndexRoute
@@ -5041,11 +5062,11 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardCoordinadorCadenasIndexRoute: typeof AuthenticatedDashboardCoordinadorCadenasIndexRoute
   AuthenticatedDashboardCoordinadorRegionalIndexRoute: typeof AuthenticatedDashboardCoordinadorRegionalIndexRoute
   AuthenticatedDashboardDireccionIndexRoute: typeof AuthenticatedDashboardDireccionIndexRoute
+  AuthenticatedDashboardDonanteIndexRoute: typeof AuthenticatedDashboardDonanteIndexRoute
   AuthenticatedDashboardEntidadIndexRoute: typeof AuthenticatedDashboardEntidadIndexRoute
   AuthenticatedDashboardGestorIndexRoute: typeof AuthenticatedDashboardGestorIndexRoute
   AuthenticatedDashboardInformesIndexRoute: typeof AuthenticatedDashboardInformesIndexRoute
   AuthenticatedDashboardMelIndexRoute: typeof AuthenticatedDashboardMelIndexRoute
-  AuthenticatedDashboardSecoIndexRoute: typeof AuthenticatedDashboardSecoIndexRoute
   AuthenticatedDashboardVerComoEntidadIndexRoute: typeof AuthenticatedDashboardVerComoEntidadIndexRoute
   AuthenticatedDashboardAdministracionEntidadEntidadIdRoute: typeof AuthenticatedDashboardAdministracionEntidadEntidadIdRouteWithChildren
   AuthenticatedDashboardAsesoraEntidadEntidadIdRoute: typeof AuthenticatedDashboardAsesoraEntidadEntidadIdRouteWithChildren
@@ -5294,14 +5315,15 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedDashboardMelPlanificacionesRoute,
   AuthenticatedDashboardMelReportesDonanteRoute:
     AuthenticatedDashboardMelReportesDonanteRoute,
-  AuthenticatedDashboardMelSemaforoSecoRoute:
-    AuthenticatedDashboardMelSemaforoSecoRoute,
+  AuthenticatedDashboardMelSemaforoDonanteRoute:
+    AuthenticatedDashboardMelSemaforoDonanteRoute,
   AuthenticatedDashboardMelSemestralRoute:
     AuthenticatedDashboardMelSemestralRoute,
+  AuthenticatedDashboardMelTdrRoute: AuthenticatedDashboardMelTdrRoute,
   AuthenticatedDashboardMelTrimestralRoute:
     AuthenticatedDashboardMelTrimestralRoute,
-  AuthenticatedDashboardMelVistaSecoRoute:
-    AuthenticatedDashboardMelVistaSecoRoute,
+  AuthenticatedDashboardMelVistaDonanteRoute:
+    AuthenticatedDashboardMelVistaDonanteRoute,
   AuthenticatedDashboardVerComoEntidadEntidadIdRoute:
     AuthenticatedDashboardVerComoEntidadEntidadIdRouteWithChildren,
   AuthenticatedDashboardAdminIndexRoute: AuthenticatedDashboardAdminIndexRoute,
@@ -5315,6 +5337,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedDashboardCoordinadorRegionalIndexRoute,
   AuthenticatedDashboardDireccionIndexRoute:
     AuthenticatedDashboardDireccionIndexRoute,
+  AuthenticatedDashboardDonanteIndexRoute:
+    AuthenticatedDashboardDonanteIndexRoute,
   AuthenticatedDashboardEntidadIndexRoute:
     AuthenticatedDashboardEntidadIndexRoute,
   AuthenticatedDashboardGestorIndexRoute:
@@ -5322,7 +5346,6 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardInformesIndexRoute:
     AuthenticatedDashboardInformesIndexRoute,
   AuthenticatedDashboardMelIndexRoute: AuthenticatedDashboardMelIndexRoute,
-  AuthenticatedDashboardSecoIndexRoute: AuthenticatedDashboardSecoIndexRoute,
   AuthenticatedDashboardVerComoEntidadIndexRoute:
     AuthenticatedDashboardVerComoEntidadIndexRoute,
   AuthenticatedDashboardAdministracionEntidadEntidadIdRoute:

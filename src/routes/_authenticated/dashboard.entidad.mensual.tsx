@@ -967,7 +967,7 @@ function ReportePanel({
   // programadas desmarcadas no salen (regla del 15-oct).
   const actsReporte = visibleActs.filter((a) => isSeleccionada(a.id) || extras.includes(a.id));
 
-  // Word con el formato del Programa (Fabiola, 17-nov): cabecera, resumen
+  // Word con el formato del Programa (Monitoreo, 17-nov): cabecera, resumen
   // ejecutivo, panorama del mes, tabla por resultado, producto y actividad, y
   // próximos pasos. Sale de lo que está en pantalla (incluye lo no guardado).
   async function descargarWord() {

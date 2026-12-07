@@ -9,7 +9,7 @@
 
 ## Para qué existe
 
-Mostrar a equipos externos cómo funciona la plataforma de monitoreo (todos los perfiles y pantallas), sin exponer información real.
+Mostrar a equipos externos cómo funciona la plataforma de monitoreo, con cuatro perfiles y sin exponer información real.
 
 ## Origen del código
 
@@ -40,10 +40,23 @@ Ver `.env.example`. Las claves son las del proyecto Supabase `demo-monitoreo` y 
    - 15 · metas trimestrales 2026, `ppto_trimestral` y reasignaciones
 5. `supabase/datos/20` a `22` (versión 2): Agencia (Mec A, atrasada) y Asociación (Mec B, adelantada) con todos sus datos. Antes, crear en Supabase Auth los usuarios `entidad.c@` y `entidad.d@demo-monitoreo.test`.
 
+6. `supabase/datos/23` (versión 3): cuatro perfiles y anonimización de la base. Deja un solo paso de visado (Monitoreo) en informes técnicos, TDR y reasignaciones; renombra usuarios, correos (`monitoreo@`, `donante@`) y regiones; bloquea las cuentas retiradas; marco lógico ficticio.
+
 El recorrido guiado por perfil está en `src/components/demo-recorrido.tsx`.
 
 ## Estado
 
-Versión 2 terminada (2026-12-05): 4 entidades ficticias (2 de Mec A y 2 de Mec B, con ritmos distintos), todos los perfiles y recorrido guiado. "SECO" se muestra como "Donante" solo en pantalla y descargas (`src/lib/demo-renombrar.ts`); la base no cambia.
+Versión 3 (2026-12-07): la demo se anonimiza y queda con cuatro perfiles.
+
+| Perfil | Usuario | Qué hace |
+|---|---|---|
+| Socio implementador | `entidad.a@` a `entidad.d@` | Una cuenta por entidad: planifica, reporta, contrata, pide reasignaciones. |
+| Monitoreo | `monitoreo@` | Valida los informes técnicos, visa los TDR, da la no objeción de reasignaciones, indicadores y vista del Donante. |
+| Administración | `administracion@` | Revisión financiera, remesas, bancos y contratos. |
+| Donante | `donante@` | Vista de solo lectura en `/dashboard/donante`. |
+
+`admin@` queda para mantenimiento (no se muestra). Las cuentas `core@`, `cadenas@`, `asesora@`, `gestor@` y `direccion@` están bloqueadas y sus pantallas redirigen al inicio.
+
+En pantalla y en las descargas (`src/lib/demo-renombrar.ts`): "SECO" → "Donante", Mecanismo A/B → Modalidad Institucional/Productiva, roles retirados → "Monitoreo", sin marcas del programa. Los anexos se nombran por su contenido, sin número. Los valores internos de la base (por ejemplo la fuente `SECO` o el mecanismo `A`/`B`) no cambian.
 
 Pantallas que abren vacías a propósito: valorización de contrapartida no monetaria, informe anual y productos de conocimiento. Los productos "por vencer" del tablero pasan a vencido después del 18-dic-2026.

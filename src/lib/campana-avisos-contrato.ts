@@ -6,7 +6,7 @@ import { RUTA_KANBAN } from "@/lib/campana-productos";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Sección "Contratos" de la campana-hub. SOLO LECTURA de `v_avisos_contrato`,
-// que reporta dos cosas que el equipo HELVETAS necesita ver apenas pasan:
+// que reporta dos cosas que el equipo del programa necesita ver apenas pasan:
 //   contrato_directo → un contrato del Mec B registrado sin TDR de origen.
 //   cruce_tramo      → un contrato por encima de lo que el TDR tenía aprobado.
 //

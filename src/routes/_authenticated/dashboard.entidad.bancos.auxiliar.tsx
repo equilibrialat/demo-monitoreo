@@ -45,7 +45,7 @@ export function BancosAuxiliarEntidadPage() {
     <div className="space-y-4">
       <div>
         <h1 className="text-xl font-semibold">Auxiliar de Bancos</h1>
-        <p className="text-sm text-muted-foreground">Captura mensual de movimientos bancarios (Anexo 9.4) · Fuente SECO · Soles.</p>
+        <p className="text-sm text-muted-foreground">Captura mensual de movimientos bancarios · Fuente SECO · Soles.</p>
       </div>
       <BancosAuxiliar entidadId={entidadId} entidadNombre={nombre} readOnly={soloLectura} />
     </div>

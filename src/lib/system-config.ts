@@ -32,7 +32,7 @@ export const PREFIJO_PARAMS_CONTRATOS = "contratos.";
 
 const KEY_PRODUCTO_POR_VENCER = "contratos.producto_por_vencer_dias";
 const KEY_CONTRATO_POR_VENCER = "contratos.contrato_por_vencer_dias";
-const KEY_ALERTA_HELVETAS = "contratos.alerta_helvetas_dias_habiles";
+const KEY_ALERTA_EQUIPO = "contratos.alerta_helvetas_dias_habiles";
 
 const KEY_TDR_TOPE_CORE = "contratos.tdr_tope_core_soles";
 const KEY_TDR_TOPE_COORDINACION = "contratos.tdr_tope_coordinacion_soles";
@@ -45,8 +45,8 @@ export type ParamsContratos = {
   productoPorVencerDias: number;
   /** Días de vigencia en que un contrato empieza a avisar. */
   contratoPorVencerDias: number;
-  /** Días hábiles de vencido tras los que se avisa al equipo HELVETAS. */
-  alertaHelvetasDiasHabiles: number;
+  /** Días hábiles de vencido tras los que se avisa al equipo del programa. */
+  alertaEquipoDiasHabiles: number;
 };
 
 export type ParamsTdr = {
@@ -187,18 +187,18 @@ export function useParamsContratos(): ParamsContratosResult {
   // ── Grupo kanban ──────────────────────────────────────────────────────────
   const productoPorVencerDias = numeroDeJsonb(byKey.get(KEY_PRODUCTO_POR_VENCER));
   const contratoPorVencerDias = numeroDeJsonb(byKey.get(KEY_CONTRATO_POR_VENCER));
-  const alertaHelvetasDiasHabiles = numeroDeJsonb(byKey.get(KEY_ALERTA_HELVETAS));
+  const alertaEquipoDiasHabiles = numeroDeJsonb(byKey.get(KEY_ALERTA_EQUIPO));
 
   const kanbanOk =
     productoPorVencerDias != null &&
     contratoPorVencerDias != null &&
-    alertaHelvetasDiasHabiles != null;
+    alertaEquipoDiasHabiles != null;
 
   const params: ParamsContratos | null = kanbanOk
     ? {
         productoPorVencerDias: productoPorVencerDias!,
         contratoPorVencerDias: contratoPorVencerDias!,
-        alertaHelvetasDiasHabiles: alertaHelvetasDiasHabiles!,
+        alertaEquipoDiasHabiles: alertaEquipoDiasHabiles!,
       }
     : null;
 

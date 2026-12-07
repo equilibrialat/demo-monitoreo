@@ -501,7 +501,7 @@ function Panel({
     },
   });
 
-  // MEL-TRIM-01: Tabla 2 del Word (formato de Fabiola). Presupuesto y avance de
+  // MEL-TRIM-01: Tabla 2 del Word (formato de Monitoreo). Presupuesto y avance de
   // ejecución por actividad y fuente, acumulados a la fecha, de las mismas filas
   // nivel='actividad' de v_avance_ejecucion que usa la pantalla Avance de
   // ejecución (vigente, avance_acumulado = ejecutado + comprometido, pct_avance).
@@ -1630,7 +1630,7 @@ function Panel({
   const mostrarPropuestaIA = iaPendientesPropuesta.length > 0
     || (mesesSinAprobar.length > 0 && !bloqueado && !iaYaCorrio);
   const [confirmPropuestaOpen, setConfirmPropuestaOpen] = useState(false);
-  // Bloqueo de cajas antes de la IA (Fabiola, 30-nov): si la entidad escribe antes de
+  // Bloqueo de cajas antes de la IA (Monitoreo, 30-nov): si la entidad escribe antes de
   // la propuesta, la IA no propone en esa caja y solo corre una vez por producto.
   // Claves "periodo|producto_id". iaFallos: motivo del último fallo de la propuesta;
   // escribirAMano: productos que la entidad desbloqueó en esta sesión tras un fallo.
@@ -1757,7 +1757,7 @@ function Panel({
   const iaOcupado = iaPreguntasMut.isPending || iaRedactarMut.isPending || iaPropuestaMut.isPending || iaIncorporarMut.isPending;
 
 
-  // MEL-TRIM-01: datos del Word en el formato de Fabiola (por resultado y
+  // MEL-TRIM-01: datos del Word en el formato de Monitoreo (por resultado y
   // producto). Solo arma lo que la pantalla ya leyó; no consulta nada nuevo
   // salvo las filas por actividad de v_avance_ejecucion (Tabla 2).
   function datosInforme(): InformeTrimestralTecnico {

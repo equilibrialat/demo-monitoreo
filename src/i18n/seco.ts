@@ -35,17 +35,17 @@ import {
 // nombre de la clave a la vista.
 
 export const ES = {
-  "cabecera.titulo": "Vista SECO — Resumen del programa",
+  "cabecera.titulo": "Vista del Donante — Resumen del programa",
   "cabecera.seccionCifras": "Cifras marco del programa",
   // El período del reporte y la fecha de corte son DATO (v_seco_parametros):
   // entran por placeholder y nunca viajan literales dentro de la cadena.
   "cabecera.pillReporte": "Reporte {periodo}",
   "cabecera.subtitulo":
-    "Programa (demo) · Mecanismos A y B · cifras marco en francos suizos (CHF) · ejecución en dólares (USD)",
+    "Programa (demo) · Modalidades Institucional y Productiva · cifras marco en dólares (USD) · ejecución en dólares (USD)",
   "cabecera.corteFinanciero": "Cifras financieras: acumulado del programa · al {fecha}",
   "cabecera.cargando": "Cargando cifras del programa…",
   "cabecera.vacio":
-    "Cifras marco por definir (vigencias, duración y contribuciones SECO / nacional / global).",
+    "Cifras marco por definir (vigencias, duración y contribuciones del Donante / nacional / global).",
   // ── ① Cifras marco · valores que emite fmtCifra ───────────────────────────
   // El número entra CRUDO por {count}: `interpolar` hace String(valor), que es
   // idéntico al `${val}` de origin/main. Nada de fmtNum acá — con miles el
@@ -100,7 +100,7 @@ export const ES = {
   // mismo texto, no dos cadenas que casualmente coinciden.
   "deck.narrativaPendiente": "Principales avances — pendiente de carga narrativa.",
   "deck.focalizacion": "Focalización",
-  "deck.cifra.presupuesto": "Presupuesto SECO",
+  "deck.cifra.presupuesto": "Presupuesto del Donante",
   "deck.cifra.avanceAcumulado": "Avance acumulado",
   "deck.cifra.saldo": "Saldo",
   "deck.cifra.avanceEjecucion": "Avance de ejecución",
@@ -120,10 +120,10 @@ export const ES = {
   // traducen sin tocar nada del filtro. Los agrupadores y las entidades sí son
   // nombres propios de dato y no entran a este diccionario.
   "foco.subtitulo":
-    "Mecanismo → {nivel} → entidad. Al enfocar, el deck se reduce al subconjunto elegido y las cifras del encabezado se recalculan sobre él.",
+    "Modalidad → {nivel} → entidad. Al enfocar, el deck se reduce al subconjunto elegido y las cifras del encabezado se recalculan sobre él.",
   "foco.nivel.area": "área estratégica",
   "foco.nivel.cadena": "cadena de valor",
-  "foco.rotulo.mecanismo": "Mecanismo",
+  "foco.rotulo.mecanismo": "Modalidad",
   "foco.rotulo.area": "Área estratégica",
   "foco.rotulo.cadena": "Cadena de valor",
   "foco.rotulo.entidad": "Entidad",
@@ -131,8 +131,8 @@ export const ES = {
   "foco.todo.areas": "Todas las áreas",
   "foco.todo.cadenas": "Todas las cadenas",
   "foco.todo.entidades": "Todas las entidades",
-  "foco.opcion.mecA": "Mecanismo A",
-  "foco.opcion.mecB": "Mecanismo B",
+  "foco.opcion.mecA": "Modalidad Institucional",
+  "foco.opcion.mecB": "Modalidad Productiva",
   "foco.todoPrograma": "Todo el programa",
   "foco.resumen.titulo": "Resumen del foco",
   "foco.resumen.meta":
@@ -141,22 +141,22 @@ export const ES = {
     "{count} iniciativa · cifras en dólares (USD) · recalculado sobre el subconjunto enfocado",
 
   // ── ② Mecanismo A ────────────────────────────────────────────────────────
-  "mecA.titulo": "Mecanismo A · iniciativas por área estratégica",
+  "mecA.titulo": "Modalidad Institucional · iniciativas por área estratégica",
   "mecA.subtitulo":
-    "Cofinanciamiento SECO · cifras en dólares (USD) · avance físico por indicadores (método provisional) · semáforo financiero calculado por la plataforma",
-  "mecA.cargando": "Cargando iniciativas del Mecanismo A…",
-  "mecA.error": "No se pudieron cargar las iniciativas del Mecanismo A.",
-  "mecA.vacio": "Sin iniciativas del Mecanismo A para mostrar.",
+    "Cofinanciamiento del Donante · cifras en dólares (USD) · avance físico por indicadores (método provisional) · semáforo financiero calculado por la plataforma",
+  "mecA.cargando": "Cargando iniciativas del Modalidad Institucional…",
+  "mecA.error": "No se pudieron cargar las iniciativas del Modalidad Institucional.",
+  "mecA.vacio": "Sin iniciativas del Modalidad Institucional para mostrar.",
 
   // ── ③ Mecanismo B ────────────────────────────────────────────────────────
   // Subtítulo idéntico al de ②, pero con clave propia: son dos secciones y una
   // puede cambiar sin arrastrar a la otra.
-  "mecB.titulo": "Mecanismo B · iniciativas por cadena de valor",
+  "mecB.titulo": "Modalidad Productiva · iniciativas por cadena de valor",
   "mecB.subtitulo":
-    "Cofinanciamiento SECO · cifras en dólares (USD) · avance físico por indicadores (método provisional) · semáforo financiero calculado por la plataforma",
-  "mecB.cargando": "Cargando iniciativas del Mecanismo B…",
-  "mecB.error": "No se pudieron cargar las iniciativas del Mecanismo B.",
-  "mecB.vacio": "Sin iniciativas del Mecanismo B para mostrar.",
+    "Cofinanciamiento del Donante · cifras en dólares (USD) · avance físico por indicadores (método provisional) · semáforo financiero calculado por la plataforma",
+  "mecB.cargando": "Cargando iniciativas del Modalidad Productiva…",
+  "mecB.error": "No se pudieron cargar las iniciativas del Modalidad Productiva.",
+  "mecB.vacio": "Sin iniciativas del Modalidad Productiva para mostrar.",
 
   // ── ④ Ejecución del financiamiento SECO ──────────────────────────────────
   // Cuatro de estas cadenas coinciden textualmente con claves de `deck.*` /
@@ -164,53 +164,53 @@ export const ES = {
   // el "Resumen del foco" porque son el MISMO componente (CifraDeck); ④ pinta
   // sus propias tarjetas dg-kpi. Mismo criterio que mecA/mecB.subtitulo: dos
   // secciones distintas, una puede cambiar sin arrastrar a la otra.
-  "consolidacion.titulo": "Ejecución del financiamiento SECO",
+  "consolidacion.titulo": "Ejecución del financiamiento del Donante",
   "consolidacion.subtitulo":
-    "Cofinanciamiento SECO · cifras en dólares (USD) · avance acumulado = ejecutado + comprometido",
+    "Cofinanciamiento del Donante · cifras en dólares (USD) · avance acumulado = ejecutado + comprometido",
   "consolidacion.cargando": "Cargando consolidación financiera…",
   "consolidacion.error": "No se pudo cargar la consolidación financiera.",
-  "consolidacion.vacio": "Sin datos de cofinanciamiento SECO para mostrar.",
+  "consolidacion.vacio": "Sin datos de cofinanciamiento del Donante para mostrar.",
   // Títulos de las tres tarjetas. Display puro: la llave de la tarjeta sigue
   // siendo "A" / "B" / "total" y no se traduce.
-  "consolidacion.tarjeta.mecA": "Mecanismo A",
-  "consolidacion.tarjeta.mecB": "Mecanismo B",
+  "consolidacion.tarjeta.mecA": "Modalidad Institucional",
+  "consolidacion.tarjeta.mecB": "Modalidad Productiva",
   "consolidacion.tarjeta.totalPrograma": "Total programa",
-  "consolidacion.cifra.presupuesto": "Presupuesto SECO",
+  "consolidacion.cifra.presupuesto": "Presupuesto del Donante",
   "consolidacion.cifra.avanceEjecucion": "Avance de ejecución",
   "consolidacion.cifra.avanceAcumulado": "Avance acumulado",
   "consolidacion.cifra.saldo": "Saldo",
   "consolidacion.pendiente": "Ejecución pendiente de carga.",
   // S6·2b · layout (seco-layout.tsx)
-  "layout.marca.vista": "Vista SECO",
+  "layout.marca.vista": "Vista del Donante",
   "layout.marca.fase": "Versión de demostración",
-  "layout.perfil.nombreFallback": "Usuario SECO",
+  "layout.perfil.nombreFallback": "Donante",
   "layout.perfil.soloLectura": "Solo lectura",
   "layout.nav.seccion": "Reporte del programa",
   "layout.nav.resumen": "Resumen del programa",
-  "layout.nav.mecA": "Mecanismo A",
-  "layout.nav.mecB": "Mecanismo B",
+  "layout.nav.mecA": "Modalidad Institucional",
+  "layout.nav.mecB": "Modalidad Productiva",
   "layout.nav.consolidacion": "Consolidación financiera",
   "layout.pie.moneda": "Moneda",
   "layout.pie.monedaValor": "Dólares (USD)",
-  "layout.pie.monedaNota": "CHF por definir",
+  "layout.pie.monedaNota": "USD por definir",
   "layout.aria.abrirMenu": "Abrir menú",
-  "layout.bc.actual": "Vista SECO",
+  "layout.bc.actual": "Vista del Donante",
   "layout.btn.cerrarSesion": "Cerrar sesión",
 } as const;
 
 export type ClaveI18n = keyof typeof ES;
 
 export const EN: Partial<Record<ClaveI18n, string>> = {
-  "cabecera.titulo": "SECO View — Programme Overview",
+  "cabecera.titulo": "Donor View — Programme Overview",
   "cabecera.seccionCifras": "Programme Framework Figures",
   // Período y fecha de corte siguen entrando por placeholder, igual que en ES.
   "cabecera.pillReporte": "Report {periodo}",
   "cabecera.subtitulo":
-    "Programme (demo) · Mechanisms A and B · framework figures in Swiss francs (CHF) · execution in US dollars (USD)",
+    "Programme (demo) · Institutional and Productive tracks · framework figures in US dollars (USD) · execution in US dollars (USD)",
   "cabecera.corteFinanciero": "Financial figures: programme cumulative · as at {fecha}",
   "cabecera.cargando": "Loading programme figures…",
   "cabecera.vacio":
-    "Framework figures to be defined (validity periods, duration and SECO / national / global contributions).",
+    "Framework figures to be defined (validity periods, duration and donor / national / global contributions).",
   // ① Cifras marco. Acá el plural sí funciona como plural: base = forma de
   // "muchos", `_one` propio para el singular. Con count ≠ 1 la resolución da dos
   // saltos — EN "…_other" no existe → ES "…_other" tampoco → base EN —, y el
@@ -250,7 +250,7 @@ export const EN: Partial<Record<ClaveI18n, string>> = {
   // Molde deck compartido por ②③ y por el panel "Resumen del foco".
   "deck.narrativaPendiente": "Key progress — narrative pending upload.",
   "deck.focalizacion": "Focus",
-  "deck.cifra.presupuesto": "SECO budget",
+  "deck.cifra.presupuesto": "Donor budget",
   "deck.cifra.avanceAcumulado": "Cumulative progress",
   "deck.cifra.saldo": "Balance",
   "deck.cifra.avanceEjecucion": "Execution progress",
@@ -264,10 +264,10 @@ export const EN: Partial<Record<ClaveI18n, string>> = {
   // Barra de foco y panel "Resumen del foco". "Mechanism A/B" es display: la
   // llave del filtro sigue siendo "A"/"B" y no se traduce.
   "foco.subtitulo":
-    "Mechanism → {nivel} → entity. Focusing narrows the deck to the chosen subset and recalculates the header figures over it.",
+    "Track → {nivel} → entity. Focusing narrows the deck to the chosen subset and recalculates the header figures over it.",
   "foco.nivel.area": "strategic area",
   "foco.nivel.cadena": "value chain",
-  "foco.rotulo.mecanismo": "Mechanism",
+  "foco.rotulo.mecanismo": "Track",
   "foco.rotulo.area": "Strategic area",
   "foco.rotulo.cadena": "Value chain",
   "foco.rotulo.entidad": "Entity",
@@ -275,8 +275,8 @@ export const EN: Partial<Record<ClaveI18n, string>> = {
   "foco.todo.areas": "All areas",
   "foco.todo.cadenas": "All value chains",
   "foco.todo.entidades": "All entities",
-  "foco.opcion.mecA": "Mechanism A",
-  "foco.opcion.mecB": "Mechanism B",
+  "foco.opcion.mecA": "Institutional track",
+  "foco.opcion.mecB": "Productive track",
   "foco.todoPrograma": "Whole programme",
   "foco.resumen.titulo": "Focus summary",
   "foco.resumen.meta":
@@ -285,52 +285,52 @@ export const EN: Partial<Record<ClaveI18n, string>> = {
     "{count} initiative · figures in US dollars (USD) · recalculated over the focused subset",
 
   // ② Mecanismo A.
-  "mecA.titulo": "Mechanism A · initiatives by strategic area",
+  "mecA.titulo": "Institutional track · initiatives by strategic area",
   "mecA.subtitulo":
-    "SECO co-financing · figures in US dollars (USD) · physical progress by indicators (provisional method) · financial traffic light calculated by the platform",
-  "mecA.cargando": "Loading Mechanism A initiatives…",
-  "mecA.error": "Mechanism A initiatives could not be loaded.",
-  "mecA.vacio": "No Mechanism A initiatives to display.",
+    "Donor co-financing · figures in US dollars (USD) · physical progress by indicators (provisional method) · financial traffic light calculated by the platform",
+  "mecA.cargando": "Loading Institutional track initiatives…",
+  "mecA.error": "Institutional track initiatives could not be loaded.",
+  "mecA.vacio": "No Institutional track initiatives to display.",
 
   // ③ Mecanismo B.
-  "mecB.titulo": "Mechanism B · initiatives by value chain",
+  "mecB.titulo": "Productive track · initiatives by value chain",
   "mecB.subtitulo":
-    "SECO co-financing · figures in US dollars (USD) · physical progress by indicators (provisional method) · financial traffic light calculated by the platform",
-  "mecB.cargando": "Loading Mechanism B initiatives…",
-  "mecB.error": "Mechanism B initiatives could not be loaded.",
-  "mecB.vacio": "No Mechanism B initiatives to display.",
+    "Donor co-financing · figures in US dollars (USD) · physical progress by indicators (provisional method) · financial traffic light calculated by the platform",
+  "mecB.cargando": "Loading Productive track initiatives…",
+  "mecB.error": "Productive track initiatives could not be loaded.",
+  "mecB.vacio": "No Productive track initiatives to display.",
 
   // ④ Ejecución del financiamiento SECO. Claves propias aunque el texto ES
   // repita el de deck.* / foco.opcion.*: son otra sección y otro componente.
-  "consolidacion.titulo": "SECO funding execution",
+  "consolidacion.titulo": "Donor funding execution",
   "consolidacion.subtitulo":
-    "SECO co-financing · figures in US dollars (USD) · cumulative progress = executed + committed",
+    "Donor co-financing · figures in US dollars (USD) · cumulative progress = executed + committed",
   "consolidacion.cargando": "Loading financial consolidation…",
   "consolidacion.error": "The financial consolidation could not be loaded.",
-  "consolidacion.vacio": "No SECO co-financing data to display.",
-  "consolidacion.tarjeta.mecA": "Mechanism A",
-  "consolidacion.tarjeta.mecB": "Mechanism B",
+  "consolidacion.vacio": "No Donor co-financing data to display.",
+  "consolidacion.tarjeta.mecA": "Institutional track",
+  "consolidacion.tarjeta.mecB": "Productive track",
   "consolidacion.tarjeta.totalPrograma": "Programme total",
-  "consolidacion.cifra.presupuesto": "SECO budget",
+  "consolidacion.cifra.presupuesto": "Donor budget",
   "consolidacion.cifra.avanceEjecucion": "Execution progress",
   "consolidacion.cifra.avanceAcumulado": "Cumulative progress",
   "consolidacion.cifra.saldo": "Balance",
   "consolidacion.pendiente": "Execution pending upload.",
   // S6·2b · layout (seco-layout.tsx)
-  "layout.marca.vista": "SECO View",
+  "layout.marca.vista": "Donor View",
   "layout.marca.fase": "Demo version",
-  "layout.perfil.nombreFallback": "SECO User",
+  "layout.perfil.nombreFallback": "Donor user",
   "layout.perfil.soloLectura": "Read only",
   "layout.nav.seccion": "Programme Report",
   "layout.nav.resumen": "Programme Overview",
-  "layout.nav.mecA": "Mechanism A",
-  "layout.nav.mecB": "Mechanism B",
+  "layout.nav.mecA": "Institutional track",
+  "layout.nav.mecB": "Productive track",
   "layout.nav.consolidacion": "Financial Consolidation",
   "layout.pie.moneda": "Currency",
   "layout.pie.monedaValor": "US dollars (USD)",
-  "layout.pie.monedaNota": "CHF to be defined",
+  "layout.pie.monedaNota": "USD to be defined",
   "layout.aria.abrirMenu": "Open menu",
-  "layout.bc.actual": "SECO View",
+  "layout.bc.actual": "Donor View",
   "layout.btn.cerrarSesion": "Sign out",
 };
 

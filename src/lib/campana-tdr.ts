@@ -37,7 +37,7 @@ function esPerfilConTdr(perfil: string): perfil is PerfilConTdr {
 
 export type NotiTdr = {
   key: string;
-  /** Línea principal: "TDR 7 observado", "PROGRESO · TDR 7". */
+  /** Línea principal: "TDR 7 observado", "Entidad A · TDR 7". */
   titulo: string;
   /** Línea secundaria ya resuelta, o null. */
   subtitulo: string | null;

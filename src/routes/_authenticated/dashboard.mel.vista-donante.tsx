@@ -43,7 +43,7 @@ import {
 import { ArrowLeft } from "lucide-react";
 import { formatFechaHora } from "@/lib/fecha";
 
-export const Route = createFileRoute("/_authenticated/dashboard/mel/vista-seco")({
+export const Route = createFileRoute("/_authenticated/dashboard/mel/vista-donante")({
   component: Page,
   head: () => ({ meta: [{ title: "Edición Vista SECO · Monitoreo demo" }] }),
 });

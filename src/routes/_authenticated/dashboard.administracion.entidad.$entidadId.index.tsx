@@ -17,7 +17,7 @@ function Page() {
       <div>
         <h1 className="text-xl font-semibold">Conciliación bancaria</h1>
         <p className="text-sm text-muted-foreground">
-          Cuadre mensual contra el estado de cuenta (Anexo 9.5) · Fuente SECO · Soles. Consulta de
+          Cuadre mensual contra el estado de cuenta · Fuente SECO · Soles. Consulta de
           solo lectura.
         </p>
       </div>

@@ -8,7 +8,7 @@ import {
   type ReporteMensualDatos,
 } from "@/lib/reporte-mensual-datos";
 
-// Word del reporte mensual técnico con el formato del Programa (Fabiola Panduro,
+// Word del reporte mensual técnico con el formato del Programa (Monitoreo,
 // 17-nov-2026): hoja horizontal con cabecera en una fila, resumen ejecutivo y
 // panorama del mes lado a lado, tabla por resultado, producto y actividad, y
 // próximos pasos en una sola caja (acuerdo del 20-nov).

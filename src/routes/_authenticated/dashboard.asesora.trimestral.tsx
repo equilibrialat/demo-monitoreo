@@ -14,7 +14,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/asesora/trimestr
 
 function Comp() {
   // Mec A (REC-03): la Asesora revisa el TÉCNICO (peldaño final) y el FINANCIERO
-  // (antes de Carmen). Son reportes/aprobaciones independientes; la bandeja los
+  // (antes de Administración). Son reportes/aprobaciones independientes; la bandeja los
   // muestra etiquetados y se aprueban por separado.
   // FE-B3 (P68): el financiero ya no pasa por este perfil; queda en lectura.
   return (

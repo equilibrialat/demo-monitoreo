@@ -170,7 +170,7 @@ function Filas({
                 {periodoFila(r)}
               </div>
             </div>
-            {/* El nombre no sale de su columna (APPCACAO_APROCHOC en pantallas angostas). */}
+            {/* El nombre no sale de su columna (ENTIDAD_NOMBRE_LARGO en pantallas angostas). */}
             <div style={{ minWidth: 0, overflowWrap: "anywhere" }}>
               <div style={{ fontWeight: 600, fontSize: 16 }}>{nombreConCortes(r.entidad)}</div>
               <div style={{ color: C.textoApoyo, fontSize: 13 }}>{mec ? `Mec ${mec}` : ""}</div>

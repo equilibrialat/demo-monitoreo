@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
  * Fuente única: la vista `v_meta_trimestral_cumplimiento` (carril BD). Grano
  * actividad × partida × trimestre, desde 2026-Q3:
  *   - meta_usd: lo programado para ESE trimestre en el anexo de planificación
- *     (Anexo B en Mec B, Anexo 1 en Mec A).
+ *     (plan de trabajo).
  *   - ejecutado_usd: SOLO lo registrado en ese trimestre (sin regularizaciones).
  *   - regularizado_usd: registros del trimestre con nota de regularización;
  *     van aparte y NO suman al cumplimiento.
@@ -137,9 +137,10 @@ export function esGastoGestion(r: { resultado: string | null; actividad: string 
   return r.resultado === "R0" || /^GA/i.test(r.actividad ?? "") || /^A0-/i.test(r.actividad ?? "");
 }
 
-/** Anexo de planificación de donde sale la meta, según el mecanismo. */
+/** Plan de donde sale la meta (DEMO: nombre neutro, igual en las dos modalidades). */
 export function anexoMeta(mecanismo: "A" | "B" | null | undefined): string {
-  return mecanismo === "A" ? "Anexo 1" : mecanismo === "B" ? "Anexo B" : "anexo de planificación";
+  void mecanismo;
+  return "plan de trabajo";
 }
 
 export interface SumaMeta {

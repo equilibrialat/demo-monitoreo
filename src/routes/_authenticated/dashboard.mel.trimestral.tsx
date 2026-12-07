@@ -28,7 +28,7 @@ function Page() {
   const [mec, setMec] = useState<"todos" | "A" | "B">("todos");
 
   // MEL-TRIM-02: consolidado de trimestrales = suma de los informes por entidad.
-  // Cada informe es el mismo Word que descarga la entidad (formato de Fabiola,
+  // Cada informe es el mismo Word que descarga la entidad (formato de Monitoreo,
   // MEL-TRIM-01): se genera montando su TrimestralView oculto, de a una entidad,
   // y sus bloques van a una sección propia del documento (una tras otra, cada
   // entidad por separado, sin mezclar tablas). Mec A y Mec B, mismo código.

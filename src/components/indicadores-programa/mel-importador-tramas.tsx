@@ -78,16 +78,10 @@ function norm(s: unknown): string {
     .replace(/[̀-ͯ]/g, "")
     .replace(/[^A-Z0-9]+/g, "");
 }
-// Alias observados en las tramas reales (lado izquierdo normalizado).
+// Alias de códigos de proyecto (lado izquierdo normalizado). DEMO: ejemplos ficticios.
 const ALIAS: Record<string, string> = {
-  MARKAHUAMA: "MARKAHUAMACHUCO",
-  MIDAGRIAGROINNOVA: "AGROINNOVA",
-  MIDAGRIFINANCIAMIENTO: "MIDAGRI",
-  MIDAGRI01FIN: "MIDAGRI",
-  MIDAGRI02DIG: "MIDAGRI",
-  MINCETUR01RPE: "MINCETURRPE",
-  MINCETUR: "MINCETURRPE",
-  MINCETURAFC: "MINCETURAFC",
+  INSTITUTOREGIONAL: "INSTITUTOREGIONALDEINNOVACIONPRODUCTIVADEMO",
+  COOPVALLEVERDE: "COOPERATIVAAGRARIAVALLEVERDEDEMO",
 };
 function autoMatch(cod: string, entidades: EntidadRow[]): string | null {
   const n = ALIAS[norm(cod)] ?? norm(cod);

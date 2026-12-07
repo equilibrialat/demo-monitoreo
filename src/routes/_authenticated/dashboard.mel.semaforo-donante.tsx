@@ -10,14 +10,14 @@ import { semaforoDesdePct, promedioPct, SEMAFORO_DOT, SEMAFORO_TEXT, SEMAFORO_LA
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
-export const Route = createFileRoute("/_authenticated/dashboard/mel/semaforo-seco")({
+export const Route = createFileRoute("/_authenticated/dashboard/mel/semaforo-donante")({
   component: Page,
-  head: () => ({ meta: [{ title: "Semáforo SECO (Anexo 9.1) — MEL · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Semáforo SECO — MEL · Monitoreo demo" }] }),
 });
 
 /**
  * ZOOM-58 (B9): semáforo consolidado del MEL para SECO, con la estructura del
- * Anexo 9.1 (Ejecución de cofinanciamiento SECO). Entrega en DOS TIEMPOS:
+ * Semáforo de ejecución del cofinanciamiento del Donante. Entrega en DOS TIEMPOS:
  *  - AHORA: estructura (por mecanismo → resultado) + nivel FINANCIERO ACUMULADO
  *    del cofinanciamiento SECO (ppto vigente, avance acumulado = ejecutado +
  *    comprometido, saldo, %) desde v_avance_ejecucion (fuente=SECO), y nivel
@@ -121,7 +121,7 @@ function Page() {
   return (
     <div className="p-6 space-y-4">
       <header>
-        <h1 className="text-xl font-semibold">Semáforo SECO · Anexo 9.1</h1>
+        <h1 className="text-xl font-semibold">Semáforo SECO</h1>
         <p className="text-sm text-muted-foreground">
           Ejecución consolidada del cofinanciamiento SECO por mecanismo y resultado — nivel financiero acumulado
           (ejecutado + comprometido vs vigente) y físico acumulado (promedio entre entidades). {NOTA_ACUMULADO_FISICO} El desglose por año/trimestre financiero

@@ -38,7 +38,7 @@ export function BancosConciliacionEntidadPage() {
     <div className="space-y-4">
       <div>
         <h1 className="text-xl font-semibold">Conciliación Bancaria</h1>
-        <p className="text-sm text-muted-foreground">Cuadre mensual contra el estado de cuenta (Anexo 9.5) · Fuente SECO · Soles.</p>
+        <p className="text-sm text-muted-foreground">Cuadre mensual contra el estado de cuenta · Fuente SECO · Soles.</p>
       </div>
       <BancosConciliacion entidadId={entidadId} readOnly={soloLectura} />
       {/* FE-B9 (P81): pendientes al cierre y saldo a rendir. */}

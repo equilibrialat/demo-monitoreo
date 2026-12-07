@@ -84,7 +84,8 @@ export function TdrBandeja({
   // al abrir el detalle; solo el coordinador regional la manda.
   const [esEstrategica, setEsEstrategica] = useState(false);
 
-  const esCore = perfil === "coordinador_regional";
+  // DEMO: Monitoreo es el único peldaño del TDR y puede corregir la marca.
+  const esCore = perfil === "coordinador_regional" || perfil === "responsable_mel";
 
   const listaQ = useQuery({
     queryKey: [QK_TDR_PENDIENTES, perfil],

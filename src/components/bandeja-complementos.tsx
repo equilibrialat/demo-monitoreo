@@ -29,11 +29,11 @@ const TIPO_LABEL: Record<string, string> = {
 };
 
 const PERFIL_LABEL: Record<string, string> = {
-  coordinador_regional: "CORE",
-  coordinador_cadenas_valor: "Coordinación de cadenas",
-  asesora_politicas_publicas: "Asesora",
-  responsable_mel: "MEL",
-  direccion_general: "Dirección",
+  coordinador_regional: "Monitoreo",
+  coordinador_cadenas_valor: "Monitoreo",
+  asesora_politicas_publicas: "Monitoreo",
+  responsable_mel: "Monitoreo",
+  direccion_general: "Monitoreo",
   responsable_administracion: "Administración",
 };
 

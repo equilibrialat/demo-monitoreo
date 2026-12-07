@@ -26,9 +26,9 @@ import { claveLinea, ejecutadoPosterior, type LineaPosterior } from "@/lib/ejecu
 import { colorAvance } from "@/lib/semaforo";
 
 // Informe financiero trimestral: UN Excel por entidad y trimestre, con el
-// armado que Carmen (HELVETAS) hizo a mano sobre nuestras descargas para
-// APROCHOC jul-set 2026 y pidió que saliera así de la plataforma
-// (claude/NOTA_Excel_Carmen_informe_trimestral_2026-10-26.md). Hojas:
+// armado que Administración hizo a mano sobre nuestras descargas para
+// una entidad, jul-set 2026 y pidió que saliera así de la plataforma
+// (claude/NOTA_Excel_informe_trimestral_2026-10-26.md). Hojas:
 //   Resumen           fichas por partida (vigente, ejecutado, comprometido,
 //                     avance, saldo, %) con fila Total, y la meta del trimestre.
 //   Avance SECO/CM/CNM las mismas hojas del Excel de Avance de ejecución
@@ -42,13 +42,13 @@ import { colorAvance } from "@/lib/semaforo";
 //                     TOTAL arriba de cada bloque y una columna "Observaciones"
 //                     vacía para la revisión.
 //   Consolidado SECO  comprobantes SECO del trimestre por Resultado > Actividad
-//                     (tabla fija; reemplaza la tabla dinámica de Carmen).
+//                     (tabla fija; reemplaza la tabla dinámica de Administración).
 //   Comprobantes en USD (solo Mec B) cada comprobante en dólares con su
 //                     diferencial cambiario, por tipo de comprobante.
 //   Guía SECO/CM/CNM  guía de columnas de cada detalle.
 // Mec A: mismas hojas sin "Comprobantes en USD" (no hay diferencial de TC).
 //
-// Formato (kickoff FE 2026-11-22, prototipo sobre UDEP 2026-Q3 que Carmen dio
+// Formato (kickoff FE 2026-11-22, prototipo sobre una entidad 2026-Q3 que Administración dio
 // conforme el 20-nov sin ajustes): colores por nivel, semáforo, bordes,
 // paneles fijos, niveles plegables e impresión. Se escribe con ExcelJS
 // (lib/informe-financiero-excel, import dinámico al descargar). Los datos y las
@@ -66,7 +66,7 @@ import { colorAvance } from "@/lib/semaforo";
 // trimestral. Sin objetos nuevos en BD.
 //
 // FRENO conocido: el nombre interno de la iniciativa ("Bean to bar" para
-// APROCHOC) no existe en BD; la cabecera lleva entidad y cadena de valor.
+// una entidad) no existe en BD; la cabecera lleva entidad y cadena de valor.
 
 export type ParamsInforme = {
   entidadId: string;
@@ -959,7 +959,7 @@ function hojaResumen(
       estilo: "plano",
     });
   }
-  // Fila Total (pedido de Carmen): suma de las tres partidas. SECO y
+  // Fila Total (pedido de Administración): suma de las tres partidas. SECO y
   // contrapartida se siguen reportando por separado en el resto del informe.
   cuerpo.push({
     v: [

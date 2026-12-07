@@ -23,7 +23,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/administracion/c
 });
 
 // REC-09 — Tablero read-only multi-entidad de contratos vigentes para
-// Administración (Carmen). Reusa la presentación de dashboard.entidad.contratos
+// Administración (Administración). Reusa la presentación de dashboard.entidad.contratos
 // (componente ContratosTable), pero sin ningún control de edición y abriendo la
 // consulta a TODAS las entidades. La visibilidad efectiva la gobierna la RLS del
 // rol responsable_administracion sobre `contrato` / `contrato_producto` /
@@ -48,7 +48,7 @@ function useEntidades() {
   });
 }
 
-// Multi-entidad: sin filtro por entidad_id. La RLS decide qué filas ve Carmen.
+// Multi-entidad: sin filtro por entidad_id. La RLS decide qué filas ve Administración.
 function useContratosMultiEntidad() {
   return useQuery({
     queryKey: ["adm-contratos-multi"],

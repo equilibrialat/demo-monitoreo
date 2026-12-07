@@ -20,7 +20,7 @@ import {
   type FnT,
 } from "@/i18n/seco";
 
-export const Route = createFileRoute("/_authenticated/dashboard/seco/")({
+export const Route = createFileRoute("/_authenticated/dashboard/donante/")({
   component: VistaSecoRuta,
   head: () => ({ meta: [{ title: "Vista SECO — Monitoreo demo" }] }),
 });
@@ -61,7 +61,7 @@ function fmtUSD(n: number | null | undefined) {
 function fmtCHF(n: number) {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency: "CHF",
+    currency: "USD", // DEMO: las cifras marco van en USD
     maximumFractionDigits: 0,
   }).format(n);
 }
@@ -95,7 +95,7 @@ function fmtFechaCorte(iso: string | null | undefined, locale: string): string |
 // ── ① Resumen: extracción defensiva de cifras_marco ─────────────────────────
 // No conocemos el nombre exacto de la columna de valor JSON en v_seco_parametros
 // ni las claves internas de cifras_marco; leemos genéricamente y mostramos
-// "por definir" cuando una cifra falta (comportamiento acordado con HELVETAS).
+// "por definir" cuando una cifra falta (comportamiento acordado con el programa).
 
 const META_COLS = new Set(["clave", "key", "id", "created_at", "updated_at", "is_demo"]);
 
@@ -132,8 +132,9 @@ function coaccionarObjeto(v: unknown): Record<string, unknown> | null {
 
 function humanizar(key: string): string {
   const especiales: Record<string, string> = {
-    seco: "SECO",
-    chf: "CHF",
+    seco: "Donante",
+    donante: "Donante",
+    chf: "USD",
     usd: "USD",
     nacional: "nacional",
     global: "global",

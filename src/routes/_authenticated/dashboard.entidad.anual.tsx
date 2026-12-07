@@ -18,7 +18,7 @@ import { demoDocxBlob } from "@/lib/demo-renombrar";
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/anual")({
   component: AnualEntidadPage,
-  head: () => ({ meta: [{ title: "Informe anual (Anexo 10) — Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Informe anual — Monitoreo demo" }] }),
 });
 
 type Estado = "no_iniciado" | "en_progreso" | "enviado" | "en_revision" | "observado" | "aprobado";
@@ -97,12 +97,12 @@ const SECCIONES: Seccion[] = [
   ]},
 ];
 
-const ANEXOS: Subcampo[] = [
-  { key: "anexo1", label: "Anexo I. Marco lógico comparado (notas/refs)" },
-  { key: "anexo2", label: "Anexo II. Lista de actividades por resultado/producto (notas/refs)" },
-  { key: "anexo3", label: "Anexo III. Presupuesto ejecutado (notas/refs)" },
-  { key: "anexo4", label: "Anexo IV. Materiales ilustrativos (opcional)" },
-  { key: "anexo5", label: "Anexo V. Lista de abreviaturas" },
+const ADJUNTOS: Subcampo[] = [
+  { key: "anexo1", label: "Adjunto 1. Marco lógico comparado (notas/refs)" },
+  { key: "anexo2", label: "Adjunto 2. Lista de actividades por resultado/producto (notas/refs)" },
+  { key: "anexo3", label: "Adjunto 3. Presupuesto ejecutado (notas/refs)" },
+  { key: "anexo4", label: "Adjunto 4. Materiales ilustrativos (opcional)" },
+  { key: "anexo5", label: "Adjunto 5. Lista de abreviaturas" },
 ];
 
 type ProxPaso = { paso: string; fecha: string };
@@ -522,7 +522,7 @@ export function AnualView({
       new Paragraph({ children: [new TextRun({ text: t, bold: opts.bold, size: opts.size ?? 20 })] });
 
     const children: any[] = [];
-    children.push(new Paragraph({ text: `Informe Anual (Anexo 10) — ${entidadQ.data?.nombre ?? ""}`, heading: HeadingLevel.HEADING_1 }));
+    children.push(new Paragraph({ text: `Informe Anual — ${entidadQ.data?.nombre ?? ""}`, heading: HeadingLevel.HEADING_1 }));
     children.push(P(`Año: ${anio}`, { bold: true }));
 
     // §1 tabla
@@ -645,9 +645,9 @@ export function AnualView({
     }
     children.push(new Paragraph({ text: "" }));
 
-    // Anexos
-    children.push(new Paragraph({ text: "Anexos", heading: HeadingLevel.HEADING_2 }));
-    for (const a of ANEXOS) {
+    // Adjuntos
+    children.push(new Paragraph({ text: "Adjuntos", heading: HeadingLevel.HEADING_2 }));
+    for (const a of ADJUNTOS) {
       children.push(P(a.label, { bold: true, size: 18 }));
       children.push(P(secs[a.key] || "—"));
     }
@@ -688,7 +688,7 @@ export function AnualView({
     <div className="max-w-5xl mx-auto p-6 space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold">Informe anual (Anexo 10)</h1>
+          <h1 className="text-xl font-semibold">Informe anual</h1>
           <p className="text-sm text-muted-foreground">
             {entidadQ.data?.nombre ?? "Entidad"} — informe narrativo único por año.
           </p>
@@ -714,7 +714,7 @@ export function AnualView({
       {/* §1 Datos clave */}
       <section className="rounded-lg border border-border bg-card p-4">
         {/* LOTE E1 ítem 16: se retira el botón "Autocompletar §1 (IA)" del Informe
-            anual (Anexo 10). El módulo de IA está diferido; la mutación queda en el
+            anual. El módulo de IA está diferido; la mutación queda en el
             código pero desmontada de la vista. */}
         <div className="flex items-center justify-between mb-3">
           <h2 className="font-medium">1. Datos clave del proyecto</h2>
@@ -871,19 +871,19 @@ export function AnualView({
         );
       })}
 
-      {/* Anexos */}
+      {/* Adjuntos */}
       <section className="rounded-lg border border-border bg-card">
         <button
           type="button"
           onClick={() => setOpenSec((p) => ({ ...p, anexos: !p.anexos }))}
           className="w-full flex items-center justify-between px-4 py-3 text-left"
         >
-          <h2 className="font-medium">Anexos (I–V) — notas y referencias</h2>
+          <h2 className="font-medium">Adjuntos (1 a 5) — notas y referencias</h2>
           {openSec.anexos ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
         </button>
         {openSec.anexos && (
           <div className="px-4 pb-4 space-y-3 border-t border-border">
-            {ANEXOS.map((a) => (
+            {ADJUNTOS.map((a) => (
               <Field key={a.key} label={a.label}>
                 <Textarea rows={2} disabled={readOnly}
                   value={secs[a.key] ?? ""}

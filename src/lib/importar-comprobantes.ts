@@ -536,7 +536,7 @@ function ejemplos(
         clase_doc: "D/J",
         num_doc: "S/N",
         proveedor: "Juan Quispe Mamani",
-        concepto: `${PREFIJO_EJEMPLO}movilidad local, taller en Piura`,
+        concepto: `${PREFIJO_EJEMPLO}movilidad local, taller en la región`,
         num_remesa: "03",
         valor_venta: 60,
         igv: 0,

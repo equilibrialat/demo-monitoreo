@@ -31,7 +31,7 @@ function Page() {
       <div>
         <h1 className="text-xl font-semibold">Auxiliar de Bancos</h1>
         <p className="text-sm text-muted-foreground">
-          Movimientos bancarios (Anexo 9.4) · Fuente SECO · Soles. Consulta de solo lectura.
+          Movimientos bancarios · Fuente SECO · Soles. Consulta de solo lectura.
         </p>
       </div>
       <BancosAuxiliar entidadId={entidadId} entidadNombre={nombreQ.data} readOnly />

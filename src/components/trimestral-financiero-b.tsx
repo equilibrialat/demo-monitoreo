@@ -139,7 +139,7 @@ const SIN_REMESA = "__sin_remesa__";
 
 // Lecturas grandes. PostgREST devuelve como máximo 1000 filas por consulta y
 // un filtro `.in()` viaja en la URL: con cientos de ids la URL supera el
-// límite del servidor y la consulta falla (caso PJO, 722 comprobantes
+// límite del servidor y la consulta falla (caso de una entidad, 722 comprobantes
 // importados de una vez: la lista SECO quedaba vacía). Se lee paginado y las
 // listas de ids se parten en lotes.
 const PAGINA_FILAS = 1000;
@@ -829,7 +829,7 @@ export function TrimestralFinancieroB({
 
   // Informe financiero trimestral: un solo Excel con todas las partidas
   // (resumen, avance, detalle, consolidado, comprobantes en USD y guías),
-  // con el armado que pidió Carmen (lib/informe-financiero-trimestral).
+  // con el armado que pidió Administración (lib/informe-financiero-trimestral).
   // No depende del filtro de la pantalla.
   const [generandoInforme, setGenerandoInforme] = useState(false);
   const handleDownloadInforme = async () => {

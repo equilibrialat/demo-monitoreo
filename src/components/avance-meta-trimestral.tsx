@@ -408,7 +408,7 @@ export function AvanceMetaTrimestral({
   fisico?: IndiceFisico;
   /** Todas las filas de la vista de la entidad; acá se filtra trimestre y partida. */
   rows: MetaTrimestralRow[];
-  /** "Anexo B" (Mec B) o "Anexo 1" (Mec A). */
+  /** Nombre del plan de donde sale la meta. */
   anexo: string;
   periodo: string;
   fuente: FuenteMeta;

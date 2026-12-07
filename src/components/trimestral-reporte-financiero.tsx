@@ -701,7 +701,7 @@ export function TrimestralReporteFinanciero({
       {mostrarSeco && (
         <FlatConsolTable
           title="Consolidado SECO · acumulado vida de convenio"
-          subtitle="Cofinanciamiento SECO. Saldo real: ejecutado declarado + comprometido por contratos. Ref. interna: Anexo 9.1."
+          subtitle="Cofinanciamiento SECO. Saldo real: ejecutado declarado + comprometido por contratos."
           rows={consolSeco}
           nivel={nivel}
           showSemaforo
@@ -773,7 +773,7 @@ export function TrimestralReporteFinanciero({
         <Card>
           <CardHeader className="pb-2">
             <div className="text-sm font-semibold">Detalle SECO · {periodo}</div>
-            <div className="text-xs text-muted-foreground">{detSeco.length} comprobante(s) · Ref. interna: Anexo 9.3</div>
+            <div className="text-xs text-muted-foreground">{detSeco.length} comprobante(s)</div>
           </CardHeader>
           <CardContent>
             {detSeco.length === 0 ? (
@@ -826,7 +826,7 @@ export function TrimestralReporteFinanciero({
         <Card>
           <CardHeader className="pb-2">
             <div className="text-sm font-semibold">Detalle Contrapartida Monetaria · {periodo}</div>
-            <div className="text-xs text-muted-foreground">{detCm.length} comprobante(s) · Ref. interna: Anexo 9.7.2</div>
+            <div className="text-xs text-muted-foreground">{detCm.length} comprobante(s)</div>
           </CardHeader>
           <CardContent>
             {detCm.length === 0 ? (
@@ -879,7 +879,7 @@ export function TrimestralReporteFinanciero({
         <Card>
           <CardHeader className="pb-2">
             <div className="text-sm font-semibold">Detalle Contrapartida No Monetaria · {periodo}</div>
-            <div className="text-xs text-muted-foreground">{detCnm.length} valorización(es) · Ref. interna: Anexo 9.8.2</div>
+            <div className="text-xs text-muted-foreground">{detCnm.length} valorización(es)</div>
           </CardHeader>
           <CardContent>
             {detCnm.length === 0 ? (

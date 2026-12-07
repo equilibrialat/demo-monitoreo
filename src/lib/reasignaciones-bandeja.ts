@@ -50,8 +50,8 @@ const PASO_COLS =
  * (la consulta es pesada y siempre volvería vacía) ni se muestra
  * "Pendientes de tu visto".
  */
+// DEMO: Monitoreo da la no objeción de las reasignaciones (único peldaño).
 const PERFILES_SIN_PELDANO: ReadonlyArray<string> = [
-  "responsable_mel",
   "entidad_implementadora",
   "usuario_seco",
 ];

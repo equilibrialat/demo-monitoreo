@@ -57,35 +57,17 @@ const CON_QUIEN: { perfil: string; codigo: string; rol: string; color: string }[
   {
     perfil: "entidad_implementadora",
     codigo: "EI",
-    rol: "Entidad implementadora",
+    rol: "Socio implementador",
     color: C.observado,
   },
-  {
-    perfil: "coordinador_regional",
-    codigo: "CO",
-    rol: "Coordinador Regional (CORE)",
-    color: C.enviado,
-  },
-  {
-    perfil: "coordinador_cadenas_valor",
-    codigo: "CA",
-    rol: "Coordinador de Cadenas de Valor",
-    color: C.enviado,
-  },
-  {
-    perfil: "asesora_politicas_publicas",
-    codigo: "AS",
-    rol: "Asesora de Políticas Públicas",
-    color: C.enviado,
-  },
+  // DEMO: solo los perfiles que existen en la demo.
+  { perfil: "responsable_mel", codigo: "MO", rol: "Monitoreo", color: C.enviado },
   {
     perfil: "responsable_administracion",
     codigo: "AD",
-    rol: "Responsable de Administración",
+    rol: "Administración",
     color: C.enviado,
   },
-  { perfil: "responsable_mel", codigo: "ME", rol: "Responsable MEL", color: C.enviado },
-  { perfil: "direccion_general", codigo: "DI", rol: "Dirección General", color: C.enviado },
 ];
 
 const LEYENDA: { texto: string; estilo: React.CSSProperties }[] = [

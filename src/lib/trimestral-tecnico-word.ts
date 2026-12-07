@@ -1,6 +1,6 @@
 import type { Paragraph, Table } from "docx";
 
-// MEL-TRIM-01: Word del trimestral técnico con el formato de Fabiola (Responsable
+// MEL-TRIM-01: Word del trimestral técnico con el formato de Monitoreo (Responsable
 // MEL, hoja "Formato_reporte_trimestral_"). Se repite por cada resultado:
 //   1. "Resultado N" + nombre.
 //   2. Resumen ejecutivo de logros (bullets): los "Principales logros del
@@ -178,7 +178,7 @@ export function fichaLegible(docx: typeof import("docx"), filas: Array<[string, 
   });
 }
 
-/** Bloques del informe trimestral técnico de UNA entidad, en el formato de Fabiola. */
+/** Bloques del informe trimestral técnico de UNA entidad, en el formato de Monitoreo. */
 export function armarBloquesTrimestralTecnico(
   docx: typeof import("docx"),
   d: InformeTrimestralTecnico,

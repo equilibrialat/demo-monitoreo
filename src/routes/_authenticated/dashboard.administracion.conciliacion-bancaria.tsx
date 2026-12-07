@@ -15,7 +15,7 @@ function ConciliacionBancariaLector() {
     <AdministracionEntidadesLista
       destino="conciliacion"
       titulo="Conciliación bancaria"
-      subtitulo="Elige una entidad para ver su conciliación bancaria (Anexo 9.5) en solo lectura."
+      subtitulo="Elige una entidad para ver su conciliación bancaria en solo lectura."
     />
   );
 }
