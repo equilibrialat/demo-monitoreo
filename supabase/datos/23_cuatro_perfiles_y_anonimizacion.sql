@@ -17,13 +17,7 @@
 BEGIN;
 
 -- ── 0. Ids fijos ──────────────────────────────────────────────────────────
-CREATE TEMP TABLE _retirados(id uuid) ON COMMIT DROP;
-INSERT INTO _retirados VALUES
-  ('eca56cfc-ab91-4ce7-9465-11161e0c64e4'), -- core
-  ('6ebad1a4-dd32-40b9-8b7a-d791f4b2e5cf'), -- cadenas
-  ('2092c6a8-4959-47b2-8042-cabfa1e6efb8'), -- asesora
-  ('4800769f-2507-402f-9b7a-2f15d9b2c636'), -- gestor
-  ('c13dd7f1-98c0-424f-888b-2698796b4547'); -- direccion
+-- Cuentas retiradas: core, cadenas, asesora, gestor, direccion (ids en línea, sin tabla temporal) -- direccion
 -- Monitoreo: 331684e4-20ae-4810-a393-8323952ebb90
 
 -- ── 1. Usuarios ───────────────────────────────────────────────────────────
@@ -37,7 +31,7 @@ UPDATE usuarios SET nombre = v.nombre FROM (VALUES
   ('06528ef6-bbd7-4151-937e-2e3e79e16836'::uuid, 'Usuario Donante'),
   ('88e22f6c-2265-4050-834a-bcbd09a08c38'::uuid, 'Administrador demo')
 ) v(id, nombre) WHERE usuarios.id = v.id;
-UPDATE usuarios SET nombre = 'Cuenta retirada (demo)' WHERE id IN (SELECT id FROM _retirados);
+UPDATE usuarios SET nombre = 'Cuenta retirada (demo)' WHERE id IN ('eca56cfc-ab91-4ce7-9465-11161e0c64e4','6ebad1a4-dd32-40b9-8b7a-d791f4b2e5cf','2092c6a8-4959-47b2-8042-cabfa1e6efb8','4800769f-2507-402f-9b7a-2f15d9b2c636','c13dd7f1-98c0-424f-888b-2698796b4547');
 
 -- Correos: mel@ → monitoreo@, seco@ → donante@ (la contraseña no cambia)
 UPDATE usuarios SET email = 'monitoreo@demo-monitoreo.test' WHERE id = '331684e4-20ae-4810-a393-8323952ebb90';
@@ -49,7 +43,7 @@ UPDATE auth.identities SET identity_data = identity_data || jsonb_build_object('
    AND u.id IN ('331684e4-20ae-4810-a393-8323952ebb90', '06528ef6-bbd7-4151-937e-2e3e79e16836');
 
 -- Cuentas retiradas: no pueden entrar
-UPDATE auth.users SET banned_until = '2999-12-31' WHERE id IN (SELECT id FROM _retirados);
+UPDATE auth.users SET banned_until = '2999-12-31' WHERE id IN ('eca56cfc-ab91-4ce7-9465-11161e0c64e4','6ebad1a4-dd32-40b9-8b7a-d791f4b2e5cf','2092c6a8-4959-47b2-8042-cabfa1e6efb8','4800769f-2507-402f-9b7a-2f15d9b2c636','c13dd7f1-98c0-424f-888b-2698796b4547');
 
 -- ── 2. Cadenas de visado (configuración) ──────────────────────────────────
 -- Informes técnicos: queda activo solo el paso de orden 1, a cargo de Monitoreo.
@@ -107,7 +101,11 @@ END $$;
 
 -- ── 4. Colapsar pasos ya creados ──────────────────────────────────────────
 -- Informes técnicos: se queda el paso que decide (observado > primer pendiente > último visado)
-CREATE TEMP TABLE _keep ON COMMIT DROP AS
+-- Todo dentro de un DO para que las tablas auxiliares vivan en una sola sentencia
+DO $$
+BEGIN
+DROP TABLE IF EXISTS _keep; DROP TABLE IF EXISTS _keep_r;
+CREATE TEMP TABLE _keep AS
 SELECT DISTINCT ON (rp.cabecera_id) rp.cabecera_id, rp.id, rp.orden
   FROM reporte_paso rp JOIN reporte_cabecera rc ON rc.id = rp.cabecera_id
  WHERE rc.tipo_reporte IN ('mensual', 'trimestral', 'semestral', 'anual')
@@ -124,7 +122,7 @@ UPDATE reporte_paso rp SET orden = 1, perfil_requerido = 'responsable_mel', es_p
   FROM _keep k WHERE rp.id = k.id;
 
 -- Reasignaciones: se queda el primer paso pendiente (o el último resuelto)
-CREATE TEMP TABLE _keep_r ON COMMIT DROP AS
+CREATE TEMP TABLE _keep_r AS
 SELECT DISTINCT ON (reasignacion_id) reasignacion_id, id
   FROM reasignacion_paso
  ORDER BY reasignacion_id, CASE estado WHEN 'pendiente' THEN 0 ELSE 1 END,
@@ -132,6 +130,8 @@ SELECT DISTINCT ON (reasignacion_id) reasignacion_id, id
 DELETE FROM reasignacion_paso p USING _keep_r k WHERE p.reasignacion_id = k.reasignacion_id AND p.id <> k.id;
 UPDATE reasignacion_paso p SET orden = 1, perfil_requerido = 'responsable_mel', es_paso_final = true
   FROM _keep_r k WHERE p.id = k.id;
+DROP TABLE _keep; DROP TABLE _keep_r;
+END $$;
 
 -- TDR: ya tenían un solo paso
 UPDATE tdr_paso SET perfil_requerido = 'responsable_mel' WHERE perfil_requerido <> 'responsable_mel';
@@ -150,7 +150,7 @@ BEGIN
       ('reporte_paso', 'actor'), ('tdr', 'autor'), ('tdr', 'aprobador'), ('tdr_evento', 'actor'),
       ('tdr_paso', 'actor')) v(t, c)
   LOOP
-    EXECUTE format('UPDATE public.%I SET %I = $1 WHERE %I IN (SELECT id FROM _retirados)', r.t, r.c || '_id', r.c || '_id') USING v_mel;
+    EXECUTE format('UPDATE public.%I SET %I = $1 WHERE %I = ANY($2)', r.t, r.c || '_id', r.c || '_id') USING v_mel, ARRAY['eca56cfc-ab91-4ce7-9465-11161e0c64e4','6ebad1a4-dd32-40b9-8b7a-d791f4b2e5cf','2092c6a8-4959-47b2-8042-cabfa1e6efb8','4800769f-2507-402f-9b7a-2f15d9b2c636','c13dd7f1-98c0-424f-888b-2698796b4547']::uuid[];
     EXECUTE format('UPDATE public.%I x SET %I = u.nombre FROM public.usuarios u WHERE u.id = x.%I AND x.%I IS DISTINCT FROM u.nombre',
                    r.t, r.c || '_nombre', r.c || '_id', r.c || '_nombre');
   END LOOP;
