@@ -7,7 +7,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/mel/alertas")({
   validateSearch: (s: Record<string, unknown>): { sev?: "rojas" } =>
     s.sev === "rojas" ? { sev: "rojas" } : {},
   component: Page,
-  head: () => ({ meta: [{ title: "Centro de alertas — MEL" }] }),
+  head: () => ({ meta: [{ title: "Centro de alertas — Monitoreo" }] }),
 });
 
 function Page() {

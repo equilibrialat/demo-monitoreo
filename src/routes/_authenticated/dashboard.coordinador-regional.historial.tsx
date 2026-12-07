@@ -5,7 +5,7 @@ import { HistorialReportes } from "@/components/historial-reportes";
 // v_reporte_traza), no desde avance_operativo. Alcance: las entidades asignadas al CORE (RLS por core_entidad), ya no por región.
 export const Route = createFileRoute("/_authenticated/dashboard/coordinador-regional/historial")({
   component: Page,
-  head: () => ({ meta: [{ title: "Historial — Coordinador Regional" }] }),
+  head: () => ({ meta: [{ title: "Historial — Monitoreo" }] }),
 });
 
 function Page() {

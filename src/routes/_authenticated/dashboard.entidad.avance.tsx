@@ -4,7 +4,7 @@ import { AvanceEntidad } from "@/components/avance-entidad";
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/avance")({
   component: AvanceEntidadPage,
-  head: () => ({ meta: [{ title: "Avance — Entidad Implementadora · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Avance — Socio implementador · Monitoreo demo" }] }),
 });
 
 // ML-02: exportada para "Ver como entidad" (AvanceEntidad no escribe nada).

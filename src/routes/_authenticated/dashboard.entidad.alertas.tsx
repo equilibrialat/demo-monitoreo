@@ -5,7 +5,7 @@ import { useEntidadActiva } from "@/lib/ver-como-entidad";
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/alertas")({
   component: AlertasEntidad,
-  head: () => ({ meta: [{ title: "Centro de alertas — Entidad" }] }),
+  head: () => ({ meta: [{ title: "Centro de alertas — Socio implementador" }] }),
 });
 
 // ML-01: exportada para "Ver como entidad". En modo lectura se ve con la

@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge";
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/semaforo-donante")({
   component: Page,
-  head: () => ({ meta: [{ title: "Semáforo SECO — MEL · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Semáforo SECO — Monitoreo · Monitoreo demo" }] }),
 });
 
 /**

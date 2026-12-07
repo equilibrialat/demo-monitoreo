@@ -12,7 +12,7 @@ import { demoDocxBlob } from "@/lib/demo-renombrar";
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/mensual")({
   component: Page,
-  head: () => ({ meta: [{ title: "Mensual consolidado — MEL" }] }),
+  head: () => ({ meta: [{ title: "Mensual consolidado — Monitoreo" }] }),
 });
 
 function Page() {

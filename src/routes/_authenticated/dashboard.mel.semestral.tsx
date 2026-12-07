@@ -8,7 +8,7 @@ import { BandejaSemestralAnual } from "@/components/bandeja-semestral-anual";
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/semestral")({
   component: Page,
-  head: () => ({ meta: [{ title: "Semestral consolidado — MEL" }] }),
+  head: () => ({ meta: [{ title: "Semestral consolidado — Monitoreo" }] }),
 });
 
 /**

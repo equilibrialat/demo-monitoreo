@@ -24,7 +24,7 @@ import { montoUSD } from "@/lib/moneda";
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/reasignaciones/nueva")({
   component: Page,
-  head: () => ({ meta: [{ title: "Nueva reasignación — Entidad · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Nueva reasignación — Socio implementador · Monitoreo demo" }] }),
   // REAS-F3e: los enlaces "reasignar" de captura precargan fuente, socio,
   // actividad y tipo (código de tipo_gasto_catalogo) como destino.
   validateSearch: (s: Record<string, unknown>): {

@@ -9,7 +9,7 @@ export const Route = createFileRoute(
   "/_authenticated/dashboard/coordinador-cadenas/avance",
 )({
   component: Page,
-  head: () => ({ meta: [{ title: "Avance de ejecución — Coordinación de Cadenas · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Avance de ejecución — Monitoreo · Monitoreo demo" }] }),
 });
 
 /**

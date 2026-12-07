@@ -16,7 +16,7 @@ import { diasHastaFecha } from "@/lib/fecha";
 
 export const Route = createFileRoute("/_authenticated/dashboard/administracion/")({
   component: Page,
-  head: () => ({ meta: [{ title: "Panel — Responsable de Administración" }] }),
+  head: () => ({ meta: [{ title: "Panel — Administración" }] }),
 });
 
 function Page() {

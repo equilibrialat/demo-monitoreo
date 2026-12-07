@@ -6,7 +6,7 @@ import { AvanceTrimestralBarras } from "@/components/avance-trimestral-barras";
 
 export const Route = createFileRoute("/_authenticated/dashboard/asesora/entidad/$entidadId/")({
   component: Page,
-  head: () => ({ meta: [{ title: "Resumen ejecutivo (lectura) — Asesora · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Resumen ejecutivo (lectura) — Monitoreo · Monitoreo demo" }] }),
 });
 
 // ASESORA-16NOV fila 69: el PDF es la impresión del navegador (mismo patrón que

@@ -3,7 +3,7 @@ import { TdrBandeja } from "@/components/tdr-bandeja";
 
 export const Route = createFileRoute("/_authenticated/dashboard/coordinador-cadenas/tdr")({
   component: Page,
-  head: () => ({ meta: [{ title: "Aprobación de TDR — Cadenas de Valor · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Aprobación de TDR — Monitoreo · Monitoreo demo" }] }),
 });
 
 function Page() {

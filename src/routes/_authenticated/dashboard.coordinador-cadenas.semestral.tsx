@@ -11,5 +11,5 @@ export const Route = createFileRoute("/_authenticated/dashboard/coordinador-cade
       descripcion="Reportes semestrales que esperan tu no objeción (tras el Coordinador Regional). Al darla, pasan al MEL."
     />
   ),
-  head: () => ({ meta: [{ title: "No objeción · Semestral — Coord. Cadenas Valor" }] }),
+  head: () => ({ meta: [{ title: "No objeción · Semestral — Monitoreo" }] }),
 });

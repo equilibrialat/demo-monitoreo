@@ -9,7 +9,7 @@ import { MelMarcoLogicoComparison } from "@/components/mel-marco-logico-comparis
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/anual")({
   component: Page,
-  head: () => ({ meta: [{ title: "Anual consolidado — MEL" }] }),
+  head: () => ({ meta: [{ title: "Anual consolidado — Monitoreo" }] }),
 });
 
 function Page() {

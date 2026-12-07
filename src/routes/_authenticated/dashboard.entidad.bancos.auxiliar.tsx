@@ -7,7 +7,7 @@ import { BancosAuxiliar } from "@/components/bancos-auxiliar";
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/bancos/auxiliar")({
   component: BancosAuxiliarEntidadPage,
-  head: () => ({ meta: [{ title: "Auxiliar de Bancos — Entidad" }] }),
+  head: () => ({ meta: [{ title: "Auxiliar de Bancos — Socio implementador" }] }),
 });
 
 // ML-02: exportada para "Ver como entidad". La entidad sale de useEntidadActiva()

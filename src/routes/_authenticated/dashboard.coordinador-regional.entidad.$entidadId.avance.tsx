@@ -5,7 +5,7 @@ export const Route = createFileRoute(
   "/_authenticated/dashboard/coordinador-regional/entidad/$entidadId/avance",
 )({
   component: Page,
-  head: () => ({ meta: [{ title: "Avance (lectura) — Coordinación Regional · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Avance (lectura) — Monitoreo · Monitoreo demo" }] }),
 });
 
 function Page() {

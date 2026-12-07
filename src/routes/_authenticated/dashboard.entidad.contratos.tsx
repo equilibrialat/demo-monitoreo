@@ -35,7 +35,7 @@ import { invalidarTrasCambioContrato } from "@/lib/contrato-invalidar";
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/contratos")({
   component: ContratosEntidadPage,
-  head: () => ({ meta: [{ title: "Contratos — Entidad Implementadora · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Contratos — Socio implementador · Monitoreo demo" }] }),
 });
 
 function useActividadesEntidad(entidadId: string | null) {

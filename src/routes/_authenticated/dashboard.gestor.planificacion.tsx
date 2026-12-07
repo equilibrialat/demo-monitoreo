@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 
 export const Route = createFileRoute("/_authenticated/dashboard/gestor/planificacion")({
   component: Page,
-  head: () => ({ meta: [{ title: "Planificación — Coordinador de Mecanismo A" }] }),
+  head: () => ({ meta: [{ title: "Planificación — Monitoreo" }] }),
 });
 
 type Resultado = { id: string; codigo: string; descripcion: string };

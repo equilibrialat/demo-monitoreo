@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/coordinador-regi
     periodo: typeof s.periodo === "string" ? s.periodo : undefined,
   }),
   component: Comp,
-  head: () => ({ meta: [{ title: "No objeción · Trimestral técnico — Coordinador Regional" }] }),
+  head: () => ({ meta: [{ title: "No objeción · Trimestral técnico — Monitoreo" }] }),
 });
 
 function Comp() {

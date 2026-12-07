@@ -14,7 +14,7 @@ import {
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/saldo-remesas")({
   component: SaldoRemesasEntidadPage,
-  head: () => ({ meta: [{ title: "Estado de desembolsos — Entidad Implementadora · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Estado de desembolsos — Socio implementador · Monitoreo demo" }] }),
 });
 
 type SaldoRemesaRow = {

@@ -38,7 +38,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/gestor/semestral
     entidad: typeof s.entidad === "string" ? s.entidad : undefined,
     periodo: typeof s.periodo === "string" ? s.periodo : undefined,
   }),
-  head: () => ({ meta: [{ title: "Cierre semestral — Gestor Mec A" }] }),
+  head: () => ({ meta: [{ title: "Cierre semestral — Monitoreo" }] }),
 });
 
 const nowY = new Date().getFullYear();

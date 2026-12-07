@@ -14,7 +14,7 @@ import { demoDocxBlob } from "@/lib/demo-renombrar";
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/trimestral")({
   component: Page,
-  head: () => ({ meta: [{ title: "Trimestral consolidado — MEL" }] }),
+  head: () => ({ meta: [{ title: "Trimestral consolidado — Monitoreo" }] }),
 });
 
 /** Tiempo máximo para que el trimestral de una entidad arme su informe. */

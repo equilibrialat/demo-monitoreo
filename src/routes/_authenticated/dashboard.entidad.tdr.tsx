@@ -49,7 +49,7 @@ import {
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/tdr")({
   component: TdrEntidadPage,
-  head: () => ({ meta: [{ title: "TDR — Entidad Implementadora · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "TDR — Socio implementador · Monitoreo demo" }] }),
 });
 
 function fmtPEN(n: number | null | undefined) {

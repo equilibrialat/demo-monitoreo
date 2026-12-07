@@ -18,7 +18,7 @@ import { demoDocxBlob } from "@/lib/demo-renombrar";
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/semestral")({
   component: SemestralEntidadPage,
-  head: () => ({ meta: [{ title: "Reporte semestral técnico — Entidad · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Reporte semestral técnico — Socio implementador · Monitoreo demo" }] }),
 });
 
 type Estado = "no_iniciado" | "en_progreso" | "enviado" | "en_revision" | "observado" | "aprobado";

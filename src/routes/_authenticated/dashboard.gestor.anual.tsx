@@ -25,7 +25,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/gestor/anual")({
     entidad: typeof s.entidad === "string" ? s.entidad : undefined,
     anio: typeof s.anio === "string" ? s.anio : undefined,
   }),
-  head: () => ({ meta: [{ title: "Cierre anual — Coordinador de Mecanismo A" }] }),
+  head: () => ({ meta: [{ title: "Cierre anual — Monitoreo" }] }),
 });
 
 const nowY = new Date().getFullYear();

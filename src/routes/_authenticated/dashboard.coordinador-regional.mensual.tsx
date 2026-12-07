@@ -11,7 +11,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/coordinador-regi
     entidad: typeof s.entidad === "string" ? s.entidad : undefined,
     periodo: typeof s.periodo === "string" ? s.periodo : undefined,
   }),
-  head: () => ({ meta: [{ title: "No objeción · Mensual — Coordinador Regional" }] }),
+  head: () => ({ meta: [{ title: "No objeción · Mensual — Monitoreo" }] }),
 });
 
 function Page() {

@@ -7,7 +7,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/asesora/semestra
     entidad: typeof s.entidad === "string" && s.entidad ? s.entidad : undefined,
   }),
   component: Comp,
-  head: () => ({ meta: [{ title: "No objeción · Semestral — Asesora" }] }),
+  head: () => ({ meta: [{ title: "No objeción · Semestral — Monitoreo" }] }),
 });
 
 // FE-C3: cadena semestral Mec A (P75): asesora → MEL → Dirección.
