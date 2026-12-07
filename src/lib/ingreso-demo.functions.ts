@@ -20,9 +20,13 @@ const CUENTAS: Record<PerfilIngreso, { email: string; secreto: string }> = {
   donante: { email: "donante@demo-monitoreo.test", secreto: "DEMO_CLAVE_DONANTE" },
 };
 
-// Lee un secreto del Worker (Cloudflare lo expone en process.env con nodejs_compat).
-// Nunca devuelve el valor al navegador.
+// Lee un secreto del Worker: primero el env que src/server.ts deja en
+// globalThis.__WORKER_ENV__ y, si no está, process.env. Nunca devuelve el valor
+// al navegador.
 async function leerSecreto(nombre: string): Promise<string | undefined> {
+  const env = (globalThis as { __WORKER_ENV__?: Record<string, unknown> }).__WORKER_ENV__;
+  const v = env?.[nombre];
+  if (typeof v === "string" && v) return v;
   return typeof process !== "undefined" ? process.env?.[nombre] : undefined;
 }
 
