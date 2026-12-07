@@ -18,7 +18,7 @@ export function AuthStatus({ status, error }: Props) {
 
   const handleSignOut = async () => {
     await signOut();
-    navigate({ to: "/login" });
+    navigate({ to: "/" });
   };
 
   if (status === "loading") {

@@ -61,7 +61,7 @@ function AuthenticatedLayout() {
     );
   }
 
-  if (!session) return <Navigate to="/login" />;
+  if (!session) return <Navigate to="/" />;
   if (!usuario) {
     return <AuthStatus status={profileStatus} error={profileError} />;
   }
@@ -77,7 +77,7 @@ function AuthenticatedLayout() {
 
   const handleSignOut = async () => {
     await signOut();
-    navigate({ to: "/login" });
+    navigate({ to: "/" });
   };
 
   // Dirección General usa su propio layout custom (sidebar navy + topbar).
