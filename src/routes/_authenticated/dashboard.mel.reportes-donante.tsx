@@ -3,7 +3,7 @@ import { DonanteReporte } from "@/components/indicadores-programa/donante-report
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/reportes-donante")({
   component: Page,
-  head: () => ({ meta: [{ title: "Reportes SECO — MEL" }] }),
+  head: () => ({ meta: [{ title: "Reportes SECO — Monitoreo" }] }),
 });
 
 function Page() {

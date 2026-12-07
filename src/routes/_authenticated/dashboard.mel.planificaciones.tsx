@@ -8,7 +8,7 @@ import { PlanificacionesResumenTabla } from "@/components/planificaciones-resume
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/planificaciones")({
   component: Page,
-  head: () => ({ meta: [{ title: "Planificaciones — MEL" }] }),
+  head: () => ({ meta: [{ title: "Planificaciones — Monitoreo" }] }),
 });
 
 function Page() {

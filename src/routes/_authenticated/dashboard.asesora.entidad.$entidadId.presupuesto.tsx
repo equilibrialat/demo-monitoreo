@@ -3,7 +3,7 @@ import { PresupuestoView } from "./dashboard.entidad.presupuesto";
 
 export const Route = createFileRoute("/_authenticated/dashboard/asesora/entidad/$entidadId/presupuesto")({
   component: Page,
-  head: () => ({ meta: [{ title: "Ejecución presupuestal por actividad (lectura) — Asesora · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Ejecución presupuestal por actividad (lectura) — Monitoreo · Monitoreo demo" }] }),
 });
 
 function Page() {

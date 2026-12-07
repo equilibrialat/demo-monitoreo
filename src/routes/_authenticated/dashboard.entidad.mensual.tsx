@@ -43,7 +43,7 @@ import { demoDocxBlob } from "@/lib/demo-renombrar";
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/mensual")({
   component: Page,
-  head: () => ({ meta: [{ title: "Reporte mensual técnico — Entidad · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Reporte mensual técnico — Socio implementador · Monitoreo demo" }] }),
 });
 
 type Estado = "no_iniciado" | "en_progreso" | "enviado" | "en_revision" | "observado" | "aprobado";

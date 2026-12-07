@@ -19,7 +19,7 @@ export const Route = createFileRoute(
   "/_authenticated/dashboard/coordinador-regional/entidad/$entidadId/",
 )({
   component: FichaIndex,
-  head: () => ({ meta: [{ title: "Entidad (lectura) — Coordinación Regional · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Entidad (lectura) — Monitoreo · Monitoreo demo" }] }),
 });
 
 function FichaIndex() {

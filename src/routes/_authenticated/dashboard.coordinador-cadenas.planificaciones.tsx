@@ -13,7 +13,7 @@ import { fetchMetasActividad, type MetaActividad } from "@/lib/metas-actividad";
 
 export const Route = createFileRoute("/_authenticated/dashboard/coordinador-cadenas/planificaciones")({
   component: Page,
-  head: () => ({ meta: [{ title: "Planificaciones — Mec B" }] }),
+  head: () => ({ meta: [{ title: "Planificaciones — Modalidad Productiva" }] }),
 });
 
 type Resultado = { id: string; codigo: string; descripcion: string };

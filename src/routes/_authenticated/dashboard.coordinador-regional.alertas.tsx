@@ -7,7 +7,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/coordinador-regi
   validateSearch: (s: Record<string, unknown>): { sev?: "rojas" } =>
     s.sev === "rojas" ? { sev: "rojas" } : {},
   component: Page,
-  head: () => ({ meta: [{ title: "Centro de alertas — Coordinador Regional" }] }),
+  head: () => ({ meta: [{ title: "Centro de alertas — Monitoreo" }] }),
 });
 
 function Page() {

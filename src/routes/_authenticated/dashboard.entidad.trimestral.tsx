@@ -53,7 +53,7 @@ const MOSTRAR_FINANCIERO_POR_PRODUCTO = false;
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/trimestral")({
   component: Page,
-  head: () => ({ meta: [{ title: "Informe trimestral — Entidad · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Informe trimestral — Socio implementador · Monitoreo demo" }] }),
 });
 
 type Estado = "no_iniciado" | "en_progreso" | "enviado" | "en_revision" | "observado" | "aprobado";

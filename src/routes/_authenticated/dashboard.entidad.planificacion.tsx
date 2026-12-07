@@ -31,7 +31,7 @@ import { demoWb } from "@/lib/demo-renombrar";
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/planificacion")({
   component: Page,
-  head: () => ({ meta: [{ title: "Planificación — Entidad Implementadora · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Planificación — Socio implementador · Monitoreo demo" }] }),
 });
 
 type Resultado = { id: string; codigo: string; descripcion: string };

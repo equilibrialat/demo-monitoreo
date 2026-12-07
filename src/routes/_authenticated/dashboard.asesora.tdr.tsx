@@ -4,7 +4,7 @@ import { TdrBandeja } from "@/components/tdr-bandeja";
 // C4 (prueba 8-nov): ruta propia de la bandeja de TDR de la asesora (antes en su Inicio).
 export const Route = createFileRoute("/_authenticated/dashboard/asesora/tdr")({
   component: Page,
-  head: () => ({ meta: [{ title: "Aprobación de TDR — Asesora · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Aprobación de TDR — Monitoreo · Monitoreo demo" }] }),
 });
 
 function Page() {

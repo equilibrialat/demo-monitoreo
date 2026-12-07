@@ -3,7 +3,7 @@ import { FichaBody } from "./dashboard.coordinador-regional.entidad.$entidadId.i
 
 export const Route = createFileRoute("/_authenticated/dashboard/coordinador-cadenas/entidad/$entidadId/")({
   component: Page,
-  head: () => ({ meta: [{ title: "Ficha (lectura) — Coordinación de cadenas · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Ficha (lectura) — Monitoreo · Monitoreo demo" }] }),
 });
 
 // ZOOM-61: reutiliza la ficha de solo lectura del CORE (composición vigente/SECO/

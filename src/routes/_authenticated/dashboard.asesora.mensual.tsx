@@ -8,7 +8,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/asesora/mensual"
     entidad: typeof s.entidad === "string" && s.entidad ? s.entidad : undefined,
   }),
   component: Comp,
-  head: () => ({ meta: [{ title: "Reporte mensual — Asesora" }] }),
+  head: () => ({ meta: [{ title: "Reporte mensual — Monitoreo" }] }),
 });
 
 function Comp() {

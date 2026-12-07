@@ -7,7 +7,7 @@ import { BandejaSemestralAnual } from "@/components/bandeja-semestral-anual";
 // indicadores del programa: la maqueta estática se había demolido.)
 export const Route = createFileRoute("/_authenticated/dashboard/direccion/semestral")({
   component: Page,
-  head: () => ({ meta: [{ title: "No objeción final · Semestral y anual — Dirección" }] }),
+  head: () => ({ meta: [{ title: "No objeción final · Semestral y anual — Monitoreo" }] }),
 });
 
 function Page() {

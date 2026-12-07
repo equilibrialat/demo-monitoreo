@@ -3,7 +3,7 @@ import { AsesoraEntidadShell } from "@/components/asesora-entidad-shell";
 
 export const Route = createFileRoute("/_authenticated/dashboard/asesora/entidad/$entidadId")({
   component: Layout,
-  head: () => ({ meta: [{ title: "Entidad (lectura) — Asesora · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Entidad (lectura) — Monitoreo · Monitoreo demo" }] }),
 });
 
 function Layout() {
