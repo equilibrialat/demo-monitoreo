@@ -46,7 +46,7 @@ export function SecoLayout() {
 
   const handleSignOut = async () => {
     await signOut();
-    navigate({ to: "/login" });
+    navigate({ to: "/" });
   };
 
   const sidebarInner = (
