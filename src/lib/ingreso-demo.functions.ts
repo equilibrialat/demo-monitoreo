@@ -20,15 +20,27 @@ const CUENTAS: Record<PerfilIngreso, { email: string; secreto: string }> = {
   donante: { email: "donante@demo-monitoreo.test", secreto: "DEMO_CLAVE_DONANTE" },
 };
 
+// Lee un secreto del Worker (Cloudflare lo expone en process.env con nodejs_compat).
+// Nunca devuelve el valor al navegador.
+async function leerSecreto(nombre: string): Promise<string | undefined> {
+  return typeof process !== "undefined" ? process.env?.[nombre] : undefined;
+}
+
 export const ingresoDemo = createServerFn({ method: "POST" })
   .inputValidator((i) => z.object({ perfil: z.enum(PERFILES_INGRESO) }).parse(i))
   .handler(async ({ data }) => {
     const cuenta = CUENTAS[data.perfil];
-    const clave = process.env[cuenta.secreto];
-    const url = process.env.SUPABASE_URL;
-    const llave = process.env.SUPABASE_PUBLISHABLE_KEY;
-    if (!clave || !url || !llave) {
-      throw new Error("El ingreso directo todavía no está configurado para este perfil.");
+    const clave = await leerSecreto(cuenta.secreto);
+    // URL y llave pública: las mismas que usa el navegador (se fijan al compilar).
+    const url = import.meta.env.VITE_SUPABASE_URL || (await leerSecreto("SUPABASE_URL"));
+    const llave =
+      import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+      (await leerSecreto("SUPABASE_PUBLISHABLE_KEY"));
+    if (!clave) {
+      throw new Error(`El ingreso directo no encuentra ${cuenta.secreto} en Cloudflare.`);
+    }
+    if (!url || !llave) {
+      throw new Error("El ingreso directo no encuentra la URL o la llave pública de Supabase.");
     }
     const sb = createClient(url, llave, {
       auth: { persistSession: false, autoRefreshToken: false },
