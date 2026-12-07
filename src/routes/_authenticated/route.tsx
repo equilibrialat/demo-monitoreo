@@ -1,7 +1,7 @@
 import { createFileRoute, Navigate, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth-context";
-import { PERFIL_LABEL } from "@/lib/perfiles";
+import { PERFIL_DASHBOARD, PERFIL_LABEL, RUTAS_RETIRADAS } from "@/lib/perfiles";
 import { supabase } from "@/integrations/supabase/client";
 import { SidebarProvider, SidebarTrigger, SidebarInset } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
@@ -66,6 +66,15 @@ function AuthenticatedLayout() {
     return <AuthStatus status={profileStatus} error={profileError} />;
   }
 
+  // DEMO: las pantallas de los perfiles retirados (CORE, cadenas, asesora,
+  // gestor, dirección) ya no se muestran: quien llegue a una vuelve a su inicio.
+  if (
+    usuario.perfil !== "admin" &&
+    RUTAS_RETIRADAS.some((r) => pathname === r || pathname.startsWith(r + "/"))
+  ) {
+    return <Navigate to={PERFIL_DASHBOARD[usuario.perfil]} />;
+  }
+
   const handleSignOut = async () => {
     await signOut();
     navigate({ to: "/login" });
@@ -83,7 +92,7 @@ function AuthenticatedLayout() {
     );
   }
 
-  // Usuario SECO: layout propio de solo lectura (sin sidebar de edición ni acceso
+  // Donante (usuario_seco): layout propio de solo lectura (sin sidebar de edición ni acceso
   // a pantallas de otros roles). Reusa el lenguaje visual de Dirección.
   if (usuario.perfil === "usuario_seco") {
     return (

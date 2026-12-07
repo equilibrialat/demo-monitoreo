@@ -370,13 +370,13 @@ export type InformeRef = Pick<
 
 /** Nombre completo de cada rol, como lo pide el diseño. */
 export const ROL_POR_PERFIL: Record<string, string> = {
-  entidad_implementadora: "Entidad implementadora",
-  coordinador_regional: "Coordinador Regional (CORE)",
-  coordinador_cadenas_valor: "Coordinador de Cadenas de Valor",
-  asesora_politicas_publicas: "Asesora de Políticas Públicas",
-  responsable_administracion: "Responsable de Administración",
-  responsable_mel: "Responsable MEL",
-  direccion_general: "Dirección General",
+  entidad_implementadora: "Socio implementador",
+  coordinador_regional: "Monitoreo",
+  coordinador_cadenas_valor: "Monitoreo",
+  asesora_politicas_publicas: "Monitoreo",
+  responsable_administracion: "Administración",
+  responsable_mel: "Monitoreo",
+  direccion_general: "Monitoreo",
 };
 
 /** Estado de un informe puntual (entidad × tipo × periodo), o null si la vista no lo trae. */

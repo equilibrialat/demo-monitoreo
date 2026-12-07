@@ -41,6 +41,7 @@ export type AccionTdrEvento =
 
 /** Perfiles que pueden tener un peldaño de TDR. */
 export type PerfilTdr =
+  | "responsable_mel"
   | "coordinador_regional"
   | "coordinador_cadenas_valor"
   | "asesora_politicas_publicas"
@@ -182,10 +183,11 @@ export function estadoTdrLabel(estado: string | null | undefined): string {
 /** Etiquetas de perfil de la cadena. Sin nombres de personas: el peldaño es del
  *  cargo, no de quien lo ocupa. */
 export const PERFIL_TDR_LABEL: Record<PerfilTdr, string> = {
-  coordinador_regional: "Coordinador regional (CORE)",
-  coordinador_cadenas_valor: "Coordinación de cadenas de valor",
-  asesora_politicas_publicas: "Asesora de políticas públicas",
-  direccion_general: "Dirección general",
+  responsable_mel: "Monitoreo",
+  coordinador_regional: "Monitoreo",
+  coordinador_cadenas_valor: "Monitoreo",
+  asesora_politicas_publicas: "Monitoreo",
+  direccion_general: "Monitoreo",
 };
 
 export function perfilTdrLabel(perfil: string | null | undefined): string {

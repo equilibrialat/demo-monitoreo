@@ -43,20 +43,20 @@ function pasosEntidad(entidadId: string | null): Paso[] {
         {
           titulo: "Un informe observado",
           texto:
-            "El informe trimestral técnico del 3.er trimestre está observado por el coordinador regional. Abre la observación, corrige lo pedido y vuelve a enviarlo.",
+            "El informe trimestral técnico del 3.er trimestre está observado por Monitoreo. Abre la observación, corrige lo pedido y vuelve a enviarlo.",
           ruta: "/dashboard/entidad/trimestral",
         },
         {
           titulo: "Remesas",
           texto:
-            "En Mec B la ejecución es en soles y el USD sale del tipo de cambio de cada remesa. Hay dos remesas aprobadas y una enviada.",
+            "En la Modalidad Productiva la ejecución es en soles y el USD sale del tipo de cambio de cada remesa. Hay dos remesas aprobadas y una enviada.",
           ruta: "/dashboard/entidad/remesas",
         },
         tablero,
         {
           titulo: "Una reasignación en curso",
           texto:
-            "Pediste mover USD 9,000 del Resultado 1 al 2 para comprar secadores. El coordinador regional ya la visó; falta la no objeción del coordinador de cadenas.",
+            "Pediste mover USD 9,000 del Resultado 1 al 2 para comprar secadores. Está enviada y espera la no objeción de Monitoreo.",
           ruta: "/dashboard/entidad/reasignaciones/historial",
         },
       ];
@@ -67,14 +67,14 @@ function pasosEntidad(entidadId: string | null): Paso[] {
         {
           titulo: "Reporte mensual",
           texto:
-            "Julio a setiembre están aprobados; octubre está enviado y espera la revisión de la cadena de visado.",
+            "Julio a setiembre están aprobados; octubre está enviado y espera la validación de Monitoreo.",
           ruta: "/dashboard/entidad/mensual",
         },
         tablero,
         {
           titulo: "Un ajuste aplicado directo",
           texto:
-            "El ajuste de USD 1,500 entre recursos de operación se aplicó al enviarlo: los cambios dentro de una misma línea no necesitan cadena de visado.",
+            "El ajuste de USD 1,500 entre recursos de operación se aplicó al enviarlo: los cambios dentro de una misma línea no necesitan no objeción.",
           ruta: "/dashboard/entidad/reasignaciones/historial",
         },
       ];
@@ -115,7 +115,7 @@ function pasosEntidad(entidadId: string | null): Paso[] {
         {
           titulo: "Pedir una reasignación",
           texto:
-            "La asociación pidió mover USD 7,000 al equipo técnico de campo. Está enviada y espera el visado del coordinador regional.",
+            "La asociación pidió mover USD 7,000 al equipo técnico de campo. Está enviada y espera la no objeción de Monitoreo.",
           ruta: "/dashboard/entidad/reasignaciones/historial",
         },
       ];
@@ -124,93 +124,42 @@ function pasosEntidad(entidadId: string | null): Paso[] {
   }
 }
 
+// DEMO: la demo tiene cuatro perfiles (Socio implementador, Monitoreo,
+// Administración y Donante). Los perfiles retirados no tienen recorrido.
 const PASOS: Record<Exclude<PerfilUsuario, "entidad_implementadora">, Paso[]> = {
-  coordinador_regional: [
+  coordinador_regional: [],
+  coordinador_cadenas_valor: [],
+  asesora_politicas_publicas: [],
+  gestor_mecanismo_a: [],
+  direccion_general: [],
+  responsable_mel: [
     {
-      titulo: "Tu bandeja",
-      texto: "Inicio muestra lo que espera tu revisión en las entidades de Mec B que acompañas.",
-      ruta: "/dashboard/coordinador-regional",
+      titulo: "Panel de Monitoreo",
+      texto:
+        "Inicio reúne el avance de las cuatro entidades. Busca la diferencia entre la más atrasada (la Agencia) y la más adelantada (la Asociación).",
+      ruta: "/dashboard/mel",
     },
     {
-      titulo: "Validar el mensual",
+      titulo: "Validar informes",
       texto:
-        "Revisa los reportes mensuales. Puedes visarlos o dejar una observación para que la entidad corrija.",
-      ruta: "/dashboard/coordinador-regional/mensual",
+        "Aquí validas los informes técnicos: mensual, trimestral, semestral y anual. El mensual de octubre y el trimestral del 3.er trimestre del Instituto esperan tu validación.",
+      ruta: "/dashboard/mel/informes",
     },
     {
       titulo: "Aprobación de TDR",
-      texto: "Hay dos TDR esperando tu visado, uno de cada asociación de Mec B.",
-      ruta: "/dashboard/coordinador-regional/tdr",
+      texto: "Hay dos TDR esperando tu visado. Al visarlos, la entidad puede registrar el contrato.",
+      ruta: "/dashboard/mel/tdr",
     },
     {
       titulo: "Reasignaciones",
       texto:
-        "La Asociación de Caficultores pide mover USD 7,000 entre resultados. Eres el primer paso de la cadena.",
-      ruta: "/dashboard/coordinador-regional/reasignaciones",
-    },
-  ],
-  coordinador_cadenas_valor: [
-    {
-      titulo: "Las cadenas de valor",
-      texto: "Inicio resume el avance de las entidades de Mec B. Compara una adelantada con otra a ritmo normal.",
-      ruta: "/dashboard/coordinador-cadenas",
+        "La Cooperativa pide mover USD 9,000 para comprar secadores y la Asociación USD 7,000 para su equipo de campo. Si das la no objeción, el presupuesto vigente cambia en sus pantallas.",
+      ruta: "/dashboard/aprobacion/reasignaciones",
     },
     {
-      titulo: "Tu no objeción",
-      texto:
-        "La Cooperativa pide mover USD 9,000 para comprar secadores. El coordinador regional ya la visó; si das la no objeción, el presupuesto vigente cambia en sus pantallas.",
-      ruta: "/dashboard/coordinador-cadenas/reasignaciones",
-    },
-    {
-      titulo: "Avance de ejecución",
-      texto: "Ejecución por entidad, resultado y fuente.",
-      ruta: "/dashboard/coordinador-cadenas/avance",
-    },
-    {
-      titulo: "Coherencia",
-      texto: "Señales de datos que no cuadran entre lo planificado, lo reportado y lo ejecutado.",
-      ruta: "/dashboard/coordinador-cadenas/coherencia",
-    },
-  ],
-  asesora_politicas_publicas: [
-    {
-      titulo: "Las iniciativas de Mec A",
-      texto: "Inicio y la lista de iniciativas comparan al Instituto, que va a ritmo normal, con la Agencia, que va atrasada.",
-      ruta: "/dashboard/asesora/iniciativas",
-    },
-    {
-      titulo: "Reporte mensual",
-      texto: "El mensual de setiembre de la Agencia está observado; el de octubre del Instituto espera tu revisión.",
-      ruta: "/dashboard/asesora/mensual",
-    },
-    {
-      titulo: "Informes",
-      texto: "Estado de todos los informes de las entidades que acompañas, en una sola vista.",
-      ruta: "/dashboard/informes",
-    },
-  ],
-  gestor_mecanismo_a: [
-    {
-      titulo: "Planificación de Mec A",
-      texto: "Presupuesto y metas de las iniciativas de entidades públicas.",
-      ruta: "/dashboard/gestor/planificacion",
-    },
-    {
-      titulo: "Semestral",
-      texto: "Plan contra ejecución por semestre, a partir de las metas trimestrales.",
-      ruta: "/dashboard/gestor/semestral",
-    },
-  ],
-  responsable_mel: [
-    {
-      titulo: "Panel MEL",
-      texto: "Inicio reúne el avance de las cuatro entidades. Busca la diferencia entre la más atrasada y la más adelantada.",
-      ruta: "/dashboard/mel",
-    },
-    {
-      titulo: "Informes",
-      texto: "Todos los informes de todas las entidades con su estado: aprobado, en revisión, observado o enviado.",
-      ruta: "/dashboard/mel/informes",
+      titulo: "Ver como entidad",
+      texto: "Abre cualquier entidad y recorre sus pantallas tal como las ve el socio, en lectura.",
+      ruta: "/dashboard/ver-como-entidad",
     },
     {
       titulo: "Revisión de indicadores",
@@ -219,9 +168,9 @@ const PASOS: Record<Exclude<PerfilUsuario, "entidad_implementadora">, Paso[]> = 
       ruta: "/dashboard/mel/indicadores-programa/revision",
     },
     {
-      titulo: "Tablero de Indicadores",
-      texto: "Avance consolidado de los indicadores del programa contra sus metas.",
-      ruta: "/dashboard/indicadores",
+      titulo: "Lo que ve el Donante",
+      texto: "El semáforo de ejecución y la narrativa por entidad que publicas en la vista del Donante.",
+      ruta: "/dashboard/mel/semaforo-donante",
     },
   ],
   responsable_administracion: [
@@ -232,8 +181,9 @@ const PASOS: Record<Exclude<PerfilUsuario, "entidad_implementadora">, Paso[]> = 
       ruta: "/dashboard/administracion/trimestral",
     },
     {
-      titulo: "Desembolsos Mec B",
-      texto: "Remesas de las dos entidades de Mec B; la Asociación tiene una cuarta remesa enviada.",
+      titulo: "Desembolsos",
+      texto:
+        "Remesas de las dos entidades de la Modalidad Productiva; la Asociación tiene una cuarta remesa enviada.",
       ruta: "/dashboard/administracion/desembolsos",
     },
     {
@@ -241,22 +191,10 @@ const PASOS: Record<Exclude<PerfilUsuario, "entidad_implementadora">, Paso[]> = 
       texto: "Todos los contratos de las cuatro entidades, con sus productos y montos.",
       ruta: "/dashboard/administracion/contratos-vigentes",
     },
-  ],
-  direccion_general: [
     {
-      titulo: "Panel de dirección",
-      texto: "Vista consolidada del programa: avance físico y financiero de las cuatro entidades.",
-      ruta: "/dashboard/direccion",
-    },
-    {
-      titulo: "Entidades",
-      texto: "Compara entidades: una atrasada (Agencia), dos a ritmo normal y una adelantada (Asociación).",
-      ruta: "/dashboard/direccion/entidades",
-    },
-    {
-      titulo: "Informes",
-      texto: "Estado de todos los informes de las entidades.",
-      ruta: "/dashboard/informes",
+      titulo: "Bancos por entidad",
+      texto: "Desde Entidades llegas a la conciliación bancaria y al auxiliar de bancos de cada socio.",
+      ruta: "/dashboard/administracion/entidades",
     },
   ],
   usuario_seco: [
@@ -264,19 +202,14 @@ const PASOS: Record<Exclude<PerfilUsuario, "entidad_implementadora">, Paso[]> = 
       titulo: "Vista del Donante",
       texto:
         "Vista de solo lectura: avance del programa, informes aprobados y alertas. No puedes cambiar nada desde aquí.",
-      ruta: "/dashboard/seco",
+      ruta: "/dashboard/donante",
     },
   ],
   admin: [
     {
       titulo: "Usuarios",
-      texto: "Cada perfil de la demo tiene su usuario @demo-monitoreo.test.",
+      texto: "La demo tiene cuatro perfiles: Socio implementador, Monitoreo, Administración y Donante.",
       ruta: "/dashboard/admin/usuarios",
-    },
-    {
-      titulo: "Uso de la plataforma",
-      texto: "Quién entró y qué días.",
-      ruta: "/dashboard/admin/uso",
     },
   ],
 };

@@ -7,7 +7,7 @@ export const PERFIL_DASHBOARD = {
   responsable_mel: "/dashboard/mel",
   responsable_administracion: "/dashboard/administracion",
   direccion_general: "/dashboard/direccion",
-  usuario_seco: "/dashboard/seco",
+  usuario_seco: "/dashboard/donante",
   admin: "/dashboard/admin",
 } as const;
 
@@ -28,19 +28,40 @@ export const PERFIL_ALERTAS_ROUTE = {
   direccion_general: "/dashboard/direccion/alertas",
   // usuario_seco es solo lectura y no tiene centro de alertas propio; apunta a
   // su panel para satisfacer el Record exhaustivo sin abrir una pantalla ajena.
-  usuario_seco: "/dashboard/seco",
+  usuario_seco: "/dashboard/donante",
   admin: "/dashboard/administracion/alertas",
 } as const satisfies Record<PerfilUsuario, string>;
 
+// DEMO: la demo muestra solo cuatro perfiles (Socio implementador, Monitoreo,
+// Administración y Donante). Los perfiles retirados se rotulan "Monitoreo"
+// porque su trabajo lo absorbió ese perfil (y así se lee el historial).
 export const PERFIL_LABEL: Record<PerfilUsuario, string> = {
-  entidad_implementadora: "Entidad Implementadora",
-  coordinador_regional: "Coordinador Regional",
-  coordinador_cadenas_valor: "Coordinador de Cadenas de Valor",
-  asesora_politicas_publicas: "Asesora de Políticas Públicas",
-  gestor_mecanismo_a: "Coordinador de Mecanismo A",
-  responsable_mel: "Responsable MEL",
-  responsable_administracion: "Responsable de Administración",
-  direccion_general: "Dirección General",
-  usuario_seco: "Usuario SECO",
-  admin: "Administrador de Plataforma",
+  entidad_implementadora: "Socio implementador",
+  coordinador_regional: "Monitoreo",
+  coordinador_cadenas_valor: "Monitoreo",
+  asesora_politicas_publicas: "Monitoreo",
+  gestor_mecanismo_a: "Monitoreo",
+  responsable_mel: "Monitoreo",
+  responsable_administracion: "Administración",
+  direccion_general: "Monitoreo",
+  usuario_seco: "Donante",
+  admin: "Administrador de plataforma",
 };
+
+/** DEMO: perfiles retirados. Sus pantallas redirigen al inicio de quien entra. */
+export const PERFILES_RETIRADOS: PerfilUsuario[] = [
+  "coordinador_regional",
+  "coordinador_cadenas_valor",
+  "asesora_politicas_publicas",
+  "gestor_mecanismo_a",
+  "direccion_general",
+];
+
+/** DEMO: prefijos de ruta de los perfiles retirados. */
+export const RUTAS_RETIRADAS = [
+  "/dashboard/coordinador-regional",
+  "/dashboard/coordinador-cadenas",
+  "/dashboard/asesora",
+  "/dashboard/gestor",
+  "/dashboard/direccion",
+];

@@ -49,7 +49,6 @@ import {
   ChevronDown,
   GitMerge,
   Gauge,
-  MapPin,
   Upload,
   FolderOpen,
   KanbanSquare,
@@ -468,29 +467,28 @@ function items(
         { title: "Historial", url: sub("historial"), icon: History },
       ];
     case "responsable_mel":
+      // DEMO: Monitoreo absorbe lo que hacían CORE, cadenas, asesora, gestor y
+      // dirección: valida los informes, visa los TDR y da la no objeción de las
+      // reasignaciones (un solo peldaño en cada cadena).
       return [
         { title: "Inicio", url: base, icon: Home },
         { title: "Planificaciones", url: sub("planificaciones"), icon: ClipboardList },
-        // ZOOM-52: el menú del MEL se alinea al de la entidad — le faltaba "Avance de ejecución".
         { title: "Avance de ejecución", url: sub("avance"), icon: BarChart3 },
-        // TABLERO-F-02: tablero de productos (opción F), todo el Programa, en lectura.
-        { title: "Tablero de productos", url: sub("kanban"), icon: KanbanSquare },
-        // INFORMES-1B: entrada única "Informes"; reemplaza entero el grupo
-        // "Reportes" (Mensual, Trimestral, Semestral, Anual, Historial de reportes).
         { title: "Informes", url: sub("informes"), icon: FileBarChart },
-        // FE-A6: el MEL ve todas las reasignaciones en lectura (feed
-        // informativo de la bandeja; no es peldaño de ninguna cadena, así que
-        // no ve acciones).
+        { title: "Aprobación de TDR", url: sub("tdr"), icon: FileSignature },
         { title: "Reasignaciones", url: "/dashboard/aprobacion/reasignaciones", icon: ArrowLeftRight },
+        { title: "Tablero de productos", url: sub("kanban"), icon: KanbanSquare },
         indicadoresGroup,
-        // REC-23: los dos ítems SECO (monitoreo al donante) quedan juntos,
-        // después del Tablero de Indicadores.
-        // ZOOM-58: semaforo consolidado SECO (Anexo 9.1)
-        { title: "Semáforo SECO", url: sub("semaforo-seco"), icon: AlertCircle },
-        { title: "Reportes SECO", url: sub("reportes-donante"), icon: FileBarChart },
-        // S4 · sub-carril 2: editor de la narrativa por entidad que la Vista
-        // SECO (solo lectura) publica al donante. Va en el mismo bloque SECO.
-        { title: "Edición Vista SECO", url: sub("vista-seco"), icon: ScrollText },
+        {
+          title: "Donante",
+          url: sub("semaforo-donante"),
+          icon: AlertCircle,
+          children: [
+            { title: "Semáforo de ejecución", url: sub("semaforo-donante") },
+            { title: "Reportes al Donante", url: sub("reportes-donante") },
+            { title: "Edición de la vista del Donante", url: sub("vista-donante") },
+          ],
+        },
         repositorioEntregables,
         { title: "Alertas", url: sub("alertas"), icon: AlertTriangle },
       ];
@@ -511,7 +509,7 @@ function items(
         // menú anterior de reportes se queda hasta que se avise a los usuarios.
         { title: "Informes", url: INFORMES_URL, icon: FileBarChart },
         {
-          // REC-03 · Hito 2 — Carmen es el peldaño final de la ruta FINANCIERA
+          // REC-03 · Hito 2 — Administración es el peldaño final de la ruta FINANCIERA
           // del trimestral (independiente de la técnica).
           // REC-06b-B: se retira "Revisión Q actual" (maqueta con datos inventados;
           // su ruta queda gateada) y queda el acceso directo a la bandeja real.
@@ -524,7 +522,7 @@ function items(
           url: sub("desembolsos"),
           icon: Banknote,
           children: [
-            { title: "Desembolsos Mec B", url: sub("desembolsos") },
+            { title: "Desembolsos", url: sub("desembolsos") },
             // REC-10: "Compromisos vs Gastos" y "Contrapartidas" eran maquetas no
             // funcionales (datos simulados). Se retiran del menú y sus rutas quedan
             // gateadas. Se ocultan en FE, no se borra el código (limpieza real = REC-17).
@@ -534,7 +532,7 @@ function items(
         // REC-09b — la vista vieja "Contrataciones" (sub("contrataciones")) se
         // oculta del menú; queda solo "Contratos vigentes". Ruta/datos intactos,
         // solo se retira el ítem de navegación (ocultar en FE, no borrar).
-        // REC-09 — tablero read-only multi-entidad de contratos vigentes (Carmen).
+        // REC-09 — tablero read-only multi-entidad de contratos vigentes (Administración).
         { title: "Contratos vigentes", url: sub("contratos-vigentes"), icon: FileSignature },
         // TABLERO-F-02: tablero de productos (opción F), todo el Programa, en lectura.
         { title: "Tablero de productos", url: sub("kanban"), icon: KanbanSquare },
@@ -568,7 +566,6 @@ function items(
         { title: "Descargas de reportes", url: sub("descargas"), icon: Download },
         { title: "Entidades", url: sub("entidades"), icon: Building2 },
         { title: "Carga de planificación", url: sub("carga-planificacion"), icon: Upload },
-        { title: "Asignación CORE", url: sub("core-entidades"), icon: MapPin },
         tableroIndicadores,
         repositorioEntregables,
         { title: "Ver como…", url: sub("impersonar"), icon: UserCog },

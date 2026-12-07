@@ -109,7 +109,8 @@ const TODAS = "__todas__";
 function etiquetaVisto(
   paso: Pick<PasoPendiente, "perfil_requerido" | "es_paso_final"> | null | undefined,
 ) {
-  return paso?.es_paso_final && paso.perfil_requerido === "direccion_general"
+  return paso?.es_paso_final &&
+    (paso.perfil_requerido === "direccion_general" || paso.perfil_requerido === "responsable_mel")
     ? "Dar no objeción"
     : "Visar";
 }
@@ -1115,9 +1116,8 @@ function Detalle({ id, mode }: { id: string; mode: "inbox" | "observer" }) {
                       {p.es_paso_final ? " ★" : ""}
                     </td>
                     <td className="py-2 px-2 text-xs">
-                      {p.perfil_requerido === "gestor_mecanismo_a"
-                        ? PERFIL_LABEL.gestor_mecanismo_a
-                        : p.perfil_requerido}
+                      {PERFIL_LABEL[p.perfil_requerido as keyof typeof PERFIL_LABEL] ??
+                        p.perfil_requerido}
                     </td>
                     <td className="py-2 px-2">
                       <Badge variant="outline">{p.estado}</Badge>

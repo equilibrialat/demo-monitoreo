@@ -38,13 +38,13 @@ export function estadoClasses(e: EstadoReporte) {
  *  MEL. Mapeo de UI; no cambia el valor almacenado en el motor. Los perfiles son
  *  los que montan las bandejas de revisor (mensual/trimestral técnico/financiero). */
 export const PERFIL_PELDANO_LABEL: Record<string, string> = {
-  asesora_politicas_publicas: "Asesora",
-  coordinador_regional: "CORE",
-  coordinador_cadenas_valor: "Coord. Cadenas",
-  responsable_administracion: "Carmen",
+  asesora_politicas_publicas: "Monitoreo",
+  coordinador_regional: "Monitoreo",
+  coordinador_cadenas_valor: "Monitoreo",
+  responsable_administracion: "Administración",
   // FE-C3: peldaños de las cadenas semestral y anual (P75).
-  responsable_mel: "MEL",
-  direccion_general: "Dirección",
+  responsable_mel: "Monitoreo",
+  direccion_general: "Monitoreo",
 };
 
 export function perfilPeldanoLabel(perfil: string | null | undefined): string {
