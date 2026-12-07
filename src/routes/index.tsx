@@ -1,4 +1,4 @@
-import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
+import { createFileRoute, Navigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useAuth } from "@/lib/auth-context";
@@ -76,13 +76,7 @@ function Landing() {
               <span className="font-normal text-slate-400">demo</span>
             </span>
           </div>
-          <Link
-            to="/login"
-            className="inline-flex items-center gap-1.5 rounded-sm bg-slate-900 px-5 py-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white hover:bg-[color:var(--peru-red)] transition-colors active:scale-[0.97]"
-            style={{ ["--peru-red" as never]: PERU_RED }}
-          >
-            Ingresar con correo <ArrowRight className="h-4 w-4" />
-          </Link>
+          {/* Ingreso con correo oculto en la portada: sigue disponible en /login (cuenta admin y uso futuro). */}
         </div>
       </header>
 
