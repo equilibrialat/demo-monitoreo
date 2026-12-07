@@ -40,7 +40,8 @@ const REGLAS: [RegExp, string][] = [
   [r(`${B}(?:el|la) CORE${E}`), "Monitoreo"],
   [r(`${B}CORE${E}`), "Monitoreo"],
   [r(`${B}MEL${E}`), "Monitoreo"],
-  [r(`${B}Entidad(?:es)? Implementadora(?:s)?${E}`), "Socio implementador"],
+  [r(`${B}Entidades Implementadoras${E}`), "Socios implementadores"],
+  [r(`${B}Entidad Implementadora${E}`), "Socio implementador"],
   // Donante
   [r(`${B}Usuario SECO${E}`), "Donante"],
   [r(`${B}SECO${E}`), "Donante"],
