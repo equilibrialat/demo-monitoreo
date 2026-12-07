@@ -59,7 +59,7 @@ export function contarEstados(estados: EstadoReporte[]): ConteoEstados {
  * vigente, total de las tres partidas (SECO + CM + CNM), desde `v_fichas_inicio`:
  * la misma cifra que ve la entidad en su Inicio (decisión de Luva: total, por
  * coherencia). Reemplaza a `v_resumen_validacion` (vista de mayo sobre el
- * presupuesto original y solo la carga histórica: UDEP salía en 44,94 %).
+ * presupuesto original y solo la carga histórica: una entidad salía en 44,94 %).
  * Tope de 100 al mostrar (F1B-07); los montos no se tocan. Sin presupuesto
  * vigente → null (neutro, nunca rojo).
  */

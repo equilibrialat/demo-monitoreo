@@ -100,7 +100,7 @@ function Page() {
       <div>
         <h1 className="text-xl font-semibold">Importar auxiliar de bancos</h1>
         <p className="text-sm text-muted-foreground">
-          Movimientos y saldos de apertura del libro bancos desde Excel (Anexo 9.4) · Fuente SECO ·
+          Movimientos y saldos de apertura del libro bancos desde Excel · Fuente SECO ·
           Soles.
         </p>
       </div>

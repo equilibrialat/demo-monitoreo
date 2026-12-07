@@ -75,7 +75,7 @@ export type PCForm = {
   publico_destinatario: string;
 };
 
-// Tope del "Resumen breve" (formato de Fabiola, 24-oct). Igual al CHECK de la BD.
+// Tope del "Resumen breve" (formato de Monitoreo, 24-oct). Igual al CHECK de la BD.
 export const PC_RESUMEN_BREVE_MAX = 300;
 export const EMPTY_PC_FORM: PCForm = {
   id: null, nombre: "", clasificacion: "", estado: "", contribucion_principal: "",

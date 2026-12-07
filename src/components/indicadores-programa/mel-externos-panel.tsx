@@ -332,7 +332,7 @@ function IndicadorCard({
                 <Input
                   value={region}
                   onChange={(e) => setRegion(e.target.value)}
-                  placeholder="Ej: La Libertad, San Martín..."
+                  placeholder="Ej: Región Norte, Región Oriente..."
                 />
               </div>
               <div className="space-y-1 sm:col-span-2">
@@ -340,7 +340,7 @@ function IndicadorCard({
                 <Input
                   value={fuente}
                   onChange={(e) => setFuente(e.target.value)}
-                  placeholder="Ej: Reporte CNCF 2025, Encuesta LB..."
+                  placeholder="Ej: Reporte anual 2025, Encuesta de línea de base..."
                 />
               </div>
               <div className="space-y-1 sm:col-span-2">

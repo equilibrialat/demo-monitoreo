@@ -1,13 +1,65 @@
-// DEMO: cambia en pantalla la palabra "SECO" por "Donante".
-// Solo toca texto visible (nodos de texto y algunos atributos de ayuda). No toca valores
-// internos: el valor de las opciones de listas, los datos de la base y las comparaciones
-// del código siguen diciendo "SECO", así la app sigue funcionando igual.
-const PATRON = /(?<![A-Za-z_])SECO(?![A-Za-z_])/g;
+// DEMO: capa de anonimización del texto visible.
+// Cambia en pantalla y en las descargas los nombres que delatarían de dónde viene
+// la plataforma: "SECO" → "Donante", los mecanismos → modalidades, los roles que
+// la demo ya no tiene → "Monitoreo", y la marca del programa. Solo toca texto
+// visible (nodos de texto y algunos atributos de ayuda). No toca valores internos:
+// el valor de las opciones de listas, los datos de la base y las comparaciones del
+// código siguen igual, así la app funciona como antes.
+const B = "(?<![A-Za-zÁÉÍÓÚáéíóúÑñ_])"; // inicio de palabra
+const E = "(?![A-Za-zÁÉÍÓÚáéíóúÑñ_])"; // fin de palabra
+const r = (src: string, flags = "g") => new RegExp(src, flags);
+
+const REGLAS: [RegExp, string][] = [
+  // Marca y programa
+  [r(`${B}(?:SeCompetitivo|SECOMPETITIVO|Secompetitivo)${E}`), "el programa"],
+  [r(`(?:el )?equipo (?:de )?HELVETAS`, "gi"), "equipo del programa"],
+  [r(`${B}(?:HELVETAS|Helvetas)${E}`), "equipo del programa"],
+  // Mecanismos → modalidades
+  [r(`${B}Mecanismos A y B${E}`), "Modalidades Institucional y Productiva"],
+  [r(`${B}Mecanismo A${E}`), "Modalidad Institucional"],
+  [r(`${B}Mecanismo B${E}`), "Modalidad Productiva"],
+  [r(`${B}mecanismo A${E}`), "modalidad Institucional"],
+  [r(`${B}mecanismo B${E}`), "modalidad Productiva"],
+  [r(`${B}Mec\\.? ?A${E}`), "Mod. Institucional"],
+  [r(`${B}Mec\\.? ?B${E}`), "Mod. Productiva"],
+  [r(`${B}Mecanismos${E}`), "Modalidades"],
+  [r(`${B}mecanismos${E}`), "modalidades"],
+  [r(`${B}Mecanismo${E}`), "Modalidad"],
+  [r(`${B}mecanismo${E}`), "modalidad"],
+  // Roles que en la demo hace Monitoreo
+  [r(`${B}Coordinador(?:a)? Regional(?: \\(CORE\\))?${E}`, "gi"), "Monitoreo"],
+  [r(`${B}Coordinador(?:a)? de Cadenas(?: de Valor)?${E}`, "gi"), "Monitoreo"],
+  [r(`${B}Coordinaci[oó]n de cadenas(?: de valor)?${E}`, "gi"), "Monitoreo"],
+  [r(`${B}Coord\\. Cadenas${E}`), "Monitoreo"],
+  [r(`${B}Asesora de Pol[ií]ticas P[uú]blicas${E}`, "gi"), "Monitoreo"],
+  [r(`${B}Gestor(?:a)? (?:de )?Mec(?:anismo|\\.)? ?A${E}`, "gi"), "Monitoreo"],
+  [r(`${B}Direcci[oó]n General${E}`), "Monitoreo"],
+  [r(`${B}Responsable MEL${E}`), "Monitoreo"],
+  [r(`${B}del CORE${E}`), "de Monitoreo"],
+  [r(`${B}al CORE${E}`), "a Monitoreo"],
+  [r(`${B}(?:el|la) CORE${E}`), "Monitoreo"],
+  [r(`${B}CORE${E}`), "Monitoreo"],
+  [r(`${B}MEL${E}`), "Monitoreo"],
+  // Donante
+  [r(`${B}Usuario SECO${E}`), "Donante"],
+  [r(`${B}SECO${E}`), "Donante"],
+  [r(`${B}CHF${E}`), "USD"],
+];
+
+const PRUEBA = new RegExp(REGLAS.map(([re]) => `(?:${re.source})`).join("|"), "i");
 const ATRIBUTOS = ["title", "placeholder", "aria-label", "alt"];
 const NO_TOCAR = new Set(["SCRIPT", "STYLE", "TEXTAREA", "INPUT", "CODE", "PRE"]);
 
+/** true si el texto tiene algo que la demo cambia. */
+export function tieneRastro(t: string): boolean {
+  return PRUEBA.test(t);
+}
+
 export function renombrarTexto(t: string): string {
-  return t.replace(PATRON, "Donante");
+  if (!t || !PRUEBA.test(t)) return t;
+  let out = t;
+  for (const [re, nuevo] of REGLAS) out = out.replace(re, nuevo);
+  return out;
 }
 
 function procesarNodo(nodo: Node) {
@@ -15,7 +67,7 @@ function procesarNodo(nodo: Node) {
     const padre = nodo.parentElement;
     if (padre && NO_TOCAR.has(padre.tagName)) return;
     const v = nodo.nodeValue;
-    if (v && v.includes("SECO")) {
+    if (v && tieneRastro(v)) {
       const n = renombrarTexto(v);
       if (n !== v) nodo.nodeValue = n;
     }
@@ -26,7 +78,7 @@ function procesarNodo(nodo: Node) {
   if (NO_TOCAR.has(el.tagName) && el.tagName !== "INPUT") return;
   for (const a of ATRIBUTOS) {
     const v = el.getAttribute(a);
-    if (v && v.includes("SECO")) el.setAttribute(a, renombrarTexto(v));
+    if (v && tieneRastro(v)) el.setAttribute(a, renombrarTexto(v));
   }
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
   let t = walker.nextNode();
@@ -34,10 +86,10 @@ function procesarNodo(nodo: Node) {
     procesarNodo(t);
     t = walker.nextNode();
   }
-  el.querySelectorAll(ATRIBUTOS.map((a) => `[${a}*="SECO"]`).join(",")).forEach((x) => {
+  el.querySelectorAll(ATRIBUTOS.map((a) => `[${a}]`).join(",")).forEach((x) => {
     for (const a of ATRIBUTOS) {
       const v = x.getAttribute(a);
-      if (v && v.includes("SECO")) x.setAttribute(a, renombrarTexto(v));
+      if (v && tieneRastro(v)) x.setAttribute(a, renombrarTexto(v));
     }
   });
 }
@@ -45,14 +97,14 @@ function procesarNodo(nodo: Node) {
 export function iniciarRenombrado(): () => void {
   if (typeof document === "undefined") return () => {};
   procesarNodo(document.body);
-  if (document.title.includes("SECO")) document.title = renombrarTexto(document.title);
+  if (tieneRastro(document.title)) document.title = renombrarTexto(document.title);
   const obs = new MutationObserver((cambios) => {
     for (const c of cambios) {
       if (c.type === "characterData") procesarNodo(c.target);
       else if (c.type === "attributes") procesarNodo(c.target);
       else c.addedNodes.forEach(procesarNodo);
     }
-    if (document.title.includes("SECO")) document.title = renombrarTexto(document.title);
+    if (tieneRastro(document.title)) document.title = renombrarTexto(document.title);
   });
   obs.observe(document.body, {
     subtree: true,
@@ -62,7 +114,7 @@ export function iniciarRenombrado(): () => void {
     attributeFilter: ATRIBUTOS,
   });
   const obsTitulo = new MutationObserver(() => {
-    if (document.title.includes("SECO")) document.title = renombrarTexto(document.title);
+    if (tieneRastro(document.title)) document.title = renombrarTexto(document.title);
   });
   const head = document.querySelector("head");
   if (head) obsTitulo.observe(head, { subtree: true, childList: true, characterData: true });
@@ -116,14 +168,14 @@ export function demoWb<W extends { SheetNames: string[]; Sheets: Record<string, 
 export function demoExcelJS(wb: any): void {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   wb.eachSheet((ws: any) => {
-    if (typeof ws.name === "string" && ws.name.includes("SECO")) ws.name = renombrarTexto(ws.name);
+    if (typeof ws.name === "string" && tieneRastro(ws.name)) ws.name = renombrarTexto(ws.name);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     ws.eachRow({ includeEmpty: false }, (row: any) => {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       row.eachCell({ includeEmpty: false }, (cell: any) => {
         const v = cell.value;
         if (typeof v === "string") {
-          if (v.includes("SECO")) cell.value = renombrarTexto(v);
+          if (tieneRastro(v)) cell.value = renombrarTexto(v);
         } else if (v && Array.isArray(v.richText)) {
           cell.value = {
             ...v,
@@ -143,7 +195,7 @@ export async function demoDocxBlob(blob: Blob): Promise<Blob> {
   for (const nombre of Object.keys(archivos)) {
     if (!nombre.endsWith(".xml")) continue;
     const xml = strFromU8(archivos[nombre]);
-    if (xml.includes("SECO")) archivos[nombre] = strToU8(renombrarTexto(xml));
+    if (tieneRastro(xml)) archivos[nombre] = strToU8(renombrarTexto(xml));
   }
   return new Blob([zipSync(archivos)], { type: blob.type });
 }

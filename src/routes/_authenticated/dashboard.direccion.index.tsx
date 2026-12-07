@@ -321,7 +321,7 @@ function PanelDireccion() {
       <div className="dg-kpi-grid">
         <div className="dg-kpi">
           <div className="dg-kpi-bar navy" />
-          {/* ZOOM-19: definición provisional (P6, por validar con Administración/Carmen). */}
+          {/* ZOOM-19: definición provisional (P6, por validar con Administración/Administración). */}
           <div
             className="dg-kpi-label"
             title="Vigente = presupuesto planificado con las reasignaciones ya aprobadas. Cifra acumulada del total de la fase (sin corte por trimestre o año)."

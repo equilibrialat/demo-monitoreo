@@ -15,7 +15,7 @@ function AuxiliarBancosLector() {
     <AdministracionEntidadesLista
       destino="bancos"
       titulo="Auxiliar de bancos"
-      subtitulo="Elige una entidad para ver su auxiliar de bancos (Anexo 9.4) en solo lectura."
+      subtitulo="Elige una entidad para ver su auxiliar de bancos en solo lectura."
     />
   );
 }

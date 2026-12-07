@@ -137,7 +137,7 @@ function fondoCasilla(f: InformeEstado): CSSProperties {
 }
 
 /** Nombre de entidad que puede partir después de cada guion bajo
- *  ("APPCACAO_" / "APROCHOC") en vez de salirse de su columna. */
+ *  ("ENTIDAD_" / "NOMBRE_LARGO") en vez de salirse de su columna. */
 export function nombreConCortes(nombre: string): ReactNode {
   return nombre.split("_").map((parte, i, partes) => (
     <Fragment key={i}>
@@ -208,7 +208,7 @@ export function TablaEstado({
         {filas.map((fila) => (
           <div key={fila.entidadId} style={plantilla}>
             {/* El nombre no sale de su columna: un nombre largo sin espacios
-                (APPCACAO_APROCHOC) parte después del guion bajo y, si aun así no
+                (ENTIDAD_NOMBRE_LARGO) parte después del guion bajo y, si aun así no
                 cabe, donde haga falta. Antes se montaba sobre las casillas. */}
             <span style={{ fontWeight: 600, fontSize: 14, minWidth: 0, overflowWrap: "anywhere" }}>
               {nombreConCortes(fila.entidad)}{" "}

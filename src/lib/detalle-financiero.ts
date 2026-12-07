@@ -8,7 +8,7 @@ import { numerarPorPartida } from "@/lib/item-correlativo";
 import { demoWb } from "@/lib/demo-renombrar";
 
 // Detalle financiero del trimestral, UNA partida por archivo (pedido de
-// Carmen, 23-oct-2026; orden y nombres fijados por Luva el 25-oct-2026).
+// Administración, 23-oct-2026; orden y nombres fijados por Luva el 25-oct-2026).
 //
 // Un solo orden por partida y mecanismo, compartido por:
 //   - el botón "Descargar detalle financiero" del Trimestral → Financiero

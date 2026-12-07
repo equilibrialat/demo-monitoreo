@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 // avance (v_avance_ejecucion, v_avance_consolidado_91,
 // v_contrapartida_socio_actividad), que suman TODO lo registrado a hoy, sin
 // periodo. Para el informe del trimestre T hay que quitar lo de periodo > T
-// (kickoff FE 25-nov-2026, caso CANATUR 2026-Q3).
+// (kickoff FE 25-nov-2026, caso de una entidad 2026-Q3).
 //
 // Lo posterior se calcula aquí con la MISMA regla con que v_linea_saldo arma
 // su ejecutado (capa 2), para que lo que se resta sea exactamente lo que la

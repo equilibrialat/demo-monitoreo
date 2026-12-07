@@ -16,7 +16,7 @@ import {
 // sección de Reportes (src/lib/campana-reportes.ts).
 //
 // El destinatario lo decide la vista, no el cliente: la entidad ve lo suyo, el
-// equipo HELVETAS (CORE, cadenas de valor y dirección) ve lo que le toca. Para
+// equipo del programa (CORE, cadenas de valor y dirección) ve lo que le toca. Para
 // los demás perfiles la query ni se dispara.
 //
 // LA TARJETA conserva su estructura de siempre. Arriba, el producto:
@@ -71,7 +71,7 @@ function esPerfilConKanban(perfil: string): perfil is PerfilConKanban {
 }
 
 /** Qué destinatario le corresponde a cada perfil. La entidad ve sus propios
- *  avisos; los tres perfiles de HELVETAS ven los del equipo. */
+ *  avisos; los tres perfiles del equipo ven los del equipo. */
 function destinatarioDePerfil(perfil: PerfilConKanban): "entidad" | "helvetas" {
   return perfil === "entidad_implementadora" ? "entidad" : "helvetas";
 }
@@ -240,7 +240,7 @@ export function useCampanaProductos(): CampanaProductos {
       .map((r) => {
         const estado = (r.estado_alerta ?? "").toLowerCase();
         const num = r.num_producto != null ? `Producto ${r.num_producto}` : "Producto";
-        // Nota 33 (prueba 8-nov): para HELVETAS el título empieza por la entidad;
+        // Nota 33 (prueba 8-nov): para el equipo el título empieza por la entidad;
         // los nombres de contrato se repiten entre entidades ("Contrato 1").
         const contrato = `${r.num_contrato ?? "Sin número"} · ${num}`;
         const titulo = destinatario === "helvetas" && r.entidad ? `${r.entidad} · ${contrato}` : contrato;

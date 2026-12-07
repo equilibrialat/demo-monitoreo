@@ -1,7 +1,7 @@
 import { fmtNumMeta, pctMeta, promedioPctMetas } from "@/lib/metas-actividad";
 
 // Descargas del reporte mensual técnico (Word y Excel) con el formato del
-// Programa (Fabiola Panduro, MEL, 17-nov-2026; acuerdos del 20-nov).
+// Programa (Monitoreo, MEL, 17-nov-2026; acuerdos del 20-nov).
 //
 // Este módulo es PURO: recibe lo que ya se leyó (la pantalla para el Word, las
 // consultas al hacer clic para el Excel) y devuelve el contenido en el orden del

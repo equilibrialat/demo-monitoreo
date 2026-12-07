@@ -7,9 +7,9 @@ export const Route = createFileRoute("/_authenticated/dashboard/administracion/t
 });
 
 function Comp() {
-  // REC-03 · Hito 2 — Carmen (Administración) es el peldaño FINAL de la ruta
-  // FINANCIERA del trimestral (Mec A: Asesora → Carmen; Mec B: CORE → Coord.
-  // Cadenas → Carmen). No revisa el técnico. Ve el reporte completo en solo
+  // REC-03 · Hito 2 — Administración (Administración) es el peldaño FINAL de la ruta
+  // FINANCIERA del trimestral (Mec A: Asesora → Administración; Mec B: CORE → Coord.
+  // Cadenas → Administración). No revisa el técnico. Ve el reporte completo en solo
   // lectura y observa en un bloque único.
   return (
     <TrimestralBandejaRevisor

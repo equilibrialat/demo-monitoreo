@@ -45,7 +45,7 @@ function otraRuta(tipo: string): TipoReporte {
   return tipo === "trimestral_financiero" ? "trimestral" : "trimestral_financiero";
 }
 // Pestaña que se abre en el detalle según la ruta que se revisa. El financiero
-// abre en la pestaña "Financiero · gestión" (REC-06b: es donde Carmen revisa y
+// abre en la pestaña "Financiero · gestión" (REC-06b: es donde Administración revisa y
 // aterriza al observar); el técnico en su pestaña.
 function tabDe(tipo: string): string {
   return tipo === "trimestral_financiero" ? "financiero" : "tecnico";
@@ -101,7 +101,7 @@ export function TrimestralBandejaRevisor({
   descripcion: string;
   aprobarLabel?: string;
   // Tipos de reporte que revisa este perfil. Los revisores técnicos ven ambos
-  // (técnico + financiero); Carmen solo el financiero.
+  // (técnico + financiero); Administración solo el financiero.
   tipos?: TipoReporte[];
   /** FE-B1: rótulos de "Validación trimestral" (Administración). */
   modoValidacion?: boolean;
@@ -199,7 +199,7 @@ export function TrimestralBandejaRevisor({
   });
 
   const observar = useMutation({
-    // Sección de la observación: el financiero la elige Carmen (Financiera /
+    // Sección de la observación: el financiero la elige Administración (Financiera /
     // Conciliación); el técnico va siempre en 'tecnica'. En ambos casos es un solo
     // bloque de comentario y devolver desbloquea el reporte completo de esa ruta.
     mutationFn: () =>
@@ -242,7 +242,7 @@ export function TrimestralBandejaRevisor({
           </span>
         </div>
 
-        {/* REC-06b: enlace a la conciliación bancaria / auxiliar (Anexo 9.5 / 9.4)
+        {/* REC-06b: enlace a la conciliación bancaria / auxiliar
             de la entidad, en solo lectura. Solo aplica a Mec B (Mec A no tiene
             conciliación). Se abre en la MISMA pestaña: abrir pestaña nueva
             rehidrata la sesión y produce el flash de login. Solo Administración
@@ -250,7 +250,7 @@ export function TrimestralBandejaRevisor({
         {perfil === "responsable_administracion" && sel.tipo_reporte === "trimestral_financiero" && sel.mecanismo === "B" && (
           <div className="flex flex-wrap items-center gap-2 rounded-md border bg-muted/30 px-4 py-2 text-sm">
             <FileSearch className="h-4 w-4 text-muted-foreground" />
-            <span>Conciliación bancaria y auxiliar de bancos (Anexo 9.5 / 9.4) de esta entidad:</span>
+            <span>Conciliación bancaria y auxiliar de bancos de esta entidad:</span>
             <Link
               to="/dashboard/administracion/entidad/$entidadId"
               params={{ entidadId: sel.entidad_id }}
@@ -291,7 +291,7 @@ export function TrimestralBandejaRevisor({
         <Card>
           <CardHeader><CardTitle className="text-base">Decisión — {trackLabel(sel.tipo_reporte)}</CardTitle></CardHeader>
           <CardContent className="space-y-3">
-            {/* REC-06: al observar el financiero, Carmen etiqueta la sección
+            {/* REC-06: al observar el financiero, Administración etiqueta la sección
                 (Financiera / Conciliación). La aprobación es por cabecera y no lleva
                 sección. En el técnico no hay selector (sección fija 'tecnica'). */}
             {sel.tipo_reporte === "trimestral_financiero" && (

@@ -26,7 +26,7 @@ function Page() {
 
   const { data: entidades = [] } = useQuery({ queryKey: ["adm-ent"], queryFn: fetchEntidades });
 
-  // S2 · Carmen: estado del trimestral financiero de cada entidad desde el motor.
+  // S2 · Administración: estado del trimestral financiero de cada entidad desde el motor.
   // Reemplaza "Desembolsos pendientes": las remesas en 'pendiente' no significan
   // nada pendiente (es el estado con que se registran).
   const { data: estados, error: errEstados, isLoading: cargEstados } = useQuery({
@@ -34,7 +34,7 @@ function Page() {
     queryFn: () => fetchEstadosReporte(["trimestral_financiero"], q),
   });
 
-  // S2 · Carmen: vencimientos desde el módulo vivo `contrato` (la tabla legado
+  // S2 · Administración: vencimientos desde el módulo vivo `contrato` (la tabla legado
   // `contratos` tiene 0 filas). Misma regla que Contratos vigentes: fin =
   // vigencia_fin ?? fecha_fin; vigentes = sin fin o fin >= hoy; alerta ≤ 30 días.
   const { data: contratos = [] } = useQuery({
@@ -48,7 +48,7 @@ function Page() {
     },
   });
 
-  // S2 · Carmen: líneas SECO con saldo negativo (v_linea_saldo, única fuente de
+  // S2 · Administración: líneas SECO con saldo negativo (v_linea_saldo, única fuente de
   // verdad). Solo SECO: en contrapartida (CM y CNM) el exceso es aporte adicional
   // de los socios, no sobregiro.
   const { data: sobregiradas = [] } = useQuery({
@@ -64,7 +64,7 @@ function Page() {
     },
   });
 
-  // REC-06b-C: cola REAL de no objeción de Carmen — los mismos pasos pendientes
+  // REC-06b-C: cola REAL de no objeción de Administración — los mismos pasos pendientes
   // del motor que alimentan la bandeja "No objeción trimestral"
   // (v_reporte_paso_pendiente filtrado a su perfil). No usar avance_operativo: ese
   // conteo no es el del motor y engañaba el KPI "Pendientes de revisión".
@@ -111,7 +111,7 @@ function Page() {
       {sobregiradas.length > 0 && (
         <Banner tone="red" title="Líneas SECO sobregiradas" body={`${sobregiradas.length} línea${sobregiradas.length > 1 ? "s" : ""} SECO con saldo negativo en ${entSobregiro} entidad${entSobregiro === 1 ? "" : "es"}. La entidad lo resuelve reasignando.`} />
       )}
-      <Banner tone="blue" title={`Ciclo de revisión ${etiquetaTrim(q)}`} body="Las entidades tienen plazo de 15 días tras el cierre de trimestre para subir el Anexo 9 (Mec. B) o Anexo 3 (Mec. A)." />
+      <Banner tone="blue" title={`Ciclo de revisión ${etiquetaTrim(q)}`} body="Las entidades tienen plazo de 15 días tras el cierre de trimestre para subir su informe financiero." />
 
       <PendientesNoObjecion pasos={pasosPend} />
     </div>
@@ -119,7 +119,7 @@ function Page() {
 }
 
 /**
- * REC-06b-C: cola REAL de no objeción de Carmen. Reemplaza el placeholder estático
+ * REC-06b-C: cola REAL de no objeción de Administración. Reemplaza el placeholder estático
  * anterior (que no consultaba nada) por un surface de v_reporte_paso_pendiente
  * filtrado a su perfil — el mismo que alimenta la bandeja "No objeción trimestral".
  * Sin BD nueva: reusa fetchPasosPendientesTipos. Cada fila enlaza a la bandeja.

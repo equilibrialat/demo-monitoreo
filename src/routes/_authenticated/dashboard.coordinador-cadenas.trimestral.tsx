@@ -14,7 +14,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/coordinador-cade
 
 function Comp() {
   // Mec B (REC-03): Coord. de Cadenas es el peldaño FINAL del TÉCNICO y el 2.° del
-  // FINANCIERO (que luego pasa a Carmen). Reportes/aprobaciones independientes; la
+  // FINANCIERO (que luego pasa a Administración). Reportes/aprobaciones independientes; la
   // bandeja los muestra etiquetados y se aprueban por separado.
   // FE-B3 (P68): el financiero ya no pasa por este perfil; queda en lectura.
   return (

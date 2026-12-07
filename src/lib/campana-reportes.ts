@@ -63,7 +63,7 @@ const RUTA_REVISOR = {
     mensual: "/dashboard/coordinador-cadenas/mensual",
     trimestral: "/dashboard/coordinador-cadenas/trimestral",
   },
-  // Carmen (Administración) solo revisa el trimestral financiero.
+  // Administración (Administración) solo revisa el trimestral financiero.
   responsable_administracion: {
     trimestral: "/dashboard/administracion/trimestral",
   },

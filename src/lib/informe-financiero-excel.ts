@@ -6,8 +6,8 @@ import { demoExcelJS } from "@/lib/demo-renombrar";
 //
 // lib/informe-financiero-trimestral arma cada hoja como un MODELO (títulos,
 // cabecera, filas con su estilo y nivel) desde los mismos datos de siempre;
-// este archivo solo lo escribe con el formato que Carmen (HELVETAS) dio
-// conforme el 20-nov-2026 (prototipo sobre UDEP 2026-Q3): colores por nivel,
+// este archivo solo lo escribe con el formato que Administración dio
+// conforme el 20-nov-2026 (prototipo sobre una entidad 2026-Q3): colores por nivel,
 // semáforo, bordes, paneles fijos, niveles plegables, impresión y las filas
 // TOTAL con SUBTOTAL(9, …) más su valor calculado.
 //

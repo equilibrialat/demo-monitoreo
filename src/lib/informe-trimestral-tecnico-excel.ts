@@ -8,7 +8,7 @@ import { formatFechaNumerica, hoyLima } from "@/lib/fecha";
 import { demoExcelJS } from "@/lib/demo-renombrar";
 
 // Fila 189: descarga Excel del informe trimestral técnico de la entidad, con el
-// formato que Fabiola Panduro (MEL, HELVETAS) envió el 25-nov-2026 y el estilo
+// formato que Monitoreo envió el 25-nov-2026 y el estilo
 // del informe financiero trimestral (ExcelJS con import dinámico y el arreglo
 // de <sheetPr>, de lib/informe-financiero-excel).
 //

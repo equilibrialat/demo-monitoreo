@@ -12,7 +12,7 @@ import { todayStamp } from "@/lib/export";
 
 // REC-06b-B: pantalla MAQUETA (inventa lo financiero en cliente por regex del
 // nombre; botones sin handlers). El flujo real de no objeción trimestral lo hace
-// "No objeción trimestral". Se retira del menú de Carmen y su ruta queda gateada
+// "No objeción trimestral". Se retira del menú de Administración y su ruta queda gateada
 // por URL directa (redirect), igual que Compromisos/Contrapartidas en REC-10. Se
 // conserva el código del componente (limpieza real = REC-17); no se toca BD.
 export const Route = createFileRoute("/_authenticated/dashboard/administracion/revision-q")({
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/administracion/r
   head: () => ({ meta: [{ title: "Revisión trimestral — Administración" }] }),
 });
 
-const hojasAnexo9 = [
+const hojasInforme = [
   { id: "9.1", nombre: "Resumen ejecución" },
   { id: "9.2", nombre: "Detalle por actividad" },
   { id: "9.3", nombre: "Comprobantes" },
@@ -44,7 +44,7 @@ function Page() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Revisión trimestral · {q}</h1>
-        <p className="text-sm text-muted-foreground">Validación financiera del Anexo 9 (Mec. B) y Anexo 3 (Mec. A).</p>
+        <p className="text-sm text-muted-foreground">Validación del informe financiero trimestral de cada modalidad.</p>
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -73,14 +73,14 @@ function Page() {
       </div>
 
       <section>
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-2">Mecanismo B — Anexo 9 ({mecB.length})</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-2">Modalidad Productiva — informe financiero ({mecB.length})</h2>
         <div className="space-y-2">
           {mecB.map((e, idx) => <EntidadMecB key={e.id} entidad={e} simulateDescuadre={idx === 0 || /APAGAM/i.test(e.nombre) ? 1840 : /COOPAIN/i.test(e.nombre) ? 3867 : 0} esContrapartidaDef={/COOPAIN/i.test(e.nombre)} />)}
         </div>
       </section>
 
       <section>
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-2">Mecanismo A — Anexo 3 ({mecA.length})</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-2">Modalidad Institucional — informe financiero ({mecA.length})</h2>
         <div className="space-y-2">
           {mecA.map((e) => <EntidadMecA key={e.id} entidad={e} pendiente={/COFIDE/i.test(e.nombre)} />)}
         </div>
@@ -109,9 +109,9 @@ function EntidadMecB({ entidad, simulateDescuadre, esContrapartidaDef }: any) {
         </CollapsibleTrigger>
         <CollapsibleContent className="px-4 pb-4">
           <div className="rounded-md border bg-muted/20 p-3">
-            <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">Checklist Anexo 9</div>
+            <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">Checklist del informe financiero</div>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-sm">
-              {hojasAnexo9.map((h) => {
+              {hojasInforme.map((h) => {
                 const fail = simulateDescuadre > 0 && h.id === "9.4";
                 const failCp = esContrapartidaDef && h.id === "9.5";
                 return (
@@ -159,7 +159,7 @@ function EntidadMecA({ entidad, pendiente }: any) {
         </CollapsibleTrigger>
         <CollapsibleContent className="px-4 pb-4">
           <div className="rounded-md border bg-muted/20 p-3">
-            <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">Componentes Anexo 3</div>
+            <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">Componentes del informe financiero</div>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-sm">
               {comps.map((c) => (
                 <li key={c.k} className="flex items-center gap-2">

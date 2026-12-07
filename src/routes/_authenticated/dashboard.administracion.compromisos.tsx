@@ -66,7 +66,7 @@ function Page() {
       <div className="rounded-md border border-red-300 bg-red-50 px-4 py-3">
         <div className="text-sm font-semibold text-red-900">Brecha del sistema actual</div>
         <div className="text-xs text-red-900 mt-0.5">
-          El Anexo 9 sólo registra <b>gastos pagados</b>; los <b>compromisos contractuales</b> no aparecen, lo que oculta sobregiros reales. Esta vista los reconcilia.
+          El informe financiero sólo registra <b>gastos pagados</b>; los <b>compromisos contractuales</b> no aparecen, lo que oculta sobregiros reales. Esta vista los reconcilia.
         </div>
       </div>
 
