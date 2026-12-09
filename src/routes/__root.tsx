@@ -123,6 +123,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <div
+          className="aviso-demo-global"
           role="status"
           aria-label="Versión de demostración con datos ficticios"
           style={{
