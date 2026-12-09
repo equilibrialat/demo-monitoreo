@@ -12,6 +12,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Network, LayoutDashboard, LineChart, Activity, GraduationCap, BookOpenText, ClipboardEdit, ArrowRight } from "lucide-react";
 
+import { CicloIndicadores } from "@/components/indicadores-programa/ciclo-indicadores";
+
 export const Route = createFileRoute("/_authenticated/dashboard/indicadores/")({
   component: Page,
   head: () => ({ meta: [{ title: "Tablero de Indicadores · Monitoreo demo" }] }),
@@ -82,9 +84,12 @@ const SECCIONES: Seccion[] = [
 function Page() {
   const { usuario } = useAuth();
   const esInterno = usuario != null && usuario.perfil !== "entidad_implementadora";
-  const secciones = SECCIONES.filter((s) => !s.soloInternos || esInterno);
+  // DEMO-43: Monitoreo configura y recoge en los pasos 1 y 2 del ciclo; aquí solo ve.
+  const esMonitoreo = usuario?.perfil === "responsable_mel";
+  const secciones = SECCIONES.filter((s) => !s.soloInternos || (esInterno && !esMonitoreo));
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-2 sm:p-4">
+      {esMonitoreo && <CicloIndicadores paso="ver" />}
       <header className="space-y-2 text-center">
         <h1 className="text-2xl font-semibold">Tablero de Indicadores del Programa Monitoreo demo</h1>
         <p className="mx-auto max-w-3xl text-sm text-muted-foreground">

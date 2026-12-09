@@ -14,7 +14,7 @@
  * el panel anual).
  */
 import { useMemo, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth-context";
@@ -23,13 +23,14 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, Check, Undo2 } from "lucide-react";
+import { Check, Undo2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatFechaNumerica } from "@/lib/fecha";
+import { CicloIndicadores } from "@/components/indicadores-programa/ciclo-indicadores";
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/indicadores-programa/revision")({
   component: Page,
-  head: () => ({ meta: [{ title: "Revisión de indicadores · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Contribuciones de las entidades · Monitoreo demo" }] }),
 });
 
 type Estado = "enviado" | "observado" | "aprobado" | "borrador" | "en_revision";
@@ -50,9 +51,10 @@ type Fila = {
 type CatRow = { codigo: string; denominacion: string; unidad_medida: string | null };
 
 const FILTROS = [
-  { k: "enviado", label: "Pendientes" },
-  { k: "observado", label: "Observados" },
-  { k: "aprobado", label: "Aprobados" },
+  { k: "enviado", label: "Por revisar" },
+  { k: "observado", label: "Observadas" },
+  { k: "aprobado", label: "Con no objeción" },
+  { k: "borrador", label: "Por enviar" },
 ] as const;
 type Filtro = (typeof FILTROS)[number]["k"];
 
@@ -66,7 +68,7 @@ const ESTADO_BADGE: Record<string, string> = {
 const ESTADO_LABEL: Record<string, string> = {
   enviado: "Enviado",
   observado: "Observado",
-  aprobado: "Aprobado",
+  aprobado: "Con no objeción",
   borrador: "Borrador",
   en_revision: "En revisión",
 };
@@ -103,10 +105,24 @@ function Revision({ userId }: { userId: string }) {
         .select(
           "id, indicador_codigo, entidad_id, tipo_periodo, anio, numero_periodo, valor_numerico, descripcion_avance, estado, fecha_envio, observacion_mel, entidades!inner(nombre, mecanismo)",
         )
-        .eq("estado", filtro)
+        .in("estado", filtro === "enviado" ? ["enviado", "en_revision"] : [filtro])
         .order("fecha_envio", { ascending: true });
       if (error) throw error;
       return (data ?? []) as Fila[];
+    },
+  });
+
+  const { data: conteos = {} } = useQuery({
+    queryKey: ["mel-revision-conteos"],
+    queryFn: async () => {
+      const { data, error } = await (supabase as any).from("contribucion_indicador_programa").select("estado");
+      if (error) throw error;
+      const c: Record<string, number> = {};
+      for (const r of (data ?? []) as { estado: string }[]) {
+        const k = r.estado === "en_revision" ? "enviado" : r.estado;
+        c[k] = (c[k] ?? 0) + 1;
+      }
+      return c;
     },
   });
 
@@ -137,6 +153,8 @@ function Revision({ userId }: { userId: string }) {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["mel-revision"] });
+      qc.invalidateQueries({ queryKey: ["mel-revision-conteos"] });
+      qc.invalidateQueries({ queryKey: ["ciclo-indicadores-conteos"] });
       toast.success("Contribución con no objeción.");
     },
     onError: (e: any) => toast.error(e?.message ?? "No se pudo aprobar."),
@@ -158,6 +176,8 @@ function Revision({ userId }: { userId: string }) {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["mel-revision"] });
+      qc.invalidateQueries({ queryKey: ["mel-revision-conteos"] });
+      qc.invalidateQueries({ queryKey: ["ciclo-indicadores-conteos"] });
       setObservando(null);
       setMotivo("");
       toast.success("Contribución devuelta con observación.");
@@ -169,19 +189,13 @@ function Revision({ userId }: { userId: string }) {
 
   return (
     <div className="mx-auto max-w-5xl space-y-4 p-2 sm:p-4">
-      <header className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-semibold">Revisión de indicadores de programa</h1>
-          <p className="max-w-2xl text-sm text-muted-foreground">
-            Contribuciones enviadas por los roles responsables. Da la no objeción o devuélvelas con
-            una observación para que se corrijan.
-          </p>
-        </div>
-        <Button asChild variant="outline" size="sm">
-          <Link to="/dashboard/mel">
-            <ArrowLeft className="h-4 w-4" /> Panel de MEL
-          </Link>
-        </Button>
+      <CicloIndicadores paso="recoger" />
+      <header className="space-y-1">
+        <h1 className="text-2xl font-semibold">Contribuciones de las entidades</h1>
+        <p className="max-w-3xl text-sm text-muted-foreground">
+          Cada entidad reporta cuánto aportó a un indicador en el periodo, con su sustento. Da la no objeción si el
+          sustento alcanza o devuélvela con una observación. Solo lo que tiene no objeción se suma al valor del programa.
+        </p>
       </header>
 
       <div className="inline-flex overflow-hidden rounded-md border border-border">
@@ -196,6 +210,7 @@ function Revision({ userId }: { userId: string }) {
             )}
           >
             {f.label}
+            {conteos[f.k] ? <span className="ml-1.5 tabular-nums opacity-70">{conteos[f.k]}</span> : null}
           </button>
         ))}
       </div>
@@ -206,14 +221,14 @@ function Revision({ userId }: { userId: string }) {
         </div>
       ) : filas.length === 0 ? (
         <div className="rounded-lg border border-border bg-card p-10 text-center text-sm text-muted-foreground">
-          {filtro === "enviado" ? "No hay contribuciones pendientes de revisión." : "Sin contribuciones en este estado."}
+          {filtro === "enviado" ? "No hay contribuciones por revisar." : "Sin contribuciones en este estado."}
         </div>
       ) : (
         <div className="space-y-2">
           {filas.map((r) => {
             const cat = catMap.get(r.indicador_codigo);
             const abierto = observando === r.id;
-            const accionable = r.estado === "enviado" || r.estado === "observado";
+            const accionable = r.estado === "enviado" || r.estado === "en_revision" || r.estado === "observado";
             return (
               <Card key={r.id}>
                 <CardContent className="p-4">
@@ -226,7 +241,8 @@ function Revision({ userId }: { userId: string }) {
                       </div>
                       <div className="font-medium leading-snug">{cat?.denominacion ?? r.indicador_codigo}</div>
                       <div className="text-xs text-muted-foreground">
-                        {r.entidades?.nombre ?? "—"} · Mec. {r.entidades?.mecanismo ?? "—"} · enviado {formatFechaNumerica(r.fecha_envio)}
+                        {r.entidades?.nombre ?? "—"} · Modalidad {r.entidades?.mecanismo === "A" ? "Institucional" : r.entidades?.mecanismo === "B" ? "Productiva" : "—"}
+                        {r.fecha_envio ? ` · enviado ${formatFechaNumerica(r.fecha_envio)}` : ""}
                       </div>
                     </div>
                     <div className="text-right">
