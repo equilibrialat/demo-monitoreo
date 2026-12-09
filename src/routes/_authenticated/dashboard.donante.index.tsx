@@ -1551,11 +1551,11 @@ function VistaSeco() {
           )}
         </div>
 
-        {/* DEMO-44: vista con hilo conductor (cómo leer, contribución, metas, aporte, riesgos y logro). */}
+        {/* DEMO-45: vista con hilo conductor (cómo leer, contribución, metas, aporte, riesgos y logro). */}
         <VistaDonante />
       </div>
 
-      {/* DEMO-44: la vista anterior (cifras del convenio, fichas por entidad y consolidación)
+      {/* DEMO-45: la vista anterior (cifras del convenio, fichas por entidad y consolidación)
           queda como detalle plegado al final. */}
       <details id="detalle" className="dg-section group rounded-xl border border-[#e2e8f0] bg-white p-4">
         <summary className="cursor-pointer select-none text-base font-semibold text-[#0f172a]">

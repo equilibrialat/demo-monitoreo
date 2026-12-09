@@ -439,7 +439,7 @@ function items(
           url: "/dashboard/indicadores",
           icon: Gauge,
           children: [
-            // DEMO-43: los cuatro pasos del ciclo, en el orden en que pasa el dato.
+            // DEMO-44: los cuatro pasos del ciclo, en el orden en que pasa el dato.
             { title: "1. Fichas y entidades", url: sub("indicadores-programa/configurar") },
             { title: "2. Contribuciones", url: sub("indicadores-programa/revision") },
             { title: "3. Valor del programa", url: sub("indicadores-programa/consolidar") },

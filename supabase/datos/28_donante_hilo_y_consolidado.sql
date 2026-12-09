@@ -1,4 +1,4 @@
--- DEMO-42 · Datos para la nueva vista del Donante (fase 1).
+-- DEMO-43 · Datos para la nueva vista del Donante (fase 1).
 -- Proyecto Supabase: waybiccwmrrbdvudhlug (demo-monitoreo). Sin DELETE.
 -- 1) Metas ficticias que faltaban en el catálogo (solo si están vacías).
 -- 2) Consolidado anual 2026 de Monitoreo con lo validado, visible para el Donante.

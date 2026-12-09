@@ -84,7 +84,7 @@ const SECCIONES: Seccion[] = [
 function Page() {
   const { usuario } = useAuth();
   const esInterno = usuario != null && usuario.perfil !== "entidad_implementadora";
-  // DEMO-43: Monitoreo configura y recoge en los pasos 1 y 2 del ciclo; aquí solo ve.
+  // DEMO-44: Monitoreo configura y recoge en los pasos 1 y 2 del ciclo; aquí solo ve.
   const esMonitoreo = usuario?.perfil === "responsable_mel";
   const secciones = SECCIONES.filter((s) => !s.soloInternos || (esInterno && !esMonitoreo));
   return (

@@ -27,7 +27,7 @@ const ACCENT = "#00bba7";
 // el punto de render (dentro de SecoLayout), jamás a nivel de módulo. El `as const`
 // estrecha `clave` a literales, así un typo lo rechaza `t()` en compilación.
 const NAV = [
-  // DEMO-44: las secciones de la vista con hilo conductor, en su orden.
+  // DEMO-45: las secciones de la vista con hilo conductor, en su orden.
   { href: "#como-leer", clave: "layout.nav.comoLeer", icon: LayoutGrid },
   { href: "#contribucion", clave: "layout.nav.contribucion", icon: Network },
   { href: "#metas", clave: "layout.nav.metas", icon: Target },

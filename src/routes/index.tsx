@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { ingresoDemo, type PerfilIngreso } from "@/lib/ingreso-demo.functions";
 import { PERFIL_DASHBOARD } from "@/lib/perfiles";
 import { AuthStatus } from "@/components/auth-status";
-import { ArrowRight, Building2, LineChart, Landmark, HandCoins, Loader2 } from "lucide-react";
+import { ArrowRight, Building2, Eye, LineChart, Landmark, Loader2 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -43,168 +43,373 @@ function Index() {
   return <Landing />;
 }
 
-const PERU_RED = "#0f766e";
+// Colores del sistema visual unificado (DEMO-41): petróleo, petróleo oscuro y
+// azul tinta como acompañante. Se usan en clases arbitrarias de Tailwind.
+const PETROLEO = "#005F5A";
+const PETROLEO_OSCURO = "#022F2E";
 
-function TriangleMark({ className = "" }: { className?: string }) {
+function TriangleMark({ className = "", claro = false }: { className?: string; claro?: boolean }) {
   return (
-    <div className={`relative ${className}`}>
-      <div
-        className="absolute inset-0 bg-slate-900"
-        style={{ clipPath: "polygon(0 0, 0% 100%, 100% 100%)" }}
-      />
-      <div
-        className="absolute inset-0 opacity-90"
-        style={{
-          clipPath: "polygon(100% 0, 0% 0, 100% 100%)",
-          backgroundColor: PERU_RED,
-        }}
-      />
-    </div>
+    <svg viewBox="0 0 28 28" aria-hidden className={className}>
+      <path d="M0 0 L0 28 L28 28 Z" fill={claro ? "#E6F2F1" : PETROLEO_OSCURO} />
+      <path d="M0 0 L28 0 L28 28 Z" fill={claro ? "#2A9D8F" : PETROLEO} />
+    </svg>
   );
 }
 
 function Landing() {
+  const { entrando, entrar } = useIngreso();
+
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900 font-sans antialiased">
-      {/* Header */}
-      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100">
-        <div className="mx-auto max-w-7xl px-6 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <TriangleMark className="w-7 h-7" />
-            <span className="text-base sm:text-lg font-extrabold tracking-tight uppercase">
-              Plataforma de monitoreo{" "}
-              <span className="font-normal text-slate-400">demo</span>
+    <div className="portada-demo min-h-screen flex flex-col bg-white text-slate-900 font-sans antialiased">
+      {/* En la portada, la franja de abajo reemplaza al aviso flotante global. */}
+      <style>{`body:has(.portada-demo) .aviso-demo-global{display:none}`}</style>
+
+      {/* Franja de demo */}
+      <div
+        role="status"
+        className="flex flex-wrap items-center justify-center gap-2.5 px-6 py-2.5 text-center text-[13px]"
+        style={{ backgroundColor: PETROLEO_OSCURO, color: "#E6F2F1" }}
+      >
+        <span className="rounded-full bg-[#E0A93B] px-2 py-0.5 text-[11px] font-bold tracking-[0.08em] text-[#022F2E]">
+          DEMO
+        </span>
+        <span>Estás en una versión de demostración. Entidades, personas y montos son ficticios.</span>
+      </div>
+
+      {/* Encabezado */}
+      <header className="border-b border-slate-200">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+          <div className="flex items-center gap-2.5">
+            <TriangleMark className="h-7 w-7" />
+            <span className="text-[17px] font-extrabold tracking-tight">Plataforma de monitoreo</span>
+            <span className="rounded-full bg-marca-claro px-2 py-0.5 text-xs font-semibold text-[#005F5A]">
+              Demo
             </span>
           </div>
           {/* Ingreso con correo oculto en la portada: sigue disponible en /login (cuenta admin y uso futuro). */}
+          <a href="#perfiles" className="text-sm font-semibold text-[#005F5A] hover:text-[#022F2E]">
+            Elegir perfil ↓
+          </a>
         </div>
       </header>
 
-      {/* Hero */}
       <main className="flex-1">
-        <section className="relative overflow-hidden">
-          {/* Triángulo decorativo de fondo */}
-          <div
-            aria-hidden
-            className="absolute top-0 right-0 -z-10 w-1/2 h-full opacity-[0.04] pointer-events-none"
-          >
-            <svg
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-              className="w-full h-full fill-slate-900"
-            >
-              <path d="M0,0 L100,0 L100,100 Z" />
-            </svg>
-          </div>
-
-          <div className="mx-auto max-w-7xl px-6 pt-20 sm:pt-28 pb-20 animate-fade-in">
-            <div className="max-w-3xl">
-              <span
-                className="inline-block px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white"
-                style={{ backgroundColor: PERU_RED }}
-              >
-                Demo · datos ficticios
-              </span>
-              <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight">
-                Monitoreo, evaluación y aprendizaje{" "}
-                <span style={{ color: PERU_RED }}>en un solo lugar</span>.
+        {/* Héroe */}
+        <section className="bg-slate-100">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-12 px-6 pb-14 pt-16 sm:pt-20 animate-fade-in">
+            <div className="min-w-0 flex-[1_1_480px]">
+              <p className="text-[13px] font-bold uppercase tracking-[0.08em] text-[#005F5A]">
+                Demo interactiva · unos 5 minutos
+              </p>
+              <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[52px]">
+                Recorre un programa de desarrollo{" "}
+                <span className="text-[#005F5A]">desde adentro</span>.
               </h1>
-              <p className="mt-6 text-base sm:text-xl text-slate-600 leading-relaxed max-w-2xl">
-                Plataforma integral de planificación, seguimiento físico y
-                financiero, tesorería y reportería para las entidades del
-                programa, con trazabilidad y validación por niveles. Esta es una
-                versión de demostración: entidades, personas y montos son ficticios.
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600 sm:text-[19px]">
+                Cuatro entidades ficticias que planifican, reportan y rinden cuentas entre julio y
+                octubre de 2026. Elige quién quieres ser y entra con un clic, sin usuario ni
+                contraseña.
               </p>
-              <p className="mt-8 text-sm font-semibold uppercase tracking-wider text-slate-500">
-                Elige un perfil y entra directo, sin contraseña
-              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => entrar("socio")}
+                  disabled={entrando !== null}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#005F5A] px-5 py-3.5 text-base font-bold text-white transition-colors hover:bg-[#022F2E] disabled:opacity-60"
+                >
+                  {entrando === "socio" ? (
+                    <>
+                      Entrando <Loader2 className="h-4 w-4 animate-spin" />
+                    </>
+                  ) : (
+                    <>
+                      Empieza como Socio implementador <ArrowRight className="h-4 w-4" />
+                    </>
+                  )}
+                </button>
+                <a
+                  href="#como-funciona"
+                  className="inline-flex min-h-11 items-center rounded-lg border border-slate-200 bg-white px-4 py-3.5 text-[15px] font-semibold text-slate-900 hover:border-slate-400"
+                >
+                  ¿Cómo funciona?
+                </a>
+              </div>
+              <dl className="mt-9 flex flex-wrap gap-7 text-sm text-slate-600">
+                {[
+                  ["4", "entidades con ritmos distintos"],
+                  ["jul–oct", "datos de 2026"],
+                  ["4", "perfiles con recorrido guiado"],
+                ].map(([cifra, texto]) => (
+                  <div key={texto} className="flex flex-col-reverse">
+                    <dt>{texto}</dt>
+                    <dd className="text-[26px] font-extrabold text-slate-900">{cifra}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-            <IngresoPorPerfil />
+            <VistaPrevia />
+          </div>
+        </section>
+
+        {/* Perfiles */}
+        <section id="perfiles" className="scroll-mt-4 pb-6 pt-16">
+          <div className="mx-auto max-w-6xl px-6">
+            <h2 className="text-3xl font-extrabold tracking-tight sm:text-[34px]">
+              ¿Con qué perfil quieres entrar?
+            </h2>
+            <p className="mt-2.5 max-w-3xl text-[17px] text-slate-600">
+              Cada perfil es una pieza del mismo circuito: lo que envía el socio lo revisa
+              Monitoreo, lo valida Administración y lo ve el Donante. Puedes cambiar de perfil
+              cuando quieras.
+            </p>
+            <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {PERFILES.map((p) => (
+                <TarjetaPerfil key={p.id} perfil={p} entrando={entrando} onEntrar={entrar} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Cómo funciona */}
+        <section id="como-funciona" className="mx-auto w-full max-w-6xl scroll-mt-4 px-6 pb-16 pt-10">
+          <div className="grid gap-7 rounded-xl bg-slate-100 p-8 md:grid-cols-3">
+            {[
+              [
+                "Entras sin contraseña",
+                "Un clic en el perfil y ya estás dentro, con un recorrido guiado que te muestra lo principal.",
+              ],
+              [
+                "Cambias de perfil cuando quieras",
+                "Al cerrar sesión vuelves a esta página para mirar el mismo programa desde otro lugar.",
+              ],
+              [
+                "Puedes tocar todo",
+                "Los datos son de práctica. Lo que cambies queda en la demo y otros visitantes también lo verán.",
+              ],
+            ].map(([titulo, texto]) => (
+              <div key={titulo}>
+                <h3 className="text-[15px] font-extrabold">{titulo}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{texto}</p>
+              </div>
+            ))}
           </div>
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="bg-slate-900 text-slate-400">
-        <div className="mx-auto max-w-7xl px-6 py-10 flex flex-col md:flex-row gap-6 md:items-center md:justify-between">
-          <div className="flex flex-col gap-1 text-xs">
-            <span className="uppercase tracking-[0.2em] text-slate-500">
-              Diseñado e implementado por
-            </span>
-            <p>
-              <a
-                href="https://www.equilibria.lat"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white font-bold tracking-tight uppercase hover:text-[color:var(--peru-red)] transition-colors"
-                style={{ ["--peru-red" as never]: PERU_RED }}
-              >
-                Equilibria
-              </a>{" "}
-              <span className="text-slate-500">
-                — aceleradora de impacto
-              </span>
-            </p>
-            <span className="text-slate-600 mt-1">
-              Todos los derechos reservados · 2026
-            </span>
-          </div>
-          <div className="flex flex-col md:items-end gap-1 text-xs">
-            <span className="uppercase tracking-[0.2em] text-slate-500">
-              Soporte técnico
-            </span>
+      {/* Pie */}
+      <footer className="border-t border-slate-200">
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-6 py-6 text-[13px] text-slate-500">
+          <span>
+            Diseñado e implementado por{" "}
             <a
-              href="mailto:luva@equilibria.lat"
-              className="text-white font-semibold hover:text-[color:var(--peru-red)] transition-colors"
-              style={{ ["--peru-red" as never]: PERU_RED }}
+              href="https://www.equilibria.lat"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-[#005F5A] hover:text-[#022F2E]"
             >
-              luva@equilibria.lat
+              Equilibria
             </a>
-          </div>
+          </span>
+          <span>
+            Soporte:{" "}
+            <a href="mailto:luva@equilibria.lat" className="font-semibold text-[#005F5A] hover:text-[#022F2E]">
+              luva@equilibria.lat
+            </a>{" "}
+            · Versión de demostración · 2026
+          </span>
         </div>
       </footer>
     </div>
   );
 }
 
-const PERFILES: {
+/** Ilustración del panel (no son datos reales de la base). */
+function VistaPrevia() {
+  const filas: [string, number, string][] = [
+    ["Entidad A", 64, "var(--semaforo-verde)"],
+    ["Entidad B", 31, "var(--semaforo-rojo)"],
+    ["Entidad C", 58, "var(--semaforo-verde)"],
+    ["Entidad D", 81, "var(--semaforo-ambar)"],
+  ];
+  return (
+    <div className="min-w-0 flex-[1_1_440px]" aria-hidden>
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <div className="flex gap-1.5 border-b border-slate-200 bg-slate-100 px-3.5 py-2.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+          <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+          <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+        </div>
+        <div className="flex">
+          <div className="hidden w-28 flex-col gap-2.5 px-3 py-4 sm:flex" style={{ backgroundColor: PETROLEO_OSCURO }}>
+            {[70, 85, 60, 75, 55].map((w, i) => (
+              <span
+                key={i}
+                className="h-2 rounded"
+                style={{ width: `${w}%`, backgroundColor: i === 1 ? "#E6F2F1" : "#5E8F8C" }}
+              />
+            ))}
+          </div>
+          <div className="flex flex-1 flex-col gap-3.5 p-4">
+            <div className="text-[13px] font-bold">Avance del programa · octubre 2026</div>
+            <div className="grid grid-cols-3 gap-2.5">
+              {[
+                ["Avance físico", "62%", "text-[#005F5A]"],
+                ["Ejecución", "48%", "text-acompana"],
+                ["Alertas", "3", "text-[var(--semaforo-rojo)]"],
+              ].map(([l, v, c]) => (
+                <div key={l} className="rounded-lg border border-slate-200 p-2.5">
+                  <div className="text-[11px] text-slate-600">{l}</div>
+                  <div className={`text-xl font-extrabold ${c}`}>{v}</div>
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-col gap-2">
+              {filas.map(([n, pct, color]) => (
+                <div key={n} className="flex items-center gap-2 text-[11px] text-slate-600">
+                  <span className="w-20">{n}</span>
+                  <span className="h-2 flex-1 rounded-full bg-slate-100">
+                    <span className="block h-2 rounded-full bg-[#005F5A]" style={{ width: `${pct}%` }} />
+                  </span>
+                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: color }} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <p className="mt-2.5 text-center text-xs text-slate-500">Así se ve por dentro (ilustración)</p>
+    </div>
+  );
+}
+
+type Perfil = {
   id: PerfilIngreso;
+  paso: string;
   nombre: string;
   quien: string;
-  ve: string;
+  eres: string;
+  veras: string[];
+  boton: string;
   Icono: typeof Building2;
-}[] = [
+  tinta: boolean;
+};
+
+const PERFILES: Perfil[] = [
   {
     id: "socio",
+    paso: "1 · Envía",
     nombre: "Socio implementador",
     quien: "Entidad A · Modalidad Institucional",
-    ve: "Planifica, registra su avance y gastos, y envía sus informes.",
+    eres: "Eres quien ejecuta el proyecto en el territorio.",
+    veras: ["Planificación y presupuesto", "Avance mensual y gastos", "Informe trimestral para enviar"],
+    boton: "Entrar como Socio",
     Icono: Building2,
+    tinta: false,
   },
   {
     id: "monitoreo",
+    paso: "2 · Revisa",
     nombre: "Monitoreo",
-    quien: "Usuario de Monitoreo",
-    ve: "Sigue a las cuatro entidades, revisa informes y da la no objeción.",
+    quien: "Equipo del programa",
+    eres: "Acompañas a las cuatro entidades y das la no objeción.",
+    veras: ["Tablero de las 4 entidades", "Revisión de informes", "Metas e indicadores"],
+    boton: "Entrar como Monitoreo",
     Icono: LineChart,
+    tinta: false,
   },
   {
     id: "administracion",
+    paso: "3 · Valida",
     nombre: "Administración",
-    quien: "Usuario de Administración",
-    ve: "Valida la parte financiera, los desembolsos y los contratos.",
+    quien: "Equipo del programa",
+    eres: "Cuidas que cada gasto esté bien rendido antes del desembolso.",
+    veras: ["Ejecución financiera", "Contratos y TDR", "Remesas y desembolsos"],
+    boton: "Entrar como Administración",
     Icono: Landmark,
+    tinta: true,
   },
   {
     id: "donante",
+    paso: "4 · Ve el resultado",
     nombre: "Donante",
-    quien: "Usuario Donante · solo lectura",
-    ve: "Ve el avance del programa y los informes ya revisados.",
-    Icono: HandCoins,
+    quien: "Solo lectura",
+    eres: "Financias el programa y quieres ver qué se logra.",
+    veras: ["Avance del programa en cifras", "Informes ya revisados", "Nada que llenar"],
+    boton: "Entrar como Donante",
+    Icono: Eye,
+    tinta: true,
   },
 ];
 
-function IngresoPorPerfil() {
+function TarjetaPerfil({
+  perfil,
+  entrando,
+  onEntrar,
+}: {
+  perfil: Perfil;
+  entrando: PerfilIngreso | null;
+  onEntrar: (p: PerfilIngreso) => void;
+}) {
+  const { id, paso, nombre, quien, eres, veras, boton, Icono, tinta } = perfil;
+  const destacado = id === "socio";
+  return (
+    <div
+      className={`relative flex flex-col gap-3.5 rounded-xl bg-white p-5 transition-colors ${
+        destacado ? "border-2 border-[#005F5A]" : "border border-slate-200 hover:border-[#005F5A]"
+      }`}
+    >
+      {destacado && (
+        <span className="absolute -top-3 left-5 rounded-full bg-[#005F5A] px-2.5 py-1 text-[11px] font-bold tracking-[0.06em] text-white">
+          EMPIEZA AQUÍ
+        </span>
+      )}
+      <div className="flex items-center justify-between">
+        <span
+          className={`flex h-11 w-11 items-center justify-center rounded-lg ${
+            tinta ? "bg-acompana-claro text-acompana" : "bg-marca-claro text-[#005F5A]"
+          }`}
+        >
+          <Icono className="h-[22px] w-[22px]" />
+        </span>
+        <span className="text-xs font-bold uppercase text-slate-500">{paso}</span>
+      </div>
+      <div>
+        <h3 className="text-xl font-extrabold">{nombre}</h3>
+        <p className="mt-0.5 text-[13px] text-slate-600">{quien}</p>
+      </div>
+      <p className="text-[15px] leading-normal text-slate-700">{eres}</p>
+      <ul className="list-disc pl-[18px] text-sm leading-7 text-slate-600">
+        {veras.map((v) => (
+          <li key={v}>{v}</li>
+        ))}
+      </ul>
+      <button
+        type="button"
+        onClick={() => onEntrar(id)}
+        disabled={entrando !== null}
+        aria-label={`${boton} (${quien})`}
+        className={`mt-auto inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-3 text-sm font-bold transition-colors disabled:opacity-60 ${
+          destacado
+            ? "bg-[#005F5A] text-white hover:bg-[#022F2E]"
+            : "border border-[#005F5A] bg-white text-[#005F5A] hover:bg-marca-claro"
+        }`}
+      >
+        {entrando === id ? (
+          <>
+            Entrando <Loader2 className="h-4 w-4 animate-spin" />
+          </>
+        ) : (
+          <>
+            {boton} <ArrowRight className="h-4 w-4" />
+          </>
+        )}
+      </button>
+    </div>
+  );
+}
+
+function useIngreso() {
   const [entrando, setEntrando] = useState<PerfilIngreso | null>(null);
 
   const entrar = async (perfil: PerfilIngreso) => {
@@ -221,35 +426,5 @@ function IngresoPorPerfil() {
     }
   };
 
-  return (
-    <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {PERFILES.map(({ id, nombre, quien, ve, Icono }) => (
-        <button
-          key={id}
-          type="button"
-          onClick={() => entrar(id)}
-          disabled={entrando !== null}
-          className="group text-left rounded-sm border border-slate-200 bg-white p-5 hover:border-slate-900 hover:shadow-sm transition-all disabled:opacity-60 active:scale-[0.99]"
-        >
-          <div className="flex items-center gap-2">
-            <Icono className="h-5 w-5" style={{ color: PERU_RED }} />
-            <span className="text-base font-extrabold tracking-tight">{nombre}</span>
-          </div>
-          <p className="mt-1 text-xs text-slate-500">{quien}</p>
-          <p className="mt-3 text-sm text-slate-600 leading-relaxed">{ve}</p>
-          <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-900 group-hover:text-[color:var(--peru-red)]" style={{ ["--peru-red" as never]: PERU_RED }}>
-            {entrando === id ? (
-              <>
-                Entrando <Loader2 className="h-4 w-4 animate-spin" />
-              </>
-            ) : (
-              <>
-                Entrar <ArrowRight className="h-4 w-4" />
-              </>
-            )}
-          </span>
-        </button>
-      ))}
-    </div>
-  );
+  return { entrando, entrar };
 }

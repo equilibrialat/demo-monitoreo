@@ -1,5 +1,5 @@
 /**
- * DEMO-44 · Vista del Donante con hilo conductor.
+ * DEMO-45 · Vista del Donante con hilo conductor.
  *
  * Pensada para alguien externo que entra por primera vez: primero explica cómo
  * leerla y después responde, en orden, cinco preguntas: a qué contribuye cada

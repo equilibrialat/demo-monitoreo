@@ -1,5 +1,5 @@
 /**
- * DEMO-43 · Barra del ciclo de indicadores de Monitoreo.
+ * DEMO-44 · Barra del ciclo de indicadores de Monitoreo.
  *
  * Las pantallas de indicadores son pasos de un mismo ciclo: se configura quién
  * reporta, se recogen y revisan las contribuciones, Monitoreo consolida el valor
