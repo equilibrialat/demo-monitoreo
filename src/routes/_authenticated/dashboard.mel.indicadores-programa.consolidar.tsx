@@ -174,6 +174,9 @@ function Consolidar() {
       });
   }, [cat, contribs, consol, detalle]);
 
+  // Se abre de entrada el primer indicador con trama (el ejemplo más completo).
+  const abierto = (filas.find((f) => f.trama) ?? filas[0])?.cat.codigo;
+
   const guardar = useMutation({
     mutationFn: async (f: (typeof filas)[number]) => {
       const e = edits[f.cat.codigo] ?? {};
@@ -228,7 +231,7 @@ function Consolidar() {
         </div>
       ) : (
         <div className="space-y-3">
-          {filas.map((f, idx) => {
+          {filas.map((f) => {
             const e = edits[f.cat.codigo] ?? {};
             const analisis = e.analisis ?? f.guardado?.analisis_cualitativo ?? "";
             const visible = e.visible ?? f.guardado?.visible_seco ?? true;
@@ -237,7 +240,7 @@ function Consolidar() {
             const pct = meta ? Math.round((f.validado / meta) * 100) : null;
             const tieneEsquema = f.cat.esquema_detalle != null;
             return (
-              <details key={f.cat.codigo} open={idx === 0} className="group rounded-xl border border-border bg-card">
+              <details key={f.cat.codigo} open={f.cat.codigo === abierto} className="group rounded-xl border border-border bg-card">
                 <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 p-4">
                   <div className="min-w-0">
                     <span className="font-mono text-xs text-muted-foreground">
