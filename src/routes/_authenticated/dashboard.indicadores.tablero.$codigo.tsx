@@ -24,6 +24,7 @@ import {
   Legend,
 } from "recharts";
 import { supabase } from "@/integrations/supabase/client";
+import { traerTodo } from "@/lib/traer-todo";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -250,13 +251,12 @@ function Page() {
   const { data: detalle = [], isLoading: loadingDet } = useQuery({
     queryKey: ["dash-detalle", codigo],
     queryFn: async () => {
-      const { data, error } = await (supabase as any)
-        .from("v_contribucion_detalle_publico")
-        .select("entidad_id, entidad_nombre, mecanismo, anio, numero_periodo, tipo_registro, genero, region, campos_json")
-        .eq("indicador_codigo", codigo)
-        .limit(5000);
-      if (error) throw error;
-      return (data ?? []) as DetalleRow[];
+      return traerTodo<DetalleRow>(() =>
+        (supabase as any)
+          .from("v_contribucion_detalle_publico")
+          .select("entidad_id, entidad_nombre, mecanismo, anio, numero_periodo, tipo_registro, genero, region, campos_json")
+          .eq("indicador_codigo", codigo),
+      );
     },
   });
 
