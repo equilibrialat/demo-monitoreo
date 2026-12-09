@@ -168,10 +168,22 @@ const PASOS: Record<Exclude<PerfilUsuario, "entidad_implementadora">, Paso[]> = 
       ruta: "/dashboard/ver-como-entidad",
     },
     {
-      titulo: "Revisión de indicadores",
+      titulo: "Indicadores: 1. Fichas y entidades",
       texto:
-        "Las contribuciones a los indicadores de programa están en todos los estados. Revisa una enviada y una observada.",
+        "Los indicadores siguen cuatro pasos. En el primero ves la ficha de cada uno y marcas qué entidades le reportan.",
+      ruta: "/dashboard/mel/indicadores-programa/configurar",
+    },
+    {
+      titulo: "Indicadores: 2. Contribuciones",
+      texto:
+        "Las entidades envían su valor con su sustento. Da la no objeción a una enviada o devuelve una con observación.",
       ruta: "/dashboard/mel/indicadores-programa/revision",
+    },
+    {
+      titulo: "Indicadores: 3. Valor del programa",
+      texto:
+        "Suma lo validado del año, escribe una lectura corta y decide si el Donante lo ve. Es lo que aparece en sus metas.",
+      ruta: "/dashboard/mel/indicadores-programa/consolidar",
     },
     {
       titulo: "Lo que ve el Donante",
@@ -213,7 +225,7 @@ const PASOS: Record<Exclude<PerfilUsuario, "entidad_implementadora">, Paso[]> = 
     {
       titulo: "Vista del Donante",
       texto:
-        "Vista de solo lectura: arriba, el avance del programa con los fondos del Donante (curvas, ejecución y cruce por entidad); abajo, cifras, informes aprobados y alertas. No puedes cambiar nada desde aquí.",
+        "Empieza por \"Cómo leer esta vista\". Después sigue el hilo: a qué contribuye cada entidad, cómo van las metas, cómo va tu aporte, los riesgos y un logro. Al final está el detalle por entidad. Todo es de solo lectura.",
       ruta: "/dashboard/donante",
     },
   ],
