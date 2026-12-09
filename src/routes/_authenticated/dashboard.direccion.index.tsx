@@ -1,4 +1,5 @@
 import { montoUSD } from "@/lib/moneda";
+import { colorAvanceRatio } from "@/lib/semaforo";
 import { LeyendaSemaforo } from "@/components/leyenda-semaforo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -60,10 +61,8 @@ function fmtPctNum(n: number, total: number): string {
 }
 function calcSem(ejec: number, ppto: number): Sem {
   if (ppto <= 0) return "sin_ppto";
-  const r = ejec / ppto;
-  if (r >= 0.9) return "verde";
-  if (r >= 0.6) return "amarillo";
-  return "rojo";
+  // DEMO-47 · Un solo semáforo (lib/semaforo), antes 90/60 propio.
+  return colorAvanceRatio(ejec / ppto) ?? "sin_ppto";
 }
 const SEM_PILL: Record<Sem, string> = {
   verde: "pill-green",

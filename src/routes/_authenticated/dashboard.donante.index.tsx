@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { formatFechaNumerica } from "@/lib/fecha";
 import { VistaDonante } from "@/components/donante/vista-donante";
+import { colorAvance, UMBRALES_SEMAFORO } from "@/lib/semaforo";
 import {
   Select,
   SelectContent,
@@ -301,25 +302,15 @@ const SEM_FISICO: Record<SemFisico, SemMeta> = {
 // así que los umbrales pasan a constantes y las leyendas las leen: el texto
 // renderizado es idéntico y queda una sola fuente de verdad por eje. Ni la
 // fuente ni el cálculo de los ejes congelados cambian.
-const UMBRAL_FIN_VERDE = 90;
-const UMBRAL_FIN_AMARILLO = 60;
-const UMBRAL_FIS_VERDE = 65;
-const UMBRAL_FIS_AMARILLO = 45;
-
-/** Estado financiero de un agregado recomputado en cliente (mismos umbrales). */
+// DEMO-47 · Un solo semáforo en toda la demo (lib/semaforo): rojo < 45 %,
+// ámbar 45 a 65 %, verde > 65 %, igual para físico y financiero. Antes el
+// financiero del Donante decía 90/60 en la leyenda y al recalcular en cliente.
 function semFinDePct(pct: number | null): Sem {
-  if (pct == null) return "sin_ppto";
-  if (pct >= UMBRAL_FIN_VERDE) return "verde";
-  if (pct >= UMBRAL_FIN_AMARILLO) return "amarillo";
-  return "rojo";
+  return colorAvance(pct) ?? "sin_ppto";
 }
 
-/** Estado físico de un promedio recomputado en cliente (mismos umbrales). */
 function semFisDePct(pct: number | null): SemFisico {
-  if (pct == null) return "sin_dato";
-  if (pct >= UMBRAL_FIS_VERDE) return "verde";
-  if (pct >= UMBRAL_FIS_AMARILLO) return "amarillo";
-  return "rojo";
+  return colorAvance(pct) ?? "sin_dato";
 }
 
 // ── Disco de estado + leyenda (FE-1) ─────────────────────────────────────────
@@ -336,167 +327,47 @@ function SemaforoDisco({
   pendiente: boolean;
   size: "lg" | "sm";
 }) {
-  // S6·2 · 2B lote 5 · Este es el ÚNICO punto de render de `palabra`, y por él
-  // pasan los tres lugares donde la palabra se ve: ④ (disco lg de las tarjetas)
-  // y los discos sm del deck ②③ y del "Resumen del foco" (ambos vía
-  // DiscoRotulado). El hook va antes de cualquier retorno; el componente no
-  // tiene early returns.
+  // DEMO-47 · Semáforo compacto: punto de color, % y palabra. Antes era un disco
+  // de 84 a 120 px que se comía la ficha.
   const t = useT();
-  const dim = size === "lg" ? 120 : 84;
-  const pctFont = size === "lg" ? 30 : 21;
-  const wordFont = size === "lg" ? 11 : 9.5;
-  const pctText = pendiente || pct == null ? "—" : `${Math.round(pct)}%`;
+  const pctText = pendiente || pct == null ? "—" : `${Math.round(pct)} %`;
   return (
-    <div className="flex flex-col items-center gap-2 text-center">
-      <div
-        style={{
-          width: dim,
-          height: dim,
-          borderRadius: "50%",
-          background: meta.disco,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
+    <div className="flex items-center gap-2">
+      <span
+        aria-hidden="true"
+        style={{ width: 12, height: 12, borderRadius: "50%", background: meta.disco, flexShrink: 0 }}
+      />
+      <span
+        className="tabular-nums"
+        style={{ fontWeight: 700, fontSize: size === "lg" ? 22 : 16, lineHeight: 1, color: pendiente ? "#64748b" : "#0f172a" }}
       >
-        <span
-          className="mono"
-          style={{ color: "#fff", fontWeight: 700, fontSize: pctFont, lineHeight: 1 }}
-        >
-          {pctText}
-        </span>
-      </div>
-      <div
-        style={{
-          fontSize: wordFont,
-          fontWeight: 600,
-          letterSpacing: "0.08em",
-          textTransform: "uppercase",
-          color: meta.disco,
-          lineHeight: 1.2,
-        }}
-      >
+        {pctText}
+      </span>
+      <span style={{ fontSize: 12, fontWeight: 600, color: meta.disco, lineHeight: 1.2 }}>
         {displayPalabra(meta.palabra, t)}
-      </div>
+      </span>
     </div>
   );
 }
 
-// Leyenda vertical: verde arriba → rojo abajo, con "Pendiente" separado.
+/** DEMO-47 · Leyenda única del semáforo (físico y financiero), en una línea. */
 function LeyendaSemaforo() {
-  const t = useT();
-  // Los umbrales siguen saliendo de las constantes; la cadena solo aporta la
-  // forma ("Ejecución ≥ {alto}%") y el idioma. Ningún número vive en el texto.
   const filas = [
-    {
-      color: "#1e7a46",
-      sig: t("leyenda.fin.alDia.sig"),
-      rango: t("leyenda.fin.alDia.rango", { alto: UMBRAL_FIN_VERDE }),
-    },
-    {
-      color: "#d79b00",
-      sig: t("leyenda.fin.observacion.sig"),
-      rango: t("leyenda.fin.observacion.rango", {
-        bajo: UMBRAL_FIN_AMARILLO,
-        tope: UMBRAL_FIN_VERDE - 1,
-      }),
-    },
-    {
-      color: "#b42318",
-      sig: t("leyenda.fin.atencion.sig"),
-      rango: t("leyenda.fin.atencion.rango", { bajo: UMBRAL_FIN_AMARILLO }),
-    },
+    { color: "#1e7a46", sig: "Al día", rango: `más de ${UMBRALES_SEMAFORO.verde} %` },
+    { color: "#d79b00", sig: "En observación", rango: `${UMBRALES_SEMAFORO.amarillo} a ${UMBRALES_SEMAFORO.verde} %` },
+    { color: "#b42318", sig: "Requiere atención", rango: `menos de ${UMBRALES_SEMAFORO.amarillo} %` },
+    { color: "#94a3b8", sig: "Pendiente", rango: "sin dato" },
   ];
-  const Fila = ({ color, sig, rango }: { color: string; sig: string; rango: string }) => (
-    <div className="flex items-center gap-3">
-      <span
-        style={{ width: 26, height: 26, borderRadius: "50%", background: color, flexShrink: 0 }}
-      />
-      <div className="leading-tight">
-        <span className="text-[12px] font-semibold text-[#0f172a]">{sig}</span>
-        <span className="text-[12px] text-[#64748b]"> — {rango}</span>
-      </div>
-    </div>
-  );
   return (
-    <div className="dg-panel" style={{ maxWidth: 360 }}>
-      <div className="dg-panel-body">
-        <div className="dg-kpi-label" style={{ marginBottom: 10 }}>
-          {t("leyenda.fin.titulo")}
-        </div>
-        <div className="flex flex-col gap-2.5">
-          {filas.map((f) => (
-            <Fila key={f.sig} {...f} />
-          ))}
-          <div style={{ borderTop: "1px solid #e2e8f0", margin: "2px 0" }} />
-          <Fila
-            color="#94a3b8"
-            sig={t("leyenda.fin.pendiente.sig")}
-            rango={t("leyenda.fin.pendiente.rango")}
-          />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// Leyenda hermana para el eje físico: mismos 4 colores del deck, umbrales
-// propios (65/45) y la nota de método, una sola vez, dentro del panel.
-function LeyendaFisica() {
-  const t = useT();
-  // Mismo trato que la leyenda financiera, con los umbrales del eje físico.
-  const filas = [
-    {
-      color: "#1e7a46",
-      sig: t("leyenda.fis.alDia.sig"),
-      rango: t("leyenda.fis.alDia.rango", { alto: UMBRAL_FIS_VERDE }),
-    },
-    {
-      color: "#d79b00",
-      sig: t("leyenda.fis.observacion.sig"),
-      rango: t("leyenda.fis.observacion.rango", {
-        bajo: UMBRAL_FIS_AMARILLO,
-        tope: UMBRAL_FIS_VERDE - 1,
-      }),
-    },
-    {
-      color: "#b42318",
-      sig: t("leyenda.fis.atencion.sig"),
-      rango: t("leyenda.fis.atencion.rango", { bajo: UMBRAL_FIS_AMARILLO }),
-    },
-  ];
-  const Fila = ({ color, sig, rango }: { color: string; sig: string; rango: string }) => (
-    <div className="flex items-center gap-3">
-      <span
-        style={{ width: 26, height: 26, borderRadius: "50%", background: color, flexShrink: 0 }}
-      />
-      <div className="leading-tight">
-        <span className="text-[12px] font-semibold text-[#0f172a]">{sig}</span>
-        <span className="text-[12px] text-[#64748b]"> — {rango}</span>
-      </div>
-    </div>
-  );
-  return (
-    <div className="dg-panel" style={{ maxWidth: 360 }}>
-      <div className="dg-panel-body">
-        <div className="dg-kpi-label" style={{ marginBottom: 10 }}>
-          {t("leyenda.fis.titulo")}
-        </div>
-        <div className="flex flex-col gap-2.5">
-          {filas.map((f) => (
-            <Fila key={f.sig} {...f} />
-          ))}
-          <div style={{ borderTop: "1px solid #e2e8f0", margin: "2px 0" }} />
-          <Fila
-            color="#94a3b8"
-            sig={t("leyenda.fis.sinMeta.sig")}
-            rango={t("leyenda.fis.sinMeta.rango")}
-          />
-        </div>
-        <div className="text-[11px] text-[#64748b] mt-3 leading-snug">
-          {t("leyenda.fis.nota")}
-        </div>
-      </div>
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg bg-[#f1f5f9] px-4 py-2.5">
+      <span className="text-[12px] font-semibold text-[#0f172a]">Semáforo (físico y financiero)</span>
+      {filas.map((f) => (
+        <span key={f.sig} className="inline-flex items-center gap-1.5 text-[13px]">
+          <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: "50%", background: f.color }} />
+          <span className="font-semibold text-[#0f172a]">{f.sig}</span>
+          <span className="text-[#475569]">{f.rango}</span>
+        </span>
+      ))}
     </div>
   );
 }
@@ -641,13 +512,13 @@ function SlotNarrativa({ vinetas }: { vinetas: string[] }) {
   const t = useT();
   if (!vinetas.length) {
     return (
-      <div className="mt-1.5 text-[11px] italic text-[#64748b]">
+      <div className="text-[12px] italic text-[#64748b]">
         {t("deck.narrativaPendiente")}
       </div>
     );
   }
   return (
-    <ul className="mt-1.5 max-w-[640px] list-disc space-y-1 pl-4 text-[12px] leading-snug text-[#475569]">
+    <ul className="list-disc space-y-1 pl-4 text-[13px] leading-snug text-[#334155]">
       {vinetas.map((v, i) => (
         <li key={i}>{v}</li>
       ))}
@@ -655,10 +526,7 @@ function SlotNarrativa({ vinetas }: { vinetas: string[] }) {
   );
 }
 
-/**
- * Disco con rótulo de eje encima. Los estados Pendiente van atenuados para que
- * una lista con muchos grises no domine visualmente la página.
- */
+/** Semáforo con su rótulo de eje (Físico o Financiero) a la izquierda. */
 function DiscoRotulado({
   rotulo,
   meta,
@@ -671,13 +539,8 @@ function DiscoRotulado({
   pendiente: boolean;
 }) {
   return (
-    <div
-      className="flex flex-col items-center gap-1.5"
-      style={{ opacity: pendiente ? 0.5 : 1 }}
-    >
-      <div className="text-[10px] font-medium uppercase tracking-[0.07em] text-[#64748b]">
-        {rotulo}
-      </div>
+    <div className="flex items-center justify-between gap-3 rounded-lg bg-[#f8fafc] px-3 py-2">
+      <span className="text-[12px] font-semibold uppercase tracking-[0.05em] text-[#475569]">{rotulo}</span>
       <SemaforoDisco size="sm" meta={meta} pct={pct} pendiente={pendiente} />
     </div>
   );
@@ -686,88 +549,60 @@ function DiscoRotulado({
 function CifraDeck({ label, valor }: { label: string; valor: string }) {
   return (
     <div>
-      <div className="text-[10px] uppercase tracking-[0.05em] text-[#64748b]">{label}</div>
-      <div className="mono mt-0.5 text-[12px] tabular-nums">{valor}</div>
+      <div className="text-[12px] text-[#475569]">{label}</div>
+      <div className="mt-0.5 text-[14px] font-semibold tabular-nums text-[#0f172a]">{valor}</div>
     </div>
   );
 }
 
-/** Una entidad = una fila de lista (no tarjeta suelta). */
+/** DEMO-47 · Una entidad = una ficha; las fichas van en grilla de 2 o 3. */
 function FilaDeckEntidad({
   fila,
+  grupo,
   narrativaMap,
 }: {
   fila: FilaDeck;
+  grupo: string;
   narrativaMap: Record<string, string[]>;
 }) {
   const t = useT();
   const pctTexto =
-    fila.finPendiente || fila.pct == null ? "—" : `${fila.pct.toFixed(1)}%`;
+    fila.finPendiente || fila.pct == null ? "—" : `${fila.pct.toFixed(1)} %`;
   return (
-    <div className="grid gap-4 border-t border-[#e2e8f0] px-4 py-3.5 first:border-t-0 md:grid-cols-[minmax(0,1fr)_auto]">
-      <div className="min-w-0">
-        <div className="text-[13px] font-semibold leading-snug text-[#0f172a]">{fila.nombre}</div>
-        {fila.region && (
-          <div className="mt-0.5 text-[11px] text-[#475569]">
-            {t("deck.focalizacion")}: {fila.region}
-          </div>
-        )}
-        <SlotNarrativa vinetas={narrativaMap[fila.nombre] ?? []} />
-        <div className="mt-3 grid grid-cols-2 gap-x-5 gap-y-2 sm:grid-cols-4">
-          <CifraDeck label={t("deck.cifra.presupuesto")} valor={`${fmtUSD(fila.ppto)}`} />
-          <CifraDeck label={t("deck.cifra.avanceAcumulado")} valor={`${fmtUSD(fila.avance)}`} />
-          <CifraDeck label={t("deck.cifra.saldo")} valor={`${fmtUSD(fila.saldo)}`} />
-          <CifraDeck label={t("deck.cifra.avanceEjecucion")} valor={pctTexto} />
-        </div>
+    <div className="flex flex-col gap-3 rounded-xl border border-[#e2e8f0] bg-white p-4">
+      <div>
+        <div className="text-[12px] font-semibold uppercase tracking-[0.05em] text-[#005f5a]">{displayGrupo(grupo, t)}</div>
+        <div className="mt-0.5 text-[15px] font-semibold leading-snug text-[#0f172a]">{fila.nombre}</div>
+        {fila.region && <div className="mt-0.5 text-[13px] text-[#475569]">{fila.region}</div>}
       </div>
-
-      <div className="flex items-start gap-5 md:justify-end md:pl-4">
-        {/* Físico: dato real de v_seco_fisico (S5·2). Método provisional (ver nota). */}
-        <DiscoRotulado
-          rotulo={t("deck.disco.fisico")}
-          meta={fila.metaFis}
-          pct={fila.pctFis}
-          pendiente={fila.fisPendiente}
-        />
-        {/* Financiero: estado en vivo, tal cual lo resolvió ② o ③. */}
-        <DiscoRotulado
-          rotulo={t("deck.disco.financiero")}
-          meta={fila.metaFin}
-          pct={fila.pct}
-          pendiente={fila.finPendiente}
-        />
+      <div className="grid gap-2">
+        <DiscoRotulado rotulo={t("deck.disco.fisico")} meta={fila.metaFis} pct={fila.pctFis} pendiente={fila.fisPendiente} />
+        <DiscoRotulado rotulo={t("deck.disco.financiero")} meta={fila.metaFin} pct={fila.pct} pendiente={fila.finPendiente} />
       </div>
+      <div className="grid grid-cols-2 gap-x-4 gap-y-2">
+        <CifraDeck label={t("deck.cifra.presupuesto")} valor={fmtUSD(fila.ppto)} />
+        <CifraDeck label={t("deck.cifra.avanceAcumulado")} valor={fmtUSD(fila.avance)} />
+        <CifraDeck label={t("deck.cifra.saldo")} valor={fmtUSD(fila.saldo)} />
+        <CifraDeck label={t("deck.cifra.avanceEjecucion")} valor={pctTexto} />
+      </div>
+      <SlotNarrativa vinetas={narrativaMap[fila.nombre] ?? []} />
     </div>
   );
 }
 
-/** Encabezado de grupo + lista de entidades del grupo. */
-function GrupoDeck({
-  label,
-  descriptor,
-  filas,
+/** Fichas de todos los grupos de una modalidad, en una sola grilla. */
+function GrillaDeck({
+  grupos,
   narrativaMap,
 }: {
-  label: string;
-  descriptor: string;
-  filas: FilaDeck[];
+  grupos: { label: string; filas: FilaDeck[] }[];
   narrativaMap: Record<string, string[]>;
 }) {
-  const t = useT();
   return (
-    <div>
-      <div className="mb-1.5 flex flex-wrap items-baseline gap-2">
-        <span className="text-[13px] font-semibold text-[#022f2e]">{displayGrupo(label, t)}</span>
-        <span className="text-[11px] text-[#64748b]">
-          {t("deck.iniciativas", { count: filas.length })}
-        </span>
-      </div>
-      <SlotDescriptor texto={descriptor} />
-      <div className="dg-panel">
-        {filas.map((f) => (
-          <FilaDeckEntidad key={f.key} fila={f} narrativaMap={narrativaMap} />
-        ))}
-      </div>
+    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      {grupos.flatMap((g) =>
+        g.filas.map((f) => <FilaDeckEntidad key={f.key} fila={f} grupo={g.label} narrativaMap={narrativaMap} />),
+      )}
     </div>
   );
 }
@@ -1647,9 +1482,8 @@ function VistaSeco() {
           </div>
         </div>
 
-        <div className="mb-4 flex flex-wrap items-start gap-4">
+        <div className="mb-4">
           <LeyendaSemaforo />
-          <LeyendaFisica />
         </div>
 
         {entidadesAQ.isLoading ? (
@@ -1671,17 +1505,7 @@ function VistaSeco() {
             </div>
           </div>
         ) : (
-          <div className="space-y-5">
-            {deckA.map((g) => (
-              <GrupoDeck
-                key={g.label}
-                label={g.label}
-                descriptor={descriptorMap[g.label] ?? ""}
-                filas={g.filas}
-                narrativaMap={narrativaMap}
-              />
-            ))}
-          </div>
+          <GrillaDeck grupos={deckA} narrativaMap={narrativaMap} />
         )}
       </div>
       )}
@@ -1717,17 +1541,7 @@ function VistaSeco() {
             </div>
           </div>
         ) : (
-          <div className="space-y-5">
-            {deckB.map((g) => (
-              <GrupoDeck
-                key={g.label}
-                label={g.label}
-                descriptor={descriptorMap[g.label] ?? ""}
-                filas={g.filas}
-                narrativaMap={narrativaMap}
-              />
-            ))}
-          </div>
+          <GrillaDeck grupos={deckB} narrativaMap={narrativaMap} />
         )}
       </div>
       )}
@@ -1778,7 +1592,7 @@ function VistaSeco() {
                     {tarjeta.titulo}
                   </div>
 
-                  <div className="mt-4 flex justify-center">
+                  <div className="mt-3">
                     <SemaforoDisco size="lg" meta={meta} pct={tarjeta.pct} pendiente={tarjeta.sinEjecucion} />
                   </div>
 

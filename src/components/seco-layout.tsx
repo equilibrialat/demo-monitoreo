@@ -1,7 +1,7 @@
 import { Outlet, useNavigate } from "@tanstack/react-router";
 import { useAuth } from "@/lib/auth-context";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { LogOut, Menu, LayoutGrid, Wallet, Lock, Network, Target, AlertTriangle, ListTree } from "lucide-react";
+import { LogOut, Menu, Wallet, Lock, Network, Target, AlertTriangle, ListTree } from "lucide-react";
 import { useState } from "react";
 import { useT } from "@/i18n/seco";
 
@@ -28,10 +28,9 @@ const ACCENT = "#00bba7";
 // estrecha `clave` a literales, así un typo lo rechaza `t()` en compilación.
 const NAV = [
   // DEMO-45: las secciones de la vista con hilo conductor, en su orden.
-  { href: "#como-leer", clave: "layout.nav.comoLeer", icon: LayoutGrid },
+  { href: "#aporte", clave: "layout.nav.aporte", icon: Wallet },
   { href: "#contribucion", clave: "layout.nav.contribucion", icon: Network },
   { href: "#metas", clave: "layout.nav.metas", icon: Target },
-  { href: "#aporte", clave: "layout.nav.aporte", icon: Wallet },
   { href: "#riesgos", clave: "layout.nav.riesgos", icon: AlertTriangle },
   { href: "#detalle", clave: "layout.nav.detalle", icon: ListTree },
 ] as const;
