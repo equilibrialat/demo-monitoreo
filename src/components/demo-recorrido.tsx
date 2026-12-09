@@ -21,7 +21,7 @@ function pasosEntidad(entidadId: string | null): Paso[] {
   const inicio: Paso = {
     titulo: "Tu proyecto de un vistazo",
     texto:
-      "Inicio resume el avance físico y financiero de tu proyecto. El avance acumulado es lo ejecutado más lo comprometido; el saldo es el presupuesto vigente menos ese avance.",
+      "Inicio te muestra primero lo que requiere tu atención, ordenado por gravedad. Debajo están las curvas de avance físico y financiero por resultado, de qué se compone tu presupuesto y lo ejecutado en cada trimestre.",
     ruta: "/dashboard/entidad",
   };
   const planificacion: Paso = {

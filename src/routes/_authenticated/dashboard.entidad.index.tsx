@@ -1,9 +1,9 @@
 import { montoUSD } from "@/lib/moneda";
-import { AvanceTrimestralBarras } from "@/components/avance-trimestral-barras";
+import { AnillosAvance, AtencionEntidad, BarrasFuenteTrimestre, CurvasEjecucion, fisicoHoy, useCurvasEntidad } from "@/components/inicio-entidad-maqueta";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { AlertTriangle, ChevronDown, ChevronRight, Search } from "lucide-react";
+import { ChevronDown, ChevronRight, Search } from "lucide-react";
 import { useEntidadActiva } from "@/lib/ver-como-entidad";
 import { supabase } from "@/integrations/supabase/client";
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
@@ -287,19 +287,6 @@ export function InicioEntidad() {
     staleTime: 10 * 60_000,
   });
 
-  const alertasQ = useQuery({
-    queryKey: ["v_alertas_contrato_inicio", entidadId],
-    enabled: !!entidadId,
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("v_alertas_contrato_inicio")
-        .select("*")
-        .eq("entidad_id", entidadId!);
-      if (error) throw error;
-      return data ?? [];
-    },
-  });
-
   const resultadosQ = useQuery({
     queryKey: ["v_desglose_inicio", entidadId],
     enabled: !!entidadId,
@@ -440,21 +427,21 @@ export function InicioEntidad() {
     };
   }, [fisicoIdx]);
 
-  const alertasOrdenadas = useMemo(() => {
-    const arr = [...(alertasQ.data ?? [])];
-    arr.sort((a, b) => {
-      if (a.estado_alerta === b.estado_alerta) return (a.dias_restantes ?? 0) - (b.dias_restantes ?? 0);
-      return a.estado_alerta === "vencido" ? -1 : 1;
-    });
-    return arr;
-  }, [alertasQ.data]);
+  // DEMO-39: avance físico de hoy para los anillos de la cabecera.
+  const { fisQ: curvaFisQ } = useCurvasEntidad(entidadId);
+  const pctFisicoHoy = fisicoHoy(curvaFisQ.data);
+  const pctFinancieroHoy =
+    ficha && Number(ficha.planificado_vigente_usd ?? 0) > 0
+      ? Math.min(100, (Number(ficha.ejecutado_usd ?? 0) / Number(ficha.planificado_vigente_usd)) * 100)
+      : null;
 
   return (
     <div className="mx-auto max-w-7xl space-y-4">
       {/* Identidad */}
-      <div className="rounded-xl border border-border bg-card p-4">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="min-w-0">
         <div className="flex flex-wrap items-baseline gap-3">
-          <h1 className="text-xl font-semibold text-foreground">
+          <h1 className="text-[21px] font-semibold text-foreground">
             {ficha?.entidad ?? (fichaQ.isLoading ? "Cargando…" : "Entidad")}
           </h1>
           {mecLabel && (
@@ -469,6 +456,12 @@ export function InicioEntidad() {
           </p>
         )}
       </div>
+      <AnillosAvance fisico={pctFisicoHoy} financiero={pctFinancieroHoy} />
+      </div>
+
+      {/* DEMO-39 (maqueta del nuevo Inicio): primero lo que requiere atención, luego las curvas. */}
+      {entidadId && <AtencionEntidad entidadId={entidadId} base={base} soloLectura={soloLectura} />}
+      {entidadId && <CurvasEjecucion entidadId={entidadId} />}
 
       {/* Buscador — LOTE E1 ítem 6: desmontado de la vista de Inicio. Código conservado (no eliminar). */}
       {MOSTRAR_BUSCADOR && (
@@ -546,46 +539,25 @@ export function InicioEntidad() {
       </div>
       )}
 
-      {/* ASESORA-16NOV filas 66 y 69: acumulado físico y financiero por trimestre, encima del pie (Mec A y Mec B). */}
-      {entidadId && <AvanceTrimestralBarras entidadId={entidadId} />}
-
-      {/* Composición del presupuesto (dona) */}
-      <ComposicionPresupuesto
-        entidadNombre={ficha?.entidad ?? null}
-        consolidado={ficha ?? null}
-        porFuente={fichaFuenteQ.data ?? []}
-        onIrAReasignacion={() => navigate({ to: "/dashboard/entidad/reasignaciones/nueva" })}
-        // ML-02: en modo lectura sin el enlace a crear reasignación.
-        readOnly={soloLectura}
-      />
-
-      {/* Barra de avance global */}
-      {ficha && (
-        <div className="rounded-xl border border-border bg-card p-4">
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="text-sm font-medium text-foreground">Avance global</span>
-              <SemaforoBadge s={calcSemaforo(ficha.ejecutado_usd, ficha.planificado_vigente_usd)} />
-            </div>
-            <div className="text-base font-medium tabular-nums text-foreground">
-              {fmtPct(ficha.ejecutado_usd, ficha.planificado_vigente_usd)}
-              <span className="ml-2 text-xs font-normal text-muted-foreground">
-                de {fmtUSD(ficha.planificado_vigente_usd)}
-              </span>
-            </div>
-          </div>
-          <StackedBar
-            ejecutado={ficha.ejecutado_usd}
-            comprometido={ficha.comprometido_usd}
-            planificado={ficha.planificado_vigente_usd}
-            semaforo={calcSemaforo(ficha.ejecutado_usd, ficha.planificado_vigente_usd)}
-            height="h-3"
+      {/* DEMO-39: información financiera, dona y barras por trimestre lado a lado. */}
+      <section className="space-y-2.5" aria-labelledby="inicio-finanzas">
+        <h2 id="inicio-finanzas" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          Información financiera
+        </h2>
+        <div className="grid gap-3.5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+          {/* Composición del presupuesto (dona) */}
+          <ComposicionPresupuesto
+            entidadNombre={ficha?.entidad ?? null}
+            consolidado={ficha ?? null}
+            porFuente={fichaFuenteQ.data ?? []}
+            onIrAReasignacion={() => navigate({ to: "/dashboard/entidad/reasignaciones/nueva" })}
+            // ML-02: en modo lectura sin el enlace a crear reasignación.
+            readOnly={soloLectura}
           />
-          <div className="mt-2">
-            <LeyendaBarra />
-          </div>
+
+          {entidadId && <BarrasFuenteTrimestre entidadId={entidadId} />}
         </div>
-      )}
+      </section>
 
       {/* Desglose por resultado */}
       <div id="desglose-resultado" className="rounded-xl border border-border bg-card scroll-mt-20">
@@ -627,49 +599,6 @@ export function InicioEntidad() {
         )}
       </div>
 
-      {/* Alertas de contratos */}
-      <div>
-        <div className="mb-2 flex items-center justify-between gap-2">
-          <div className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-            Alertas de contratos
-          </div>
-          {/* ML-02: en modo lectura va a la ruta de lectura de contratos (base). */}
-          <button
-            type="button"
-            onClick={() => navigate({ to: `${base}/contratos` })}
-            className="inline-flex items-center rounded-md border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground hover:bg-accent"
-          >
-            Ver contratos
-          </button>
-        </div>
-        {alertasQ.isLoading ? (
-          <div className="rounded-md border border-border bg-card px-3 py-2 text-xs text-muted-foreground">
-            Cargando…
-          </div>
-        ) : alertasOrdenadas.length === 0 ? (
-          <div className="rounded-md border border-border bg-card px-3 py-2 text-xs text-muted-foreground">
-            Sin contratos por vencer.
-          </div>
-        ) : (
-          <div className="space-y-2">
-            {alertasOrdenadas.map((a, i) => (
-              <div
-                key={i}
-                className="flex items-start gap-2 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-900"
-              >
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-                <div>
-                  Contrato <strong>{a.num_contrato}</strong> ({a.proveedor_nombre}) —{" "}
-                  {a.estado_alerta === "vencido"
-                    ? "vencido"
-                    : `vence en ${a.dias_restantes} días`}{" "}
-                  ({formatFechaNumerica(a.fecha_vencimiento)})
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
     </div>
   );
 }
@@ -752,7 +681,8 @@ export function ComposicionPresupuesto({
   }, [porFuente]);
 
   const opciones = useMemo(() => {
-    const base = ["Todas", ...fuentesPresentes];
+    // DEMO-39 (maqueta): empieza en Donante y "Todas las fuentes" va al final.
+    const base = [...fuentesPresentes, "Todas"];
     // Si hay solo una fuente, no mostrar "Todas"
     return fuentesPresentes.length <= 1 ? fuentesPresentes : base;
   }, [fuentesPresentes]);
@@ -794,6 +724,16 @@ export function ComposicionPresupuesto({
 
   const copyBase = saldoCopy(seleccion);
   const copy = readOnly ? { ...copyBase, lectura: null, mostrarReasignar: false } : copyBase;
+
+  // DEMO-39 (maqueta): con todas las fuentes, el monto de cada una en gris debajo.
+  const detalleFuentes = (campo: "ejecutado_usd" | "comprometido_usd" | "saldo_usd") =>
+    seleccion === "Todas" && fuentesPresentes.length > 1
+      ? fuentesPresentes
+          .map((f) => ({ f, v: Number(porFuente.find((x) => (x.fuente ?? "").toUpperCase() === f)?.[campo] ?? 0) }))
+          .filter((x) => campo !== "comprometido_usd" || x.v > 0)
+          .map((x) => `${x.f}: ${fmtUSD(x.v)}`)
+          .join(" · ")
+      : "";
 
   const segmentos = useMemo(() => {
     const arr: Array<{ key: "ejec" | "comp" | "saldo"; name: string; value: number; color: string; descripcion: string }> = [];
@@ -860,7 +800,7 @@ export function ComposicionPresupuesto({
                     : "border-border bg-card text-muted-foreground hover:bg-accent"
                 } ${deshabilitado ? "cursor-default opacity-80" : ""}`}
               >
-                {op === "Todas" ? "Total" : op}
+                {op === "Todas" ? "Todas las fuentes" : op}
               </button>
             );
           })}
@@ -897,7 +837,7 @@ export function ComposicionPresupuesto({
               </ResponsiveContainer>
               <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
                 <span className="text-[10px] uppercase tracking-wider text-muted-foreground leading-tight">
-                  Presupuesto<br />Planificado
+                  Presupuesto<br />planificado vigente
                 </span>
                 <span className="mt-0.5 text-2xl font-semibold tabular-nums text-foreground">{fmtUSD(planificado)}</span>
               </div>
@@ -919,6 +859,10 @@ export function ComposicionPresupuesto({
                     <span className="text-base tabular-nums text-foreground">{fmtUSD(s.value)}</span>
                     <span className="text-xs text-muted-foreground">({fmtPctNum(s.value, planificado)})</span>
                   </div>
+                  {(() => {
+                    const det = detalleFuentes(s.key === "ejec" ? "ejecutado_usd" : s.key === "comp" ? "comprometido_usd" : "saldo_usd");
+                    return det ? <div className="text-[11.5px] tabular-nums text-muted-foreground/80">{det}</div> : null;
+                  })()}
                   <div className="text-xs text-muted-foreground">{s.descripcion}</div>
                 </div>
               </div>
