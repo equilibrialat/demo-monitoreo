@@ -125,6 +125,7 @@ import { Route as AuthenticatedDashboardGestorSemestralRouteImport } from './rou
 import { Route as AuthenticatedDashboardGestorTrimestralRouteImport } from './routes/_authenticated/dashboard.gestor.trimestral'
 import { Route as AuthenticatedDashboardIndicadoresIndexRouteImport } from './routes/_authenticated/dashboard.indicadores.index'
 import { Route as AuthenticatedDashboardIndicadoresCapacitacionRouteImport } from './routes/_authenticated/dashboard.indicadores.capacitacion'
+import { Route as AuthenticatedDashboardIndicadoresComoFuncionaRouteImport } from './routes/_authenticated/dashboard.indicadores.como-funciona'
 import { Route as AuthenticatedDashboardIndicadoresFisicoFinancieroRouteImport } from './routes/_authenticated/dashboard.indicadores.fisico-financiero'
 import { Route as AuthenticatedDashboardIndicadoresLeyendaRouteImport } from './routes/_authenticated/dashboard.indicadores.leyenda'
 import { Route as AuthenticatedDashboardIndicadoresMarcoLogicoRouteImport } from './routes/_authenticated/dashboard.indicadores.marco-logico'
@@ -930,6 +931,12 @@ const AuthenticatedDashboardIndicadoresCapacitacionRoute =
   AuthenticatedDashboardIndicadoresCapacitacionRouteImport.update({
     id: '/capacitacion',
     path: '/capacitacion',
+    getParentRoute: () => AuthenticatedDashboardIndicadoresRoute,
+  } as any)
+const AuthenticatedDashboardIndicadoresComoFuncionaRoute =
+  AuthenticatedDashboardIndicadoresComoFuncionaRouteImport.update({
+    id: '/como-funciona',
+    path: '/como-funciona',
     getParentRoute: () => AuthenticatedDashboardIndicadoresRoute,
   } as any)
 const AuthenticatedDashboardIndicadoresFisicoFinancieroRoute =
@@ -1807,6 +1814,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/gestor/semestral': typeof AuthenticatedDashboardGestorSemestralRoute
   '/dashboard/gestor/trimestral': typeof AuthenticatedDashboardGestorTrimestralRoute
   '/dashboard/indicadores/capacitacion': typeof AuthenticatedDashboardIndicadoresCapacitacionRoute
+  '/dashboard/indicadores/como-funciona': typeof AuthenticatedDashboardIndicadoresComoFuncionaRoute
   '/dashboard/indicadores/fisico-financiero': typeof AuthenticatedDashboardIndicadoresFisicoFinancieroRoute
   '/dashboard/indicadores/leyenda': typeof AuthenticatedDashboardIndicadoresLeyendaRoute
   '/dashboard/indicadores/marco-logico': typeof AuthenticatedDashboardIndicadoresMarcoLogicoRoute
@@ -2037,6 +2045,7 @@ export interface FileRoutesByTo {
   '/dashboard/gestor/semestral': typeof AuthenticatedDashboardGestorSemestralRoute
   '/dashboard/gestor/trimestral': typeof AuthenticatedDashboardGestorTrimestralRoute
   '/dashboard/indicadores/capacitacion': typeof AuthenticatedDashboardIndicadoresCapacitacionRoute
+  '/dashboard/indicadores/como-funciona': typeof AuthenticatedDashboardIndicadoresComoFuncionaRoute
   '/dashboard/indicadores/fisico-financiero': typeof AuthenticatedDashboardIndicadoresFisicoFinancieroRoute
   '/dashboard/indicadores/leyenda': typeof AuthenticatedDashboardIndicadoresLeyendaRoute
   '/dashboard/indicadores/marco-logico': typeof AuthenticatedDashboardIndicadoresMarcoLogicoRoute
@@ -2264,6 +2273,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/gestor/semestral': typeof AuthenticatedDashboardGestorSemestralRoute
   '/_authenticated/dashboard/gestor/trimestral': typeof AuthenticatedDashboardGestorTrimestralRoute
   '/_authenticated/dashboard/indicadores/capacitacion': typeof AuthenticatedDashboardIndicadoresCapacitacionRoute
+  '/_authenticated/dashboard/indicadores/como-funciona': typeof AuthenticatedDashboardIndicadoresComoFuncionaRoute
   '/_authenticated/dashboard/indicadores/fisico-financiero': typeof AuthenticatedDashboardIndicadoresFisicoFinancieroRoute
   '/_authenticated/dashboard/indicadores/leyenda': typeof AuthenticatedDashboardIndicadoresLeyendaRoute
   '/_authenticated/dashboard/indicadores/marco-logico': typeof AuthenticatedDashboardIndicadoresMarcoLogicoRoute
@@ -2498,6 +2508,7 @@ export interface FileRouteTypes {
     | '/dashboard/gestor/semestral'
     | '/dashboard/gestor/trimestral'
     | '/dashboard/indicadores/capacitacion'
+    | '/dashboard/indicadores/como-funciona'
     | '/dashboard/indicadores/fisico-financiero'
     | '/dashboard/indicadores/leyenda'
     | '/dashboard/indicadores/marco-logico'
@@ -2728,6 +2739,7 @@ export interface FileRouteTypes {
     | '/dashboard/gestor/semestral'
     | '/dashboard/gestor/trimestral'
     | '/dashboard/indicadores/capacitacion'
+    | '/dashboard/indicadores/como-funciona'
     | '/dashboard/indicadores/fisico-financiero'
     | '/dashboard/indicadores/leyenda'
     | '/dashboard/indicadores/marco-logico'
@@ -2954,6 +2966,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/gestor/semestral'
     | '/_authenticated/dashboard/gestor/trimestral'
     | '/_authenticated/dashboard/indicadores/capacitacion'
+    | '/_authenticated/dashboard/indicadores/como-funciona'
     | '/_authenticated/dashboard/indicadores/fisico-financiero'
     | '/_authenticated/dashboard/indicadores/leyenda'
     | '/_authenticated/dashboard/indicadores/marco-logico'
@@ -3902,6 +3915,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardIndicadoresCapacitacionRouteImport
       parentRoute: typeof AuthenticatedDashboardIndicadoresRoute
     }
+    '/_authenticated/dashboard/indicadores/como-funciona': {
+      id: '/_authenticated/dashboard/indicadores/como-funciona'
+      path: '/como-funciona'
+      fullPath: '/dashboard/indicadores/como-funciona'
+      preLoaderRoute: typeof AuthenticatedDashboardIndicadoresComoFuncionaRouteImport
+      parentRoute: typeof AuthenticatedDashboardIndicadoresRoute
+    }
     '/_authenticated/dashboard/indicadores/fisico-financiero': {
       id: '/_authenticated/dashboard/indicadores/fisico-financiero'
       path: '/fisico-financiero'
@@ -4730,6 +4750,7 @@ const AuthenticatedDashboardIndicadoresTableroRouteWithChildren =
 
 interface AuthenticatedDashboardIndicadoresRouteChildren {
   AuthenticatedDashboardIndicadoresCapacitacionRoute: typeof AuthenticatedDashboardIndicadoresCapacitacionRoute
+  AuthenticatedDashboardIndicadoresComoFuncionaRoute: typeof AuthenticatedDashboardIndicadoresComoFuncionaRoute
   AuthenticatedDashboardIndicadoresFisicoFinancieroRoute: typeof AuthenticatedDashboardIndicadoresFisicoFinancieroRoute
   AuthenticatedDashboardIndicadoresLeyendaRoute: typeof AuthenticatedDashboardIndicadoresLeyendaRoute
   AuthenticatedDashboardIndicadoresMarcoLogicoRoute: typeof AuthenticatedDashboardIndicadoresMarcoLogicoRoute
@@ -4744,6 +4765,8 @@ const AuthenticatedDashboardIndicadoresRouteChildren: AuthenticatedDashboardIndi
   {
     AuthenticatedDashboardIndicadoresCapacitacionRoute:
       AuthenticatedDashboardIndicadoresCapacitacionRoute,
+    AuthenticatedDashboardIndicadoresComoFuncionaRoute:
+      AuthenticatedDashboardIndicadoresComoFuncionaRoute,
     AuthenticatedDashboardIndicadoresFisicoFinancieroRoute:
       AuthenticatedDashboardIndicadoresFisicoFinancieroRoute,
     AuthenticatedDashboardIndicadoresLeyendaRoute:

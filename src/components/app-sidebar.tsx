@@ -426,7 +426,8 @@ function items(
       // dirección: valida los informes, visa los TDR y da la no objeción de las
       // reasignaciones (un solo peldaño en cada cadena).
       // DEMO-36: sin "Planificaciones" (se ve por entidad en "Ver como entidad") ni
-      // las herramientas técnicas de indicadores (cargar trama, externos, conectores).
+      // las herramientas técnicas de indicadores (externos, conectores). Cargar trama
+      // volvió en DEMO-54 como pestaña del paso 2.
       return [
         { title: "Inicio", url: base, icon: Home },
         { title: "Informes", url: sub("informes"), icon: FileBarChart },
@@ -440,8 +441,10 @@ function items(
           icon: Gauge,
           children: [
             // DEMO-44: los cuatro pasos del ciclo, en el orden en que pasa el dato.
+            // DEMO-54: la explicación va primero y Cargar trama vuelve como puerta del paso 2.
+            { title: "Cómo funciona", url: "/dashboard/indicadores/como-funciona" },
             { title: "1. Fichas y entidades", url: sub("indicadores-programa/configurar") },
-            { title: "2. Contribuciones", url: sub("indicadores-programa/revision") },
+            { title: "2. Contribuciones y tramas", url: sub("indicadores-programa/revision") },
             { title: "3. Valor del programa", url: sub("indicadores-programa/consolidar") },
             { title: "4. Tablero de indicadores", url: "/dashboard/indicadores" },
           ],

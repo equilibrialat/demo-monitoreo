@@ -17,7 +17,7 @@ export const ANIO_CICLO = 2026;
 
 const PASOS: { k: PasoCiclo; n: number; titulo: string; que: string; url: string }[] = [
   { k: "configurar", n: 1, titulo: "Configurar", que: "Fichas y entidades que reportan", url: "/dashboard/mel/indicadores-programa/configurar" },
-  { k: "recoger", n: 2, titulo: "Recoger", que: "Contribuciones de las entidades", url: "/dashboard/mel/indicadores-programa/revision" },
+  { k: "recoger", n: 2, titulo: "Recoger", que: "Contribuciones y tramas", url: "/dashboard/mel/indicadores-programa/revision" },
   { k: "consolidar", n: 3, titulo: "Consolidar", que: "Valor del programa y lo que ve el Donante", url: "/dashboard/mel/indicadores-programa/consolidar" },
   { k: "ver", n: 4, titulo: "Ver", que: "Tablero de indicadores", url: "/dashboard/indicadores" },
 ];
@@ -67,6 +67,12 @@ export function CicloIndicadores({ paso }: { paso: PasoCiclo }) {
     ver: null,
   };
   return (
+    <div className="space-y-1.5">
+    <div className="flex justify-end">
+      <Link to="/dashboard/indicadores/como-funciona" className="text-xs font-medium text-primary hover:underline">
+        ¿Cómo funciona? Ver la explicación de los cuatro pasos
+      </Link>
+    </div>
     <nav aria-label="Ciclo de los indicadores" className="rounded-xl border border-border bg-card p-2">
       <ol className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {PASOS.map((p) => {
@@ -104,5 +110,35 @@ export function CicloIndicadores({ paso }: { paso: PasoCiclo }) {
         })}
       </ol>
     </nav>
+    </div>
+  );
+}
+
+/**
+ * DEMO-54 · Pestañas del paso 2: las dos puertas por donde entra un número.
+ */
+export function PuertasRecoger({ activa }: { activa: "reportes" | "tramas" }) {
+  const tabs = [
+    { k: "reportes", titulo: "Reportes de las entidades", que: "Un número y su sustento por período", url: "/dashboard/mel/indicadores-programa/revision" },
+    { k: "tramas", titulo: "Cargar trama", que: "Excel con una fila por persona o empresa", url: "/dashboard/mel/indicadores-programa/tramas" },
+  ] as const;
+  return (
+    <div role="tablist" aria-label="Puertas de entrada" className="grid gap-2 sm:grid-cols-2">
+      {tabs.map((t) => (
+        <Link
+          key={t.k}
+          to={t.url}
+          role="tab"
+          aria-selected={t.k === activa}
+          className={cn(
+            "rounded-lg border px-4 py-2.5 transition-colors",
+            t.k === activa ? "border-primary bg-marca-claro" : "border-border hover:bg-muted",
+          )}
+        >
+          <span className="block text-sm font-semibold">{t.titulo}</span>
+          <span className="block text-xs text-muted-foreground">{t.que}</span>
+        </Link>
+      ))}
+    </div>
   );
 }
