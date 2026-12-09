@@ -51,6 +51,7 @@ import {
   type ContribPublicaRow,
 } from "@/lib/indicadores-dashboards";
 import { CAMPOS_ANIO } from "@/lib/tramas-config";
+import { useValorPrograma, valorMostrado } from "@/components/indicadores-programa/use-valor-programa";
 import { MapaPeru } from "@/components/mapa-peru";
 import { colorAvance, type ColorAvance } from "@/lib/semaforo";
 
@@ -97,8 +98,9 @@ const fmtKpi = (v: number, unidad?: string) => {
 const LEYENDAS_CABECERA = {
   valor: (n: number) =>
     `Suma del último período aprobado por entidad (contribuciones aprobadas), ${entidadesTxt(n)}`,
+  consolidado: "Lo cerró Monitoreo en el paso 3 (Consolidar): suma del año con no objeción",
   meta: "Meta numérica del catálogo (Leyenda de reporte)",
-  pct: "Valor vigente ÷ meta numérica",
+  pct: "Valor ÷ meta numérica",
   proyectos: "Entidades con contribución aprobada",
 } as const;
 
@@ -284,7 +286,9 @@ function Page() {
     [detalle, anio],
   );
 
-  const valor = avanceAgregado(contribs).get(codigo) ?? null;
+  const { data: consolidados } = useValorPrograma();
+  const vm = valorMostrado(codigo, consolidados, avanceAgregado(contribs));
+  const valor = vm.valor;
   const metaNum = parseMeta(cat?.meta_numerica);
   const pct = valor != null && metaNum != null ? (valor / metaNum) * 100 : null;
   const colorPct = colorAvance(pct);
@@ -407,7 +411,11 @@ function Page() {
       {!kpisNum && (
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
-          { t: "Valor vigente", v: valor != null ? fmtValorIndicador(valor, cat?.unidad_medida) : "—", fuente: LEYENDAS_CABECERA.valor(nEntidades) },
+          {
+            t: vm.consolidado ? `Valor del programa ${vm.anio}` : "Valor (sin consolidar)",
+            v: valor != null ? fmtValorIndicador(valor, cat?.unidad_medida) : "—",
+            fuente: vm.consolidado ? LEYENDAS_CABECERA.consolidado : LEYENDAS_CABECERA.valor(nEntidades),
+          },
           { t: "Meta del programa", v: metaNum != null ? fmtValorIndicador(metaNum, cat?.unidad_medida) : META_POR_DEFINIR, fuente: LEYENDAS_CABECERA.meta },
           { t: "% de avance", v: pct != null ? `${pct.toFixed(1)}%` : "—", fuente: LEYENDAS_CABECERA.pct },
           { t: "Proyectos con dato", v: String(nEntidades), fuente: LEYENDAS_CABECERA.proyectos },
