@@ -151,6 +151,20 @@ export function AvanceTrimestralBarras({ entidadId }: { entidadId: string }) {
       </div>
       {finQ.isLoading ? (
         <div className="py-10 text-center text-xs text-muted-foreground">Cargando…</div>
+      ) : finQ.isError ? (
+        // DEMO-37: si la consulta se corta (p. ej. la base tarda en despertar), se
+        // avisa con un botón para reintentar en lugar de mostrar el gráfico vacío.
+        <div className="py-10 text-center text-xs text-muted-foreground">
+          No se pudo cargar el avance financiero.{" "}
+          <button
+            type="button"
+            onClick={() => finQ.refetch()}
+            disabled={finQ.isFetching}
+            className="font-medium text-primary underline-offset-2 hover:underline disabled:opacity-50"
+          >
+            {finQ.isFetching ? "Reintentando…" : "Reintentar"}
+          </button>
+        </div>
       ) : datosFin.length === 0 ? (
         <div className="py-10 text-center text-xs text-muted-foreground">Sin presupuesto en esta fuente.</div>
       ) : (
