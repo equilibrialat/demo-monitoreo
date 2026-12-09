@@ -117,7 +117,6 @@ function Page() {
 
   return (
     <div className="space-y-6">
-      <AvisoReasignacionesMel />
       <div className="flex items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-foreground">Panel de control — Programa Monitoreo demo</h1>
