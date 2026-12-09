@@ -20,9 +20,9 @@ import { claveDescarga } from "./descarga-informe";
 // Aprobación final) viene de la vista en `mi_funcion`.
 
 const COLOR_TIPO: Record<TipoInforme, { fondo: string; texto: string }> = {
-  mensual: { fondo: "#EEEDEA", texto: "#3A3F45" },
-  trimestral: { fondo: "#E6EEF9", texto: "#163F73" },
-  trimestral_financiero: { fondo: "#E6EEF9", texto: "#163F73" },
+  mensual: { fondo: "#F1F5F9", texto: "#334155" },
+  trimestral: { fondo: "#EAF1F8", texto: "#1F4E79" },
+  trimestral_financiero: { fondo: "#EAF1F8", texto: "#1F4E79" },
   semestral: { fondo: "#F3E8F7", texto: "#6B2C80" },
   anual: { fondo: "#FDECEA", texto: "#8F1D14" },
 };

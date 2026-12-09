@@ -16,7 +16,7 @@ function Page() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-xl font-semibold">Centro de alertas</h1>
+        <h1 className="text-2xl font-bold">Centro de alertas</h1>
         <p className="text-sm text-muted-foreground">Alertas financieras y contractuales de las entidades implementadoras.</p>
       </div>
       <CentroAlertas perfil={usuario.perfil} />

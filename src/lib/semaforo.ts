@@ -92,18 +92,18 @@ export const SEMAFORO_LABEL: Record<SemaforoCanonico, string> = {
 
 /** Punto de color (h-2 w-2 rounded-full). Sin dato = neutro, nunca rojo. */
 export const SEMAFORO_DOT: Record<SemaforoCanonico, string> = {
-  verde: "bg-emerald-500",
-  amarillo: "bg-amber-500",
-  rojo: "bg-red-500",
+  verde: "bg-semaforo-verde",
+  amarillo: "bg-semaforo-ambar",
+  rojo: "bg-semaforo-rojo",
   sin_meta: "bg-muted-foreground/40",
   sin_avance: "bg-muted-foreground/40",
 };
 
 /** Color de texto para cifras. */
 export const SEMAFORO_TEXT: Record<SemaforoCanonico, string> = {
-  verde: "text-emerald-700",
+  verde: "text-semaforo-verde",
   amarillo: "text-amber-700",
-  rojo: "text-red-600",
+  rojo: "text-semaforo-rojo",
   sin_meta: "text-muted-foreground",
   sin_avance: "text-muted-foreground",
 };

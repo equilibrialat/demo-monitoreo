@@ -121,7 +121,7 @@ function Page() {
   return (
     <div className="p-6 space-y-4">
       <header>
-        <h1 className="text-xl font-semibold">Semáforo SECO</h1>
+        <h1 className="text-2xl font-bold">Semáforo SECO</h1>
         <p className="text-sm text-muted-foreground">
           Ejecución consolidada del cofinanciamiento SECO por mecanismo y resultado — nivel financiero acumulado
           (ejecutado + comprometido vs vigente) y físico acumulado (promedio entre entidades). {NOTA_ACUMULADO_FISICO} El desglose por año/trimestre financiero

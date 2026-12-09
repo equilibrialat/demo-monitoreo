@@ -77,7 +77,7 @@ function Page() {
     const d = diasHastaFecha(c.fecha_fin);
     if (d < 0) return <Badge className="bg-red-100 text-red-800">Vencido</Badge>;
     if (d <= 30) return <Badge className="bg-amber-100 text-amber-800">Vence pronto</Badge>;
-    return <Badge className="bg-emerald-100 text-emerald-800">OK</Badge>;
+    return <Badge className="bg-marca-claro text-primary">OK</Badge>;
   };
 
   // REC-10: se retira la columna "No Objeción" sobre entregables de contrato
@@ -134,7 +134,7 @@ function Page() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <KPI label="Vigentes" value={vigentes} />
         <KPI label="Vencen ≤ 30 días" value={proxVen} color="text-amber-700" />
-        <KPI label="Entregable pendiente" value={entrPend} color="text-violet-700" />
+        <KPI label="Entregable pendiente" value={entrPend} color="text-primary" />
         <KPI label="Monto comprometido" value={fmtSoles(monto)} />
       </div>
 

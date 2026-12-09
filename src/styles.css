@@ -85,6 +85,20 @@
   --color-tabla-franja-ejec: var(--tabla-franja-ejec);
   --color-tabla-franja-ejec-texto: var(--tabla-franja-ejec-texto);
   --color-tabla-franja-avance: var(--tabla-franja-avance);
+  /* ID-01 — identidad unificada (ver src/lib/paleta.ts). Marca petróleo,
+     acompañante azul tinta, paleta única de datos y semáforo. */
+  --color-marca-claro: var(--marca-claro);
+  --color-acompana: var(--acompana);
+  --color-acompana-claro: var(--acompana-claro);
+  --color-dato-donante: var(--dato-donante);
+  --color-dato-cm: var(--dato-cm);
+  --color-dato-cnm: var(--dato-cnm);
+  --color-dato-fisico: var(--dato-fisico);
+  --color-dato-financiero: var(--dato-financiero);
+  --color-dato-programado: var(--dato-programado);
+  --color-semaforo-rojo: var(--semaforo-rojo);
+  --color-semaforo-ambar: var(--semaforo-ambar);
+  --color-semaforo-verde: var(--semaforo-verde);
 }
 
 :root {
@@ -137,6 +151,19 @@
   --tabla-franja-ejec: oklch(0.955 0.024 245);
   --tabla-franja-ejec-texto: oklch(0.36 0.11 255);
   --tabla-franja-avance: oklch(0.962 0.009 75);
+  /* ID-01 — identidad unificada */
+  --marca-claro: #e6f2f1;
+  --acompana: #1f4e79;
+  --acompana-claro: #eaf1f8;
+  --dato-donante: #1f4e79;
+  --dato-cm: #2a9d8f;
+  --dato-cnm: #e0a93b;
+  --dato-fisico: #0f766e;
+  --dato-financiero: #1f4e79;
+  --dato-programado: #94a3b8;
+  --semaforo-rojo: #b42318;
+  --semaforo-ambar: #d79b00;
+  --semaforo-verde: #1e7a46;
 }
 
 .dark {

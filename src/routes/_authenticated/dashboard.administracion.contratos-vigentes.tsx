@@ -261,7 +261,7 @@ function Page() {
   return (
     <div className="max-w-6xl mx-auto p-6 space-y-6">
       <header className="space-y-1">
-        <h1 className="text-lg font-semibold flex items-center gap-2">
+        <h1 className="text-2xl font-bold flex items-center gap-2">
           Contratos vigentes
           <span className="inline-flex items-center gap-1 rounded-full border bg-muted px-2 py-0.5 text-xs font-normal text-muted-foreground">
             <Lock className="h-3 w-3" /> Solo lectura

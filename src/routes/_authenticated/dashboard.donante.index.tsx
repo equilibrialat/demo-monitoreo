@@ -234,7 +234,7 @@ const SEM_META: Record<Sem, SemMeta> = {
     bar: "",
     fill: "dg-fill-green",
     label: "En meta",
-    disco: "#0d9488",
+    disco: "#1e7a46",
     palabra: "Al día",
   },
   amarillo: {
@@ -242,7 +242,7 @@ const SEM_META: Record<Sem, SemMeta> = {
     bar: "amber",
     fill: "dg-fill-amber",
     label: "Atención",
-    disco: "#ba7517",
+    disco: "#d79b00",
     palabra: "En observación",
   },
   rojo: {
@@ -250,7 +250,7 @@ const SEM_META: Record<Sem, SemMeta> = {
     bar: "red",
     fill: "dg-fill-red",
     label: "Riesgo",
-    disco: "#a32d2d",
+    disco: "#b42318",
     palabra: "Requiere atención",
   },
   sin_ppto: {
@@ -258,7 +258,7 @@ const SEM_META: Record<Sem, SemMeta> = {
     bar: "gray",
     fill: "dg-fill-gray",
     label: "Sin ppto",
-    disco: "#888780",
+    disco: "#94a3b8",
     palabra: "Pendiente",
   },
 };
@@ -267,7 +267,7 @@ const SEM_PENDIENTE: SemMeta = {
   bar: "gray",
   fill: "dg-fill-gray",
   label: "Ejecución pendiente",
-  disco: "#888780",
+  disco: "#94a3b8",
   palabra: "Pendiente",
 };
 
@@ -389,12 +389,12 @@ function LeyendaSemaforo() {
   // forma ("Ejecución ≥ {alto}%") y el idioma. Ningún número vive en el texto.
   const filas = [
     {
-      color: "#0d9488",
+      color: "#1e7a46",
       sig: t("leyenda.fin.alDia.sig"),
       rango: t("leyenda.fin.alDia.rango", { alto: UMBRAL_FIN_VERDE }),
     },
     {
-      color: "#ba7517",
+      color: "#d79b00",
       sig: t("leyenda.fin.observacion.sig"),
       rango: t("leyenda.fin.observacion.rango", {
         bajo: UMBRAL_FIN_AMARILLO,
@@ -402,7 +402,7 @@ function LeyendaSemaforo() {
       }),
     },
     {
-      color: "#a32d2d",
+      color: "#b42318",
       sig: t("leyenda.fin.atencion.sig"),
       rango: t("leyenda.fin.atencion.rango", { bajo: UMBRAL_FIN_AMARILLO }),
     },
@@ -413,8 +413,8 @@ function LeyendaSemaforo() {
         style={{ width: 26, height: 26, borderRadius: "50%", background: color, flexShrink: 0 }}
       />
       <div className="leading-tight">
-        <span className="text-[12px] font-semibold text-[#1a1a18]">{sig}</span>
-        <span className="text-[12px] text-[#a09f9a]"> — {rango}</span>
+        <span className="text-[12px] font-semibold text-[#0f172a]">{sig}</span>
+        <span className="text-[12px] text-[#64748b]"> — {rango}</span>
       </div>
     </div>
   );
@@ -428,9 +428,9 @@ function LeyendaSemaforo() {
           {filas.map((f) => (
             <Fila key={f.sig} {...f} />
           ))}
-          <div style={{ borderTop: "1px solid #e0dfd8", margin: "2px 0" }} />
+          <div style={{ borderTop: "1px solid #e2e8f0", margin: "2px 0" }} />
           <Fila
-            color="#888780"
+            color="#94a3b8"
             sig={t("leyenda.fin.pendiente.sig")}
             rango={t("leyenda.fin.pendiente.rango")}
           />
@@ -447,12 +447,12 @@ function LeyendaFisica() {
   // Mismo trato que la leyenda financiera, con los umbrales del eje físico.
   const filas = [
     {
-      color: "#0d9488",
+      color: "#1e7a46",
       sig: t("leyenda.fis.alDia.sig"),
       rango: t("leyenda.fis.alDia.rango", { alto: UMBRAL_FIS_VERDE }),
     },
     {
-      color: "#ba7517",
+      color: "#d79b00",
       sig: t("leyenda.fis.observacion.sig"),
       rango: t("leyenda.fis.observacion.rango", {
         bajo: UMBRAL_FIS_AMARILLO,
@@ -460,7 +460,7 @@ function LeyendaFisica() {
       }),
     },
     {
-      color: "#a32d2d",
+      color: "#b42318",
       sig: t("leyenda.fis.atencion.sig"),
       rango: t("leyenda.fis.atencion.rango", { bajo: UMBRAL_FIS_AMARILLO }),
     },
@@ -471,8 +471,8 @@ function LeyendaFisica() {
         style={{ width: 26, height: 26, borderRadius: "50%", background: color, flexShrink: 0 }}
       />
       <div className="leading-tight">
-        <span className="text-[12px] font-semibold text-[#1a1a18]">{sig}</span>
-        <span className="text-[12px] text-[#a09f9a]"> — {rango}</span>
+        <span className="text-[12px] font-semibold text-[#0f172a]">{sig}</span>
+        <span className="text-[12px] text-[#64748b]"> — {rango}</span>
       </div>
     </div>
   );
@@ -486,14 +486,14 @@ function LeyendaFisica() {
           {filas.map((f) => (
             <Fila key={f.sig} {...f} />
           ))}
-          <div style={{ borderTop: "1px solid #e0dfd8", margin: "2px 0" }} />
+          <div style={{ borderTop: "1px solid #e2e8f0", margin: "2px 0" }} />
           <Fila
-            color="#888780"
+            color="#94a3b8"
             sig={t("leyenda.fis.sinMeta.sig")}
             rango={t("leyenda.fis.sinMeta.rango")}
           />
         </div>
-        <div className="text-[11px] text-[#a09f9a] mt-3 leading-snug">
+        <div className="text-[11px] text-[#64748b] mt-3 leading-snug">
           {t("leyenda.fis.nota")}
         </div>
       </div>
@@ -630,7 +630,7 @@ type FilaDeck = {
 /** Descriptor del grupo: una línea. Vacío hoy → no pinta (vacío elegante). */
 function SlotDescriptor({ texto }: { texto: string }) {
   if (!texto) return null;
-  return <div className="mb-2 max-w-[720px] text-[12px] leading-snug text-[#5f5e5a]">{texto}</div>;
+  return <div className="mb-2 max-w-[720px] text-[12px] leading-snug text-[#475569]">{texto}</div>;
 }
 
 /** Narrativa de la entidad en viñetas. Vacía hoy → línea discreta de espera. */
@@ -641,13 +641,13 @@ function SlotNarrativa({ vinetas }: { vinetas: string[] }) {
   const t = useT();
   if (!vinetas.length) {
     return (
-      <div className="mt-1.5 text-[11px] italic text-[#a09f9a]">
+      <div className="mt-1.5 text-[11px] italic text-[#64748b]">
         {t("deck.narrativaPendiente")}
       </div>
     );
   }
   return (
-    <ul className="mt-1.5 max-w-[640px] list-disc space-y-1 pl-4 text-[12px] leading-snug text-[#5f5e5a]">
+    <ul className="mt-1.5 max-w-[640px] list-disc space-y-1 pl-4 text-[12px] leading-snug text-[#475569]">
       {vinetas.map((v, i) => (
         <li key={i}>{v}</li>
       ))}
@@ -675,7 +675,7 @@ function DiscoRotulado({
       className="flex flex-col items-center gap-1.5"
       style={{ opacity: pendiente ? 0.5 : 1 }}
     >
-      <div className="text-[10px] font-medium uppercase tracking-[0.07em] text-[#a09f9a]">
+      <div className="text-[10px] font-medium uppercase tracking-[0.07em] text-[#64748b]">
         {rotulo}
       </div>
       <SemaforoDisco size="sm" meta={meta} pct={pct} pendiente={pendiente} />
@@ -686,7 +686,7 @@ function DiscoRotulado({
 function CifraDeck({ label, valor }: { label: string; valor: string }) {
   return (
     <div>
-      <div className="text-[10px] uppercase tracking-[0.05em] text-[#a09f9a]">{label}</div>
+      <div className="text-[10px] uppercase tracking-[0.05em] text-[#64748b]">{label}</div>
       <div className="mono mt-0.5 text-[12px] tabular-nums">{valor}</div>
     </div>
   );
@@ -704,11 +704,11 @@ function FilaDeckEntidad({
   const pctTexto =
     fila.finPendiente || fila.pct == null ? "—" : `${fila.pct.toFixed(1)}%`;
   return (
-    <div className="grid gap-4 border-t border-[#e0dfd8] px-4 py-3.5 first:border-t-0 md:grid-cols-[minmax(0,1fr)_auto]">
+    <div className="grid gap-4 border-t border-[#e2e8f0] px-4 py-3.5 first:border-t-0 md:grid-cols-[minmax(0,1fr)_auto]">
       <div className="min-w-0">
-        <div className="text-[13px] font-semibold leading-snug text-[#1a1a18]">{fila.nombre}</div>
+        <div className="text-[13px] font-semibold leading-snug text-[#0f172a]">{fila.nombre}</div>
         {fila.region && (
-          <div className="mt-0.5 text-[11px] text-[#5f5e5a]">
+          <div className="mt-0.5 text-[11px] text-[#475569]">
             {t("deck.focalizacion")}: {fila.region}
           </div>
         )}
@@ -757,8 +757,8 @@ function GrupoDeck({
   return (
     <div>
       <div className="mb-1.5 flex flex-wrap items-baseline gap-2">
-        <span className="text-[13px] font-semibold text-[#134e4a]">{displayGrupo(label, t)}</span>
-        <span className="text-[11px] text-[#a09f9a]">
+        <span className="text-[13px] font-semibold text-[#022f2e]">{displayGrupo(label, t)}</span>
+        <span className="text-[11px] text-[#64748b]">
           {t("deck.iniciativas", { count: filas.length })}
         </span>
       </div>
@@ -893,7 +893,7 @@ function SelectorFoco({
   const t = useT();
   return (
     <div className="min-w-[200px]">
-      <div className="mb-1 text-[10px] uppercase tracking-[0.05em] text-[#a09f9a]">{rotulo}</div>
+      <div className="mb-1 text-[10px] uppercase tracking-[0.05em] text-[#64748b]">{rotulo}</div>
       <Select
         value={valor ?? FOCO_TODO_VALUE}
         disabled={deshabilitado}
@@ -1017,8 +1017,8 @@ function ResumenFoco({ etiqueta, d }: { etiqueta: string; d: ResumenFocoDatos })
             <div className="dg-kpi-label" style={{ marginBottom: 2 }}>
               {t("foco.resumen.titulo")}
             </div>
-            <div className="text-[13px] font-semibold leading-snug text-[#134e4a]">{etiqueta}</div>
-            <div className="mt-0.5 text-[11px] text-[#a09f9a]">
+            <div className="text-[13px] font-semibold leading-snug text-[#022f2e]">{etiqueta}</div>
+            <div className="mt-0.5 text-[11px] text-[#64748b]">
               {t("foco.resumen.meta", { count: d.conteo })}
             </div>
             <div className="mt-3 grid grid-cols-2 gap-x-5 gap-y-2 sm:grid-cols-4">
@@ -1519,7 +1519,7 @@ function VistaSeco() {
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <div className="dg-page-title">{t("cabecera.titulo")}</div>
             {corte?.periodo && (
-              <span className="inline-flex items-center rounded-full border border-[#e0dfd8] bg-[#f5f5f2] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#134e4a]">
+              <span className="inline-flex items-center rounded-full border border-[#e2e8f0] bg-[#ffffff] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#022f2e]">
                 {t("cabecera.pillReporte", { periodo: corte.periodo })}
               </span>
             )}
@@ -1545,7 +1545,7 @@ function VistaSeco() {
           </div>
           <div className="dg-page-sub">{t("cabecera.subtitulo")}</div>
           {fechaCorteLarga && (
-            <div className="dg-page-sub font-medium text-[#134e4a]">
+            <div className="dg-page-sub font-medium text-[#022f2e]">
               {t("cabecera.corteFinanciero", { fecha: fechaCorteLarga })}
             </div>
           )}
@@ -1562,14 +1562,14 @@ function VistaSeco() {
 
         {paramsQ.isLoading ? (
           <div className="dg-panel">
-            <div className="dg-panel-body text-[13px] text-[#5f5e5a]">
+            <div className="dg-panel-body text-[13px] text-[#475569]">
               {t("cabecera.cargando")}
             </div>
           </div>
         ) : cifras.length === 0 ? (
           <div className="dg-panel">
             <div className="dg-panel-body">
-              <div className="rounded-md border border-dashed border-[#e0dfd8] bg-[#f5f5f2]/50 px-4 py-6 text-center text-sm text-[#5f5e5a]">
+              <div className="rounded-md border border-dashed border-[#e2e8f0] bg-[#ffffff]/50 px-4 py-6 text-center text-sm text-[#475569]">
                 {t("cabecera.vacio")}
               </div>
             </div>
@@ -1586,7 +1586,7 @@ function VistaSeco() {
                         <div className="dg-kpi-label">{c.label}</div>
                         <div
                           className={`mt-1 text-[15px] font-semibold tabular-nums ${
-                            c.value === POR_DEFINIR ? "font-normal text-[#a09f9a] italic" : ""
+                            c.value === POR_DEFINIR ? "font-normal text-[#64748b] italic" : ""
                           }`}
                         >
                           {displayGrupo(c.value, t)}
@@ -1609,7 +1609,7 @@ function VistaSeco() {
         <div className="dg-section-head">
           <div>
             <div className="dg-section-title">{t("foco.tituloSeccion")}</div>
-            <div className="text-[11px] text-[#a09f9a] mt-0.5">
+            <div className="text-[11px] text-[#64748b] mt-0.5">
               {t("foco.subtitulo", {
                 nivel: foco.mecanismo === "B" ? t("foco.nivel.cadena") : t("foco.nivel.area"),
               })}
@@ -1635,7 +1635,7 @@ function VistaSeco() {
         <div className="dg-section-head">
           <div>
             <div className="dg-section-title">{t("mecA.titulo")}</div>
-            <div className="text-[11px] text-[#a09f9a] mt-0.5">{t("mecA.subtitulo")}</div>
+            <div className="text-[11px] text-[#64748b] mt-0.5">{t("mecA.subtitulo")}</div>
           </div>
         </div>
 
@@ -1646,19 +1646,19 @@ function VistaSeco() {
 
         {entidadesAQ.isLoading ? (
           <div className="dg-panel">
-            <div className="dg-panel-body text-[13px] text-[#5f5e5a]">
+            <div className="dg-panel-body text-[13px] text-[#475569]">
               {t("mecA.cargando")}
             </div>
           </div>
         ) : entidadesAQ.isError ? (
           <div className="dg-panel">
-            <div className="dg-panel-body text-[13px] text-[#a32d2d]">
+            <div className="dg-panel-body text-[13px] text-[#b42318]">
               {t("mecA.error")}
             </div>
           </div>
         ) : deckA.length === 0 ? (
           <div className="dg-panel">
-            <div className="dg-panel-body text-[13px] text-[#5f5e5a]">
+            <div className="dg-panel-body text-[13px] text-[#475569]">
               {t("mecA.vacio")}
             </div>
           </div>
@@ -1686,25 +1686,25 @@ function VistaSeco() {
         <div className="dg-section-head">
           <div>
             <div className="dg-section-title">{t("mecB.titulo")}</div>
-            <div className="text-[11px] text-[#a09f9a] mt-0.5">{t("mecB.subtitulo")}</div>
+            <div className="text-[11px] text-[#64748b] mt-0.5">{t("mecB.subtitulo")}</div>
           </div>
         </div>
 
         {entidadesBQ.isLoading ? (
           <div className="dg-panel">
-            <div className="dg-panel-body text-[13px] text-[#5f5e5a]">
+            <div className="dg-panel-body text-[13px] text-[#475569]">
               {t("mecB.cargando")}
             </div>
           </div>
         ) : entidadesBQ.isError ? (
           <div className="dg-panel">
-            <div className="dg-panel-body text-[13px] text-[#a32d2d]">
+            <div className="dg-panel-body text-[13px] text-[#b42318]">
               {t("mecB.error")}
             </div>
           </div>
         ) : deckB.length === 0 ? (
           <div className="dg-panel">
-            <div className="dg-panel-body text-[13px] text-[#5f5e5a]">
+            <div className="dg-panel-body text-[13px] text-[#475569]">
               {t("mecB.vacio")}
             </div>
           </div>
@@ -1730,7 +1730,7 @@ function VistaSeco() {
         <div className="dg-section-head">
           <div>
             <div className="dg-section-title">{t("consolidacion.titulo")}</div>
-            <div className="text-[11px] text-[#a09f9a] mt-0.5">
+            <div className="text-[11px] text-[#64748b] mt-0.5">
               {t("consolidacion.subtitulo")}
             </div>
           </div>
@@ -1742,19 +1742,19 @@ function VistaSeco() {
 
         {finQ.isLoading ? (
           <div className="dg-panel">
-            <div className="dg-panel-body text-[13px] text-[#5f5e5a]">
+            <div className="dg-panel-body text-[13px] text-[#475569]">
               {t("consolidacion.cargando")}
             </div>
           </div>
         ) : finQ.isError ? (
           <div className="dg-panel">
-            <div className="dg-panel-body text-[13px] text-[#a32d2d]">
+            <div className="dg-panel-body text-[13px] text-[#b42318]">
               {t("consolidacion.error")}
             </div>
           </div>
         ) : tarjetas.length === 0 ? (
           <div className="dg-panel">
-            <div className="dg-panel-body text-[13px] text-[#5f5e5a]">
+            <div className="dg-panel-body text-[13px] text-[#475569]">
               {t("consolidacion.vacio")}
             </div>
           </div>
@@ -1778,7 +1778,7 @@ function VistaSeco() {
                   <div className="dg-kpi-meta">{t("consolidacion.cifra.presupuesto")}</div>
 
                   <div className="mt-3 flex items-center justify-between text-[12px]">
-                    <span className="text-[#5f5e5a]">
+                    <span className="text-[#475569]">
                       {t("consolidacion.cifra.avanceEjecucion")}
                     </span>
                     <span className="tabular-nums font-medium">
@@ -1790,19 +1790,19 @@ function VistaSeco() {
                   </div>
 
                   {tarjeta.sinEjecucion ? (
-                    <div className="mt-3 rounded-md border border-dashed border-[#e0dfd8] bg-[#f5f5f2]/60 px-3 py-2 text-[11px] text-[#5f5e5a]">
+                    <div className="mt-3 rounded-md border border-dashed border-[#e2e8f0] bg-[#ffffff]/60 px-3 py-2 text-[11px] text-[#475569]">
                       {t("consolidacion.pendiente")}
                     </div>
                   ) : (
                     <div className="mt-3 space-y-1.5 text-[12px]">
                       <div className="flex items-center justify-between">
-                        <span className="text-[#5f5e5a]">
+                        <span className="text-[#475569]">
                           {t("consolidacion.cifra.avanceAcumulado")}
                         </span>
                         <span className="mono tabular-nums">{fmtUSD(tarjeta.avance)}</span>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="text-[#5f5e5a]">{t("consolidacion.cifra.saldo")}</span>
+                        <span className="text-[#475569]">{t("consolidacion.cifra.saldo")}</span>
                         <span className="mono tabular-nums">{fmtUSD(tarjeta.saldo)}</span>
                       </div>
                     </div>
@@ -1811,7 +1811,7 @@ function VistaSeco() {
                   {tarjeta.sinEjecucion && (
                     <div className="mt-3 space-y-1.5 text-[12px]">
                       <div className="flex items-center justify-between">
-                        <span className="text-[#5f5e5a]">{t("consolidacion.cifra.saldo")}</span>
+                        <span className="text-[#475569]">{t("consolidacion.cifra.saldo")}</span>
                         <span className="mono tabular-nums">{fmtUSD(tarjeta.saldo)}</span>
                       </div>
                     </div>

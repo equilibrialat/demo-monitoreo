@@ -29,7 +29,7 @@ function Page() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-xl font-semibold">Auxiliar de Bancos</h1>
+        <h1 className="text-2xl font-bold">Auxiliar de Bancos</h1>
         <p className="text-sm text-muted-foreground">
           Movimientos bancarios · Fuente SECO · Soles. Consulta de solo lectura.
         </p>

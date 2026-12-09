@@ -99,7 +99,7 @@ function Page() {
           </div>
           <div className="mt-2"><AvisoEstados error={errEstados} cargando={cargEstados} /></div>
         </div>
-        <Badge variant="outline" className="bg-blue-50 text-blue-700">Acceso financiero · {entidades.length} entidades</Badge>
+        <Badge variant="outline" className="bg-acompana-claro text-acompana">Acceso financiero · {entidades.length} entidades</Badge>
       </div>
 
       <InicioPrograma perfil="administracion" />
@@ -124,7 +124,7 @@ function PendientesNoObjecion({ pasos }: { pasos: PasoPendiente[] }) {
           {pasos.length > 0 && (
             <Link
               to="/dashboard/administracion/trimestral"
-              className="text-xs font-medium text-sky-700 hover:underline"
+              className="text-xs font-medium text-acompana hover:underline"
             >
               Ir a la bandeja
             </Link>
@@ -172,7 +172,7 @@ function PendientesNoObjecion({ pasos }: { pasos: PasoPendiente[] }) {
 function Banner({ tone, title, body }: { tone: "red"|"amber"|"blue"; title: string; body: string }) {
   const cls = tone === "red" ? "border-red-300 bg-red-50 text-red-900"
     : tone === "amber" ? "border-amber-300 bg-amber-50 text-amber-900"
-    : "border-blue-300 bg-blue-50 text-blue-900";
+    : "border-acompana/30 bg-acompana-claro text-acompana";
   return (
     <div className={`rounded-md border px-4 py-3 ${cls}`}>
       <div className="text-sm font-semibold">{title}</div>

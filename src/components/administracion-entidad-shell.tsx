@@ -147,9 +147,9 @@ export function AdministracionEntidadShell({ entidadId }: { entidadId: string })
       {/* Identidad */}
       <div className="rounded-xl border border-border bg-card p-4">
         <div className="flex flex-wrap items-baseline gap-3">
-          <h1 className="text-lg font-semibold text-foreground">{entidad?.nombre ?? "Entidad"}</h1>
+          <h1 className="text-2xl font-bold text-foreground">{entidad?.nombre ?? "Entidad"}</h1>
           {mecLabel && (
-            <span className="inline-flex items-center rounded-md bg-sky-100 px-2 py-0.5 text-[11px] font-medium text-sky-800">
+            <span className="inline-flex items-center rounded-md bg-acompana-claro px-2 py-0.5 text-[11px] font-medium text-acompana">
               {mecLabel}
             </span>
           )}

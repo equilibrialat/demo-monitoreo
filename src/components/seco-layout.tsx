@@ -18,9 +18,10 @@ import { useT } from "@/i18n/seco";
  * dentro de ②③ (S1 absorbió la vieja sección ⑤ #avance-fisico).
  */
 
-const NAVY = "#134e4a";
-const NAVY_HOVER = "#115e59";
-const ACCENT = "#0d9488";
+// ID-02: mismo petróleo del menú lateral común (--sidebar) y fuente única.
+const NAVY = "#022f2e";
+const NAVY_HOVER = "#0b4f4a";
+const ACCENT = "#00bba7";
 
 // Constante de módulo: guarda la CLAVE, nunca el texto. `t()` se llama recién en
 // el punto de render (dentro de SecoLayout), jamás a nivel de módulo. El `as const`
@@ -100,8 +101,8 @@ export function SecoLayout() {
   return (
     <div className="seco-shell">
       <style>{`
-        .seco-shell { display:flex; min-height:100vh; background:#f5f5f2; font-family:'DM Sans', system-ui, sans-serif; color:#1a1a18; font-size:14px; }
-        .seco-shell .mono { font-family:'DM Mono', ui-monospace, monospace; }
+        .seco-shell { display:flex; min-height:100vh; background:#ffffff; color:#0f172a; font-size:14px; }
+        .seco-shell .mono { font-variant-numeric:tabular-nums; }
         .seco-sidebar { width:228px; background:${NAVY}; display:flex; flex-direction:column; position:fixed; top:0; left:0; height:100vh; overflow-y:auto; z-index:100; }
         .seco-sidebar-mobile { width:240px; height:100%; background:${NAVY}; display:flex; flex-direction:column; overflow-y:auto; }
         .seco-brand { padding:22px 20px 16px; border-bottom:1px solid rgba(255,255,255,0.08); }
@@ -109,10 +110,10 @@ export function SecoLayout() {
         .seco-brand .nm  { font-size:15px; font-weight:600; color:#fff; line-height:1.3; margin-top:3px; }
         .seco-brand .fs  { font-size:11px; color:rgba(255,255,255,0.4); margin-top:2px; }
         .seco-profile { padding:14px 20px 16px; border-bottom:1px solid rgba(255,255,255,0.08); }
-        .seco-pill { display:inline-flex; align-items:center; gap:8px; background:rgba(29,158,117,0.18); border-radius:20px; padding:5px 12px 5px 6px; }
+        .seco-pill { display:inline-flex; align-items:center; gap:8px; background:rgba(0,187,167,0.18); border-radius:20px; padding:5px 12px 5px 6px; }
         .seco-avatar { width:28px; height:28px; border-radius:50%; background:${ACCENT}; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:#fff; }
         .seco-nm { font-size:12px; font-weight:500; color:rgba(255,255,255,0.9); }
-        .seco-rl { font-size:10px; color:rgba(29,158,117,0.85); font-weight:500; }
+        .seco-rl { font-size:10px; color:rgba(0,187,167,0.85); font-weight:500; }
         .seco-nav-section { padding:18px 12px 8px; }
         .seco-nav-label { font-size:10px; font-weight:500; letter-spacing:0.06em; color:rgba(255,255,255,0.3); text-transform:uppercase; padding:0 8px; margin-bottom:4px; }
         .seco-nav-item { display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:9px; color:rgba(255,255,255,0.6); font-size:13px; font-weight:400; text-decoration:none; transition:background .15s,color .15s; }
@@ -123,8 +124,8 @@ export function SecoLayout() {
         .seco-cycle .val { font-size:12px; font-weight:500; color:rgba(255,255,255,0.8); margin-top:3px; }
         .seco-cycle .st  { font-size:10px; color:${ACCENT}; margin-top:2px; }
         .seco-main { margin-left:228px; flex:1; display:flex; flex-direction:column; min-height:100vh; }
-        .seco-topbar { background:#fff; border-bottom:1px solid #e0dfd8; padding:0 16px; height:56px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:50; gap:10px; }
-        .seco-mobile-btn { display:none; width:40px; height:40px; align-items:center; justify-content:center; border:1px solid #e0dfd8; border-radius:8px; background:#fff; color:#1a1a18; cursor:pointer; }
+        .seco-topbar { background:#fff; border-bottom:1px solid #e2e8f0; padding:0 16px; height:56px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:50; gap:10px; }
+        .seco-mobile-btn { display:none; width:40px; height:40px; align-items:center; justify-content:center; border:1px solid #e2e8f0; border-radius:8px; background:#fff; color:#0f172a; cursor:pointer; }
         @media (max-width: 767px) {
           .seco-sidebar { display:none; }
           .seco-main { margin-left:0; }
@@ -132,45 +133,44 @@ export function SecoLayout() {
           .seco-topbar { padding:0 12px; }
           .seco-content { padding:16px 14px 32px !important; }
         }
-        .seco-bc { display:flex; align-items:center; gap:6px; font-size:13px; color:#5f5e5a; }
-        .seco-bc .cur { color:#1a1a18; font-weight:500; }
-        .seco-iconbtn { width:32px; height:32px; border-radius:6px; border:1px solid #e0dfd8; background:none; display:inline-flex; align-items:center; justify-content:center; color:#5f5e5a; cursor:pointer; }
+        .seco-bc { display:flex; align-items:center; gap:6px; font-size:13px; color:#475569; }
+        .seco-bc .cur { color:#0f172a; font-weight:500; }
+        .seco-iconbtn { width:32px; height:32px; border-radius:6px; border:1px solid #e2e8f0; background:none; display:inline-flex; align-items:center; justify-content:center; color:#475569; cursor:pointer; }
         .seco-content { padding:26px 28px 40px; flex:1; }
 
         /* Lenguaje visual reusado de la vista de Dirección (tarjetas/semáforo). */
-        .dg-page-title { font-size:20px; font-weight:600; line-height:1.2; }
-        .dg-page-sub { font-size:13px; color:#5f5e5a; margin-top:4px; }
-        .dg-panel { background:#fff; border:1px solid #e0dfd8; border-radius:13px; overflow:hidden; }
+        .dg-page-title { font-size:24px; font-weight:700; line-height:1.2; }
+        .dg-page-sub { font-size:13px; color:#475569; margin-top:4px; }
+        .dg-panel { background:#fff; border:1px solid #e2e8f0; border-radius:12px; overflow:hidden; }
         .dg-panel-body { padding:14px 18px; }
         .dg-section { margin-bottom:26px; scroll-margin-top:72px; }
         .dg-section-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; gap:12px; flex-wrap:wrap; }
-        .dg-section-title { font-size:13px; font-weight:600; }
+        .dg-section-title { font-size:18px; font-weight:600; }
         .dg-kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:22px; }
-        .dg-kpi { background:#fff; border:1px solid #e0dfd8; border-radius:13px; padding:16px 18px; position:relative; overflow:hidden; transition:box-shadow .15s,transform .15s; }
-        .dg-kpi:hover { box-shadow:0 3px 12px rgba(0,0,0,0.07); transform:translateY(-1px); }
-        .dg-kpi-bar { position:absolute; top:0; left:0; right:0; height:3px; background:${ACCENT}; border-radius:13px 13px 0 0; }
-        .dg-kpi-bar.blue  { background:#185fa5; }
-        .dg-kpi-bar.amber { background:#ba7517; }
-        .dg-kpi-bar.red   { background:#a32d2d; }
+        .dg-kpi { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:16px 18px; position:relative; overflow:hidden; }
+                .dg-kpi-bar { position:absolute; top:0; left:0; right:0; height:3px; background:#005f5a; border-radius:12px 12px 0 0; }
+        .dg-kpi-bar.blue  { background:#1f4e79; }
+        .dg-kpi-bar.amber { background:#d79b00; }
+        .dg-kpi-bar.red   { background:#b42318; }
         .dg-kpi-bar.navy  { background:${NAVY}; }
-        .dg-kpi-bar.gray  { background:#888780; }
-        .dg-kpi-label { font-size:11px; font-weight:500; color:#a09f9a; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:8px; }
+        .dg-kpi-bar.gray  { background:#94a3b8; }
+        .dg-kpi-label { font-size:11px; font-weight:500; color:#64748b; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:8px; }
         .dg-kpi-value { font-size:26px; font-weight:600; line-height:1.1; }
-        .dg-kpi-value.mono { font-family:'DM Mono', ui-monospace, monospace; font-size:22px; }
-        .dg-kpi-meta { font-size:11px; color:#5f5e5a; margin-top:6px; display:flex; align-items:center; gap:6px; }
-        .dg-progress { height:6px; background:#e0dfd8; border-radius:3px; overflow:hidden; }
+        .dg-kpi-value.mono { font-variant-numeric:tabular-nums; font-size:22px; }
+        .dg-kpi-meta { font-size:11px; color:#475569; margin-top:6px; display:flex; align-items:center; gap:6px; }
+        .dg-progress { height:6px; background:#e2e8f0; border-radius:3px; overflow:hidden; }
         .dg-progress > div { height:100%; border-radius:3px; transition:width .3s; }
-        .dg-fill-green { background:${ACCENT}; }
-        .dg-fill-amber { background:#ba7517; }
-        .dg-fill-red   { background:#a32d2d; }
-        .dg-fill-blue  { background:#185fa5; }
-        .dg-fill-gray  { background:#888780; }
+        .dg-fill-green { background:#1e7a46; }
+        .dg-fill-amber { background:#d79b00; }
+        .dg-fill-red   { background:#b42318; }
+        .dg-fill-blue  { background:#1f4e79; }
+        .dg-fill-gray  { background:#94a3b8; }
         .pill { display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:20px; font-size:11px; font-weight:500; }
-        .pill-green { background:#e1f5ee; color:#085041; }
-        .pill-amber { background:#faeeda; color:#633806; }
-        .pill-red   { background:#fcebeb; color:#501313; }
-        .pill-blue  { background:#e6f1fb; color:#0c447c; }
-        .pill-gray  { background:#eeedea; color:#5f5e5a; }
+        .pill-green { background:#e5f3ea; color:#14532d; }
+        .pill-amber { background:#fdf3dc; color:#7a4b00; }
+        .pill-red   { background:#fdecea; color:#8f1d14; }
+        .pill-blue  { background:#eaf1f8; color:#1f4e79; }
+        .pill-gray  { background:#f1f5f9; color:#475569; }
         .dg-grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
         @media (max-width: 900px) { .dg-kpi-grid, .dg-grid-3 { grid-template-columns:1fr; } }
       `}</style>
@@ -192,7 +192,7 @@ export function SecoLayout() {
             </Sheet>
             <div className="seco-bc min-w-0 truncate">
               <span className="hidden sm:inline">Monitoreo demo</span>
-              <span className="hidden sm:inline" style={{ color: "#a09f9a", fontSize: 11 }}>
+              <span className="hidden sm:inline" style={{ color: "#64748b", fontSize: 11 }}>
                 ›
               </span>
               <span className="cur truncate">{t("layout.bc.actual")}</span>

@@ -25,9 +25,9 @@ import { ChipsFiltroEstado } from "@/components/mel-chips-filtro-estado";
 import { formatFechaHora } from "@/lib/fecha";
 
 const ESTADO_VARIANT: Record<string, { label: string; cls: string }> = {
-  aprobado: { label: "Aprobado", cls: "bg-emerald-100 text-emerald-800" },
-  en_revision: { label: "En revisión", cls: "bg-blue-100 text-blue-800" },
-  enviado: { label: "Enviado", cls: "bg-blue-50 text-blue-700" },
+  aprobado: { label: "Aprobado", cls: "bg-marca-claro text-primary" },
+  en_revision: { label: "En revisión", cls: "bg-acompana-claro text-acompana" },
+  enviado: { label: "Enviado", cls: "bg-acompana-claro text-acompana" },
   observado: { label: "Observado", cls: "bg-red-100 text-red-800" },
   borrador: { label: "Borrador", cls: "bg-amber-50 text-amber-800" },
   no_iniciado: { label: "Sin iniciar", cls: "bg-muted text-muted-foreground" },
@@ -44,8 +44,8 @@ const ENVIO_ESTADO = {
   sin_iniciar: { label: "Sin iniciar", cls: "bg-muted text-muted-foreground", orden: 0 },
   en_proceso: { label: "En proceso", cls: "bg-amber-50 text-amber-800", orden: 1 },
   observado: { label: "Observado", cls: "bg-red-100 text-red-800", orden: 2 },
-  enviado: { label: "Enviado", cls: "bg-blue-50 text-blue-700", orden: 3 },
-  aprobado: { label: "Aprobado", cls: "bg-emerald-100 text-emerald-800", orden: 4 },
+  enviado: { label: "Enviado", cls: "bg-acompana-claro text-acompana", orden: 3 },
+  aprobado: { label: "Aprobado", cls: "bg-marca-claro text-primary", orden: 4 },
 } as const;
 type EnvioKey = keyof typeof ENVIO_ESTADO;
 
@@ -277,7 +277,7 @@ export function MelPeriodConsolidated({
             </select>
           )}
           <CoreFiltro value={filtroCore} onChange={setFiltroCore} />
-          <Badge variant="outline" className="bg-blue-50 text-blue-700">{periodo}</Badge>
+          <Badge variant="outline" className="bg-acompana-claro text-acompana">{periodo}</Badge>
         </div>
       </div>
       {conMotor ? (
@@ -318,8 +318,8 @@ export function MelPeriodConsolidated({
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <Card><CardContent className="p-4"><div className="text-xs text-muted-foreground">Entidades</div><div className="text-2xl font-semibold">{totalEnt}</div></CardContent></Card>
-          <Card><CardContent className="p-4"><div className="text-xs text-muted-foreground">Con reporte enviado</div><div className="text-2xl font-semibold text-blue-700">{enviadosOK}</div></CardContent></Card>
-          <Card><CardContent className="p-4"><div className="text-xs text-muted-foreground">Reporte aprobado completo</div><div className="text-2xl font-semibold text-emerald-700">{completos}</div></CardContent></Card>
+          <Card><CardContent className="p-4"><div className="text-xs text-muted-foreground">Con reporte enviado</div><div className="text-2xl font-semibold text-acompana">{enviadosOK}</div></CardContent></Card>
+          <Card><CardContent className="p-4"><div className="text-xs text-muted-foreground">Reporte aprobado completo</div><div className="text-2xl font-semibold text-primary">{completos}</div></CardContent></Card>
           <Card><CardContent className="p-4"><div className="text-xs text-muted-foreground">Avance del programa</div><div className="text-2xl font-semibold">{fmtPct(pctPrograma)}</div><Progress value={pctPrograma ?? 0} className="h-1.5 mt-2" /></CardContent></Card>
         </div>
       )}
@@ -389,7 +389,7 @@ export function MelPeriodConsolidated({
                         </div>
                       </td>
                       {!modoAsesora && (
-                        <td className="py-3 px-2"><Badge variant="outline" className={r.mecanismo === "A" ? "bg-violet-50 text-violet-700" : "bg-blue-50 text-blue-700"}>{r.mecanismo}</Badge></td>
+                        <td className="py-3 px-2"><Badge variant="outline" className={r.mecanismo === "A" ? "bg-marca-claro text-primary" : "bg-acompana-claro text-acompana"}>{r.mecanismo}</Badge></td>
                       )}
                       {conMotor ? (
                         <>

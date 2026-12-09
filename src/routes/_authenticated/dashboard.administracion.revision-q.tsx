@@ -102,7 +102,7 @@ function EntidadMecB({ entidad, simulateDescuadre, esContrapartidaDef }: any) {
             </div>
             <div className="flex items-center gap-2">
               {simulateDescuadre > 0 ? <Badge className="bg-red-100 text-red-800">Descuadre {fmtSoles(simulateDescuadre)}</Badge>
-               : <Badge className="bg-emerald-100 text-emerald-800">Conforme</Badge>}
+               : <Badge className="bg-marca-claro text-primary">Conforme</Badge>}
               <ChevronDown className={`h-4 w-4 transition-transform ${open?"rotate-180":""}`} />
             </div>
           </button>
@@ -116,7 +116,7 @@ function EntidadMecB({ entidad, simulateDescuadre, esContrapartidaDef }: any) {
                 const failCp = esContrapartidaDef && h.id === "9.5";
                 return (
                   <li key={h.id} className="flex items-center gap-2">
-                    {fail || failCp ? <AlertTriangle className="h-4 w-4 text-red-600" /> : <CheckCircle2 className="h-4 w-4 text-emerald-600" />}
+                    {fail || failCp ? <AlertTriangle className="h-4 w-4 text-red-600" /> : <CheckCircle2 className="h-4 w-4 text-primary" />}
                     <span className={fail||failCp?"text-red-700":""}>{h.id} {h.nombre}{fail?` · descuadre ${fmtSoles(simulateDescuadre)}`:""}{failCp?` · déficit ${fmtSoles(3867)}`:""}</span>
                   </li>
                 );
@@ -152,7 +152,7 @@ function EntidadMecA({ entidad, pendiente }: any) {
               <div className="text-xs text-muted-foreground">Mec. A</div>
             </div>
             <div className="flex items-center gap-2">
-              {pendiente ? <Badge className="bg-amber-100 text-amber-800">Contrapartida pendiente de documentación</Badge> : <Badge className="bg-emerald-100 text-emerald-800">Conforme</Badge>}
+              {pendiente ? <Badge className="bg-amber-100 text-amber-800">Contrapartida pendiente de documentación</Badge> : <Badge className="bg-marca-claro text-primary">Conforme</Badge>}
               <ChevronDown className={`h-4 w-4 transition-transform ${open?"rotate-180":""}`} />
             </div>
           </button>
@@ -163,7 +163,7 @@ function EntidadMecA({ entidad, pendiente }: any) {
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-sm">
               {comps.map((c) => (
                 <li key={c.k} className="flex items-center gap-2">
-                  {c.ok ? <CheckCircle2 className="h-4 w-4 text-emerald-600" /> : <AlertTriangle className="h-4 w-4 text-amber-600" />}
+                  {c.ok ? <CheckCircle2 className="h-4 w-4 text-primary" /> : <AlertTriangle className="h-4 w-4 text-amber-600" />}
                   <span className={!c.ok?"text-amber-700":""}>{c.k}</span>
                 </li>
               ))}

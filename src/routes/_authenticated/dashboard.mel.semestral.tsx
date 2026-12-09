@@ -34,7 +34,7 @@ function Page() {
             Reporte semestral técnico (matriz de indicadores) de todas las entidades del programa.
           </p>
         </div>
-        <Badge variant="outline" className="bg-blue-50 text-blue-700">{p}</Badge>
+        <Badge variant="outline" className="bg-acompana-claro text-acompana">{p}</Badge>
       </div>
       <div className="flex items-center gap-2">
         <label className="text-sm text-muted-foreground">Semestre:</label>

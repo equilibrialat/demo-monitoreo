@@ -67,12 +67,12 @@ export function MelMarcoLogicoComparison({ anio }: { anio: string }) {
                 // QW-01: helper único; sin meta → gris, nunca rojo.
                 const cls = (p: number, meta: number) => {
                   const c = meta ? colorAvance(p) : null;
-                  return c === "verde" ? "bg-emerald-100 text-emerald-800" : c === "amarillo" ? "bg-amber-100 text-amber-800" : c === "rojo" ? "bg-red-100 text-red-800" : "bg-muted text-muted-foreground";
+                  return c === "verde" ? "bg-marca-claro text-primary" : c === "amarillo" ? "bg-amber-100 text-amber-800" : c === "rojo" ? "bg-red-100 text-red-800" : "bg-muted text-muted-foreground";
                 };
                 return (
                   <tr key={r.id} className="border-b last:border-0 hover:bg-muted/30">
                     <td className="py-2 px-2"><div className="font-medium">{r.nombre}</div><div className="text-xs text-muted-foreground">{r.region ?? "—"} · {r.cadena ?? "—"}</div></td>
-                    <td className="py-2 px-2"><Badge variant="outline" className={r.mecanismo === "A" ? "bg-violet-50 text-violet-700" : "bg-blue-50 text-blue-700"}>{r.mecanismo}</Badge></td>
+                    <td className="py-2 px-2"><Badge variant="outline" className={r.mecanismo === "A" ? "bg-marca-claro text-primary" : "bg-acompana-claro text-acompana"}>{r.mecanismo}</Badge></td>
                     <td className="py-2 px-2">{r.metaAnual.toLocaleString()}</td>
                     <td className="py-2 px-2">{r.metaMarco.toLocaleString()}</td>
                     <td className="py-2 px-2">{r.ejec.toLocaleString()}</td>
