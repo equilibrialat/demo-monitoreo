@@ -219,51 +219,58 @@ function items(
   };
   switch (perfil) {
     case "entidad_implementadora": {
-      const trimestralChildren: NavChildNode[] = [
-        { title: "Informe trimestral", url: sub("trimestral") },
-        // IMP-01: importador de comprobantes desde Excel, Mec B.
+      // DEMO-36: menú del Socio ordenado por flujo de trabajo. Cada pantalla vive en
+      // un solo lugar: reasignaciones en su propio grupo, los importadores juntos al
+      // final y "Informes" con el mismo nombre que en los demás perfiles.
+      const importar: NavChildNode[] = [
         ...(mecanismo === "B"
-          ? [{ title: "Importar comprobantes", url: sub("importar-comprobantes") }]
+          ? [{ title: "Comprobantes", url: sub("importar-comprobantes") }]
           : []),
-        // IMP-02: importador Mec A, en su propia ruta.
         ...(mecanismo === "A"
-          ? [{ title: "Importar comprobantes", url: sub("importar-comprobantes-mec-a") }]
+          ? [{ title: "Comprobantes", url: sub("importar-comprobantes-mec-a") }]
           : []),
-        // IMP-03: importador de valorizaciones CNM, una sola ruta para A y B.
         ...(mecanismo === "A" || mecanismo === "B"
-          ? [{ title: "Importar contrapartida no monetaria", url: sub("importar-cnm") }]
+          ? [{ title: "Contrapartida no monetaria", url: sub("importar-cnm") }]
           : []),
-        // FE-A5: Remesas y Bancos viven en "Financiero" y los contratos en
-        // "Gestión de contratos" (mismas rutas, cada una en un solo lugar).
+        ...(mecanismo === "B"
+          ? [{ title: "Auxiliar de bancos", url: sub("bancos/importar") }]
+          : []),
       ];
       return [
         { title: "Inicio", url: base, icon: Home },
-        {
-          title: "Planificación",
-          url: sub("planificacion"),
-          icon: ClipboardList,
-          children: [
-            { title: "Planificación", url: sub("planificacion") },
-            // Filas 18 y 37: primero crear; debajo el historial (antes
-            // "Reasignaciones creadas").
-            { title: "Crear reasignación", url: sub("reasignaciones/nueva") },
-            { title: "Historial de reasignaciones", url: sub("reasignaciones/historial") },
-          ],
-        },
+        { title: "Planificación", url: sub("planificacion"), icon: ClipboardList },
         { title: "Avance de ejecución", url: sub("avance"), icon: BarChart3 },
         {
-          title: "Reportes",
-          url: sub("reportes"),
+          title: "Informes",
+          url: sub("mensual"),
           icon: FileBarChart,
           children: [
             { title: "Mensual", url: sub("mensual") },
-            { title: "Trimestral", url: sub("trimestral"), children: trimestralChildren },
+            { title: "Trimestral", url: sub("trimestral") },
             { title: "Semestral", url: sub("semestral") },
             { title: "Anual", url: sub("anual") },
           ],
         },
-        // Filas 159 y 160 (Mec B): "Financiero" se queda con Remesas y Bancos;
-        // los contratos salen a su propio grupo, "Gestión de contratos".
+        {
+          title: "Contratos",
+          url: sub("contratos"),
+          icon: FileSignature,
+          children: [
+            { title: "TDR", url: sub("tdr") },
+            { title: "Contratos", url: sub("contratos"), alsoActive: [sub("contratos-nuevo")] },
+            { title: "Registrar contrato", url: sub("contratos-nuevo") },
+            { title: "Tablero de productos", url: sub("kanban") },
+          ],
+        },
+        {
+          title: "Reasignaciones",
+          url: sub("reasignaciones/historial"),
+          icon: ArrowLeftRight,
+          children: [
+            { title: "Crear reasignación", url: sub("reasignaciones/nueva") },
+            { title: "Historial", url: sub("reasignaciones/historial") },
+          ],
+        },
         ...(mecanismo === "B"
           ? [
               {
@@ -271,70 +278,18 @@ function items(
                 url: sub("remesas"),
                 icon: Banknote,
                 children: [
-                  {
-                    title: "Remesas",
-                    url: sub("remesas"),
-                    children: [
-                      { title: "Remesas", url: sub("remesas") },
-                      { title: "Estado de desembolsos", url: sub("saldo-remesas") },
-                    ],
-                  },
-                  {
-                    title: "Bancos",
-                    url: sub("bancos/auxiliar"),
-                    children: [
-                      { title: "Auxiliar de Bancos", url: sub("bancos/auxiliar") },
-                      { title: "Conciliación Bancaria", url: sub("bancos/conciliacion") },
-                      // IMP-04: importador del auxiliar de bancos desde Excel.
-                      { title: "Importar auxiliar de bancos", url: sub("bancos/importar") },
-                    ],
-                  },
-                ],
-              },
-              {
-                title: "Gestión de contratos",
-                url: sub("tdr"),
-                icon: FileSignature,
-                // Orden del cliente (filas 159 y 160).
-                children: [
-                  { title: "TDR", url: sub("tdr") },
-                  { title: "Registrar contratos", url: sub("contratos-nuevo") },
-                  // "Contratos" se enciende también en el alta de contrato, que
-                  // el router dejó como ruta hermana ("contratos-nuevo").
-                  { title: "Contratos", url: sub("contratos"), alsoActive: [sub("contratos-nuevo")] },
-                  { title: "Tablero de productos", url: sub("kanban") },
+                  { title: "Remesas", url: sub("remesas") },
+                  { title: "Estado de desembolsos", url: sub("saldo-remesas") },
+                  { title: "Auxiliar de bancos", url: sub("bancos/auxiliar") },
+                  { title: "Conciliación bancaria", url: sub("bancos/conciliacion") },
                 ],
               },
             ]
-          : [
-              // Fila 157 (Mec A): el antiguo "Financiero" (que en Mec A solo
-              // tenía contratos) pasa a "Gestión de contratos", con las entradas
-              // directas. TDR se mantiene al final mientras la fila 158 sigue
-              // en consulta, para no cortar el acceso a los TDR en curso.
-              {
-                title: "Gestión de contratos",
-                url: sub("contratos"),
-                icon: FileSignature,
-                children: [
-                  { title: "Contratos", url: sub("contratos"), alsoActive: [sub("contratos-nuevo")] },
-                  { title: "Registrar contratos", url: sub("contratos-nuevo") },
-                  ...(mecanismo === "A"
-                    ? [
-                        { title: "Tablero de productos", url: sub("kanban") },
-                        { title: "TDR", url: sub("tdr") },
-                      ]
-                    : []),
-                ],
-              },
-            ]),
-        {
-          title: "Indicadores de Programa",
-          url: sub("indicadores-programa"),
-          icon: Target,
-          children: [{ title: "Anual", url: sub("indicadores-programa/anual") }],
-        },
-        // REC-24: el "Tablero de Indicadores" es una vista del equipo interno
-        // (monitoreo/MEL y demás roles). La entidad implementadora NO lo ve.
+          : []),
+        { title: "Indicadores de programa", url: sub("indicadores-programa/anual"), icon: Target },
+        ...(importar.length
+          ? [{ title: "Importar datos", url: importar[0].url, icon: Upload, children: importar }]
+          : []),
         { title: "Alertas", url: sub("alertas"), icon: AlertTriangle },
       ];
     }
@@ -470,15 +425,25 @@ function items(
       // DEMO: Monitoreo absorbe lo que hacían CORE, cadenas, asesora, gestor y
       // dirección: valida los informes, visa los TDR y da la no objeción de las
       // reasignaciones (un solo peldaño en cada cadena).
+      // DEMO-36: sin "Planificaciones" (se ve por entidad en "Ver como entidad") ni
+      // las herramientas técnicas de indicadores (cargar trama, externos, conectores).
       return [
         { title: "Inicio", url: base, icon: Home },
-        { title: "Planificaciones", url: sub("planificaciones"), icon: ClipboardList },
-        { title: "Avance de ejecución", url: sub("avance"), icon: BarChart3 },
         { title: "Informes", url: sub("informes"), icon: FileBarChart },
         { title: "Aprobación de TDR", url: sub("tdr"), icon: FileSignature },
         { title: "Reasignaciones", url: "/dashboard/aprobacion/reasignaciones", icon: ArrowLeftRight },
+        { title: "Avance de ejecución", url: sub("avance"), icon: BarChart3 },
         { title: "Tablero de productos", url: sub("kanban"), icon: KanbanSquare },
-        indicadoresGroup,
+        {
+          title: "Indicadores",
+          url: "/dashboard/indicadores",
+          icon: Gauge,
+          children: [
+            { title: "Tablero de indicadores", url: "/dashboard/indicadores" },
+            { title: "Revisión de contribuciones", url: sub("indicadores-programa/revision") },
+            { title: "Indicadores de programa", url: sub("indicadores-programa/anual") },
+          ],
+        },
         {
           title: "Donante",
           url: sub("semaforo-donante"),
@@ -493,51 +458,17 @@ function items(
         { title: "Alertas", url: sub("alertas"), icon: AlertTriangle },
       ];
     case "responsable_administracion":
-      // REC-23: sidebar reordenado por flujo de trabajo y agrupado en submenús.
-      // No se pierde ningún acceso: los ítems que antes iban planos ahora viven
-      // dentro de grupos colapsables (mismas rutas).
+      // DEMO-36: "Informes" es la única entrada a la validación del trimestral
+      // financiero (la bandeja "Validación trimestral" repetía lo mismo).
+      // Reasignaciones queda directo, como en Monitoreo.
       return [
         { title: "Inicio", url: base, icon: Home },
-        // REC-06b-B: "Entidades" es el único acceso a bancos. Conciliación y
-        // Auxiliar de bancos reusaban el mismo lector (AdministracionEntidadesLista)
-        // y ya viven como PESTAÑAS dentro de la entidad (Conciliación / Bancos), así
-        // que desde este ítem se llega a todo. Se retiran del sidebar los ítems
-        // top-level duplicados "Conciliación bancaria" y "Auxiliar de bancos" (no se
-        // pierde acceso; el código de sus rutas queda intacto — limpieza real REC-17).
         { title: "Entidades", url: sub("entidades"), icon: Building2 },
-        // INFORMES-1B-06: entrada nueva "Informes" (pantalla 1B compartida). El
-        // menú anterior de reportes se queda hasta que se avise a los usuarios.
         { title: "Informes", url: INFORMES_URL, icon: FileBarChart },
-        {
-          // REC-03 · Hito 2 — Administración es el peldaño final de la ruta FINANCIERA
-          // del trimestral (independiente de la técnica).
-          // REC-06b-B: se retira "Revisión Q actual" (maqueta con datos inventados;
-          // su ruta queda gateada) y queda el acceso directo a la bandeja real.
-          title: "Validación trimestral",
-          url: sub("trimestral"),
-          icon: ShieldCheck,
-        },
-        {
-          title: "Financiero",
-          url: sub("desembolsos"),
-          icon: Banknote,
-          children: [
-            { title: "Desembolsos", url: sub("desembolsos") },
-            // REC-10: "Compromisos vs Gastos" y "Contrapartidas" eran maquetas no
-            // funcionales (datos simulados). Se retiran del menú y sus rutas quedan
-            // gateadas. Se ocultan en FE, no se borra el código (limpieza real = REC-17).
-            { title: "Reasignaciones", url: "/dashboard/aprobacion/reasignaciones" },
-          ],
-        },
-        // REC-09b — la vista vieja "Contrataciones" (sub("contrataciones")) se
-        // oculta del menú; queda solo "Contratos vigentes". Ruta/datos intactos,
-        // solo se retira el ítem de navegación (ocultar en FE, no borrar).
-        // REC-09 — tablero read-only multi-entidad de contratos vigentes (Administración).
+        { title: "Desembolsos", url: sub("desembolsos"), icon: Banknote },
+        { title: "Reasignaciones", url: "/dashboard/aprobacion/reasignaciones", icon: ArrowLeftRight },
         { title: "Contratos vigentes", url: sub("contratos-vigentes"), icon: FileSignature },
-        // TABLERO-F-02: tablero de productos (opción F), todo el Programa, en lectura.
         { title: "Tablero de productos", url: sub("kanban"), icon: KanbanSquare },
-        repositorioEntregables,
-        tableroIndicadores,
         { title: "Alertas", url: sub("alertas"), icon: AlertTriangle },
         { title: "Historial financiero", url: sub("historial"), icon: ScrollText },
       ];

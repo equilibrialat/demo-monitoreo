@@ -67,8 +67,14 @@ function pasosEntidad(entidadId: string | null): Paso[] {
         {
           titulo: "Reporte mensual",
           texto:
-            "Julio a setiembre están aprobados; octubre está enviado y espera la validación de Monitoreo.",
+            "Julio a diciembre están aprobados por Monitoreo. Con los tres meses del 4.º trimestre aprobados, ya puedes preparar el informe trimestral.",
           ruta: "/dashboard/entidad/mensual",
+        },
+        {
+          titulo: "Informe trimestral con IA",
+          texto:
+            "Elige el 4.º trimestre y pulsa \"Propuesta de redacción IA\": la IA lee tus reportes mensuales y propone el texto de cada producto, con sus fuentes. Luego responde sus preguntas e incorpóralas; al terminar todos los productos, arma el resumen ejecutivo. En el 3.er trimestre ves un informe ya trabajado con IA.",
+          ruta: "/dashboard/entidad/trimestral",
         },
         tablero,
         {
@@ -142,7 +148,7 @@ const PASOS: Record<Exclude<PerfilUsuario, "entidad_implementadora">, Paso[]> = 
     {
       titulo: "Validar informes",
       texto:
-        "Aquí validas los informes técnicos: mensual, trimestral, semestral y anual. El mensual de octubre y el trimestral del 3.er trimestre del Instituto esperan tu validación.",
+        "Aquí validas los informes técnicos: mensual, trimestral, semestral y anual. El trimestral del 3.er trimestre del Instituto espera tu validación; ábrelo para ver el texto que propuso la IA, con sus fuentes.",
       ruta: "/dashboard/mel/informes",
     },
     {
@@ -175,10 +181,10 @@ const PASOS: Record<Exclude<PerfilUsuario, "entidad_implementadora">, Paso[]> = 
   ],
   responsable_administracion: [
     {
-      titulo: "Validación trimestral",
+      titulo: "Informes",
       texto:
-        "El financiero del 3.er trimestre de la Cooperativa y el de la Agencia esperan tu revisión.",
-      ruta: "/dashboard/administracion/trimestral",
+        "Aquí validas el trimestral financiero. El del 3.er trimestre de la Cooperativa y el de la Agencia esperan tu revisión.",
+      ruta: "/dashboard/informes",
     },
     {
       titulo: "Desembolsos",

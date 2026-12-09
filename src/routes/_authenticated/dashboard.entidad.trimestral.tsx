@@ -47,6 +47,9 @@ import {
   type BloqueWord, type InformeTrimestralTecnico, type ResultadoInforme,
 } from "@/lib/trimestral-tecnico-word";
 import { demoDocxBlob } from "@/lib/demo-renombrar";
+import { simularTrimestralIA } from "@/lib/demo-ia-trimestral";
+
+const DEMO_IA_SIMULADA = true;
 
 // Bloque "Financiero por producto" del trimestral técnico: oculto a pedido de Luva (9-nov).
 const MOSTRAR_FINANCIERO_POR_PRODUCTO = false;
@@ -307,6 +310,9 @@ class TrimestralIAError extends Error {
 /** Llama a la función trimestral-ia y devuelve su JSON; los errores llegan como
  *  {error: "..."} y se muestran tal cual. */
 async function invocarTrimestralIA<T>(body: Record<string, unknown>): Promise<T> {
+  // DEMO-38: la capa de IA está apagada en la demo; la simulación hace los mismos
+  // pasos en el navegador con los reportes mensuales ficticios (lib/demo-ia-trimestral).
+  if (DEMO_IA_SIMULADA) return (await simularTrimestralIA(body)) as T;
   const { data, error } = await supabase.functions.invoke("trimestral-ia", { body });
   if (error) {
     let msg = error.message;
