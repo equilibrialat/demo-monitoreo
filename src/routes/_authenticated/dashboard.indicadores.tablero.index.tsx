@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { parseMeta, META_POR_DEFINIR } from "@/components/indicadores-programa/use-avance-programa";
+import { useValorPrograma, valorMostrado } from "@/components/indicadores-programa/use-valor-programa";
 import { avanceAgregado, fmtValorIndicador, type ContribPublicaRow } from "@/lib/indicadores-dashboards";
 import { colorAvance, type ColorAvance } from "@/lib/semaforo";
 
@@ -72,6 +73,7 @@ function Page() {
   });
 
   const valores = useMemo(() => avanceAgregado(contribs), [contribs]);
+  const { data: consolidados } = useValorPrograma();
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 p-2 sm:p-4">
@@ -79,8 +81,8 @@ function Page() {
         <div>
           <h1 className="text-2xl font-semibold">Tablero de Control</h1>
           <p className="text-sm text-muted-foreground">
-            Valor: suma del último período aprobado por entidad (contribuciones aprobadas). %:
-            valor ÷ meta numérica.
+            Valor: el valor del programa que cerró Monitoreo en el paso 3 (Consolidar). Si un indicador aún no está
+            consolidado, se muestra la suma del último período con no objeción y se marca "sin consolidar". %: valor ÷ meta.
           </p>
         </div>
         <Button asChild variant="outline" size="sm">
@@ -100,7 +102,7 @@ function Page() {
             </CardHeader>
             <CardContent className="grid gap-3 pt-0 sm:grid-cols-2 lg:grid-cols-3">
               {rows.map((c) => {
-                const valor = valores.get(c.codigo) ?? null;
+                const { valor, consolidado } = valorMostrado(c.codigo, consolidados, valores);
                 const metaNum = parseMeta(c.meta_numerica);
                 const pct = valor != null && metaNum != null ? (valor / metaNum) * 100 : null;
                 const color = colorAvance(pct);
@@ -124,6 +126,9 @@ function Page() {
                       </div>
                       <div className="flex flex-wrap items-center gap-1.5 text-xs">
                         <span className="font-medium">{valor != null ? fmtValorIndicador(valor, c.unidad_medida) : "—"}</span>
+                        {valor != null && !consolidado && (
+                          <span className="rounded-full bg-amber-100 px-1.5 text-[10px] text-amber-900">sin consolidar</span>
+                        )}
                         {metaNum != null && (
                           <span className="text-muted-foreground">/ {fmtValorIndicador(metaNum, c.unidad_medida)}</span>
                         )}

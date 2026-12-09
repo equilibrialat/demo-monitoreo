@@ -52,6 +52,7 @@ import { ArrowLeft, Download, GraduationCap, Users, Award } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { parseMeta } from "@/components/indicadores-programa/use-avance-programa";
 import { rangoEtario, ORDEN_ETARIO, avanceAgregado, type ContribPublicaRow } from "@/lib/indicadores-dashboards";
+import { useValorPrograma, valorMostrado } from "@/components/indicadores-programa/use-valor-programa";
 import { MapaPeru } from "@/components/mapa-peru";
 import { demoWb } from "@/lib/demo-renombrar";
 
@@ -265,11 +266,12 @@ function Page() {
 
   // Indicadores relacionados: valor vigente vs meta
   const valores = useMemo(() => avanceAgregado(contribs), [contribs]);
+  const { data: consolidados } = useValorPrograma();
   const relacionados = useMemo(
     () =>
       COD_LIST.map((c) => {
         const cat = catalogo.find((x) => x.codigo === c);
-        const val = valores.get(c) ?? null;
+        const val = valorMostrado(c, consolidados, valores).valor;
         const meta = parseMeta(cat?.meta_numerica);
         return {
           codigo: c,
@@ -279,7 +281,7 @@ function Page() {
           pct: val != null && meta != null && meta > 0 ? (val / meta) * 100 : null,
         };
       }),
-    [catalogo, valores],
+    [catalogo, valores, consolidados],
   );
 
   const totalOrg = useMemo(() => new Set(detP3.map((d) => d.entidad_id)).size, [detP3]);
@@ -451,7 +453,7 @@ function Page() {
                     <tr className="border-b">
                       <th className="p-2">Código</th>
                       <th className="p-2 min-w-[280px]">Indicador</th>
-                      <th className="p-2 text-right">Valor vigente</th>
+                      <th className="p-2 text-right">Valor del programa</th>
                       <th className="p-2 text-right">Meta</th>
                       <th className="p-2 text-right">% avance</th>
                     </tr>
