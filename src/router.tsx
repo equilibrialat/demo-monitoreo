@@ -25,8 +25,10 @@ export const getRouter = () => {
     }),
     defaultOptions: {
       queries: {
-        staleTime: 30_000,
-        gcTime: 5 * 60_000,
+        // Demo con datos que casi no cambian: volver a una pantalla ya vista
+        // no repite sus consultas por 2 min (las mutaciones invalidan igual).
+        staleTime: 2 * 60_000,
+        gcTime: 15 * 60_000,
         refetchOnWindowFocus: false,
         refetchOnReconnect: false,
         retry: 1,

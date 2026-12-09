@@ -415,7 +415,11 @@ function useIngreso() {
   const entrar = async (perfil: PerfilIngreso) => {
     setEntrando(perfil);
     try {
-      await supabase.auth.signOut();
+      // Cierre local con tope: la sesión anterior no debe trabar el ingreso.
+      await Promise.race([
+        supabase.auth.signOut({ scope: "local" }).catch(() => undefined),
+        new Promise((r) => setTimeout(r, 2_000)),
+      ]);
       const tokens = await ingresoDemo({ data: { perfil } });
       const { error } = await supabase.auth.setSession(tokens);
       if (error) throw error;

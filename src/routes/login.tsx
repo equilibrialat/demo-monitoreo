@@ -27,7 +27,11 @@ function LoginPage() {
     e.preventDefault();
     setSubmitting(true);
     try {
-      await supabase.auth.signOut();
+      // Cierre local con tope: la sesión anterior no debe trabar el ingreso.
+      await Promise.race([
+        supabase.auth.signOut({ scope: "local" }).catch(() => undefined),
+        new Promise((r) => setTimeout(r, 2_000)),
+      ]);
       
       const { data, error: signInError } = await supabase.auth.signInWithPassword({
         email,
