@@ -225,7 +225,7 @@ const PASOS: Record<Exclude<PerfilUsuario, "entidad_implementadora">, Paso[]> = 
     {
       titulo: "Vista del Donante",
       texto:
-        "Empieza por \"Cómo leer esta vista\". Después sigue el hilo: a qué contribuye cada entidad, cómo van las metas, cómo va tu aporte, los riesgos y un logro. Al final está el detalle por entidad. Todo es de solo lectura.",
+        "Arriba, cómo va tu aporte. Después elige una entidad y sigue su camino hasta el objetivo, revisa las metas y los riesgos. Al final están las fichas por entidad. Todo es de solo lectura.",
       ruta: "/dashboard/donante",
     },
   ],
