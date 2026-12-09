@@ -21,6 +21,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { ExportButton } from "@/components/export-button";
 import { todayStamp } from "@/lib/export";
 import { IndicadoresProgramaKpiCard } from "@/components/indicadores-programa/kpi-card";
+import { InicioPrograma } from "@/components/inicio-programa";
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/")({
   component: Page,
@@ -188,13 +189,7 @@ function Page() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <KPI icon={<Building2 className="h-4 w-4" />} label="Entidades activas" value={rows.length} sub={`${mecA.length} Mec. A · ${mecB.length} Mec. B`} />
-        {/* ZOOM-54: rótulos con definición (hint) — brecha y meta acumulada aclaradas. */}
-        <KPI icon={<Activity className="h-4 w-4" />} label="Avance técnico/físico promedio" value={avgTec !== null ? fmtPct(avgTec) : "Sin avance aún"} sub="Ejecutado acumulado vs. meta total" leyenda={<LeyendaAvanceFisico filas={entidades.map((e) => fisico?.get(e.id))} totalEntidades={rows.length} corte="a hoy" />} color={SEMAFORO_TEXT[semaforoDesdePct(avgTec, { hayAvance: avgTec !== null })]} />
-        <KPI icon={<Wallet className="h-4 w-4" />} label="Avance financiero" value={avgFin !== null ? fmtPct(avgFin) : "Sin avance aún"} sub={avgTec !== null && avgFin !== null ? `Brecha: ${Math.abs(avgTec - avgFin)}pp` : "Brecha: —"} leyenda={<p className="text-xs leading-relaxed text-muted-foreground"><span className="font-medium text-foreground">Cómo se calcula:</span> promedio simple de {rows.filter((r) => r.pctFin !== null).length} de {rows.length} entidades del % ejecutado ÷ presupuesto vigente (todas las fuentes, acumulado a hoy). Brecha: diferencia en puntos porcentuales entre el avance técnico/físico y el financiero; si es grande, se gasta a un ritmo distinto del que se avanza.</p>} color={SEMAFORO_TEXT[semaforoDesdePct(avgFin, { hayAvance: avgFin !== null })]} />
-        <KPI icon={<AlertTriangle className="h-4 w-4" />} label="Mensual sin enviar" value={pendMonthly} sub={`Mensual ${etiquetaMes(m)}`} color="text-red-600" />
-      </div>
+      <InicioPrograma perfil="monitoreo" />
 
       <Card>
         <CardHeader className="pb-2">
@@ -275,108 +270,6 @@ function Page() {
           </div>
         </CardContent>
       </Card>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <Card>
-          <CardHeader className="pb-2"><CardTitle className="text-sm">Resumen Mec. A</CardTitle></CardHeader>
-          <CardContent className="space-y-1 text-sm">
-            <Row k="Iniciativas activas" v={`${mecA.length}`} />
-            {/* ZOOM-53: avance técnico y financiero por mecanismo, con drill al detalle. */}
-            <Row k="Avance técnico/físico" v={avgTecA !== null ? fmtPct(avgTecA) : "Sin avance aún"} sub="acumulado" color={SEMAFORO_TEXT[semaforoDesdePct(avgTecA, { hayAvance: avgTecA !== null })]} />
-            <Row k="Avance financiero" v={avgFinA !== null ? fmtPct(avgFinA) : "Sin avance aún"} color={SEMAFORO_TEXT[semaforoDesdePct(avgFinA, { hayAvance: avgFinA !== null })]} />
-            <Row k="Trimestral técnico aprobado" v={`${aprobA} / ${mecA.length}`} sub={etiquetaTrim(q)} color="text-emerald-700" />
-            <Row k="En alerta" v={`${mecA.filter((e) => e.semFin === "rojo").length}`} color="text-red-600" />
-            <div className="pt-1">
-              <Link to="/dashboard/mel/avance" search={{ mec: "A" }} className="text-xs text-primary hover:underline inline-flex items-center gap-1">
-                Ver detalle de iniciativas <ArrowRight className="h-3 w-3" />
-              </Link>
-            </div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2"><CardTitle className="text-sm">Resumen Mec. B</CardTitle></CardHeader>
-          <CardContent className="space-y-1 text-sm">
-            <Row k="Proyectos activos" v={`${mecB.length}`} />
-            {/* ZOOM-53: avance técnico y financiero por mecanismo, con drill al detalle. */}
-            <Row k="Avance técnico/físico" v={avgTecB !== null ? fmtPct(avgTecB) : "Sin avance aún"} sub="acumulado" color={SEMAFORO_TEXT[semaforoDesdePct(avgTecB, { hayAvance: avgTecB !== null })]} />
-            <Row k="Avance financiero" v={avgFinB !== null ? fmtPct(avgFinB) : "Sin avance aún"} color={SEMAFORO_TEXT[semaforoDesdePct(avgFinB, { hayAvance: avgFinB !== null })]} />
-            <Row k="Trimestral técnico aprobado" v={`${aprobB} / ${mecB.length}`} sub={etiquetaTrim(q)} color="text-emerald-700" />
-            <Row k="En alerta" v={`${mecB.filter((e) => e.semFin === "rojo").length}`} color="text-red-600" />
-            <div className="pt-1">
-              <Link to="/dashboard/mel/avance" search={{ mec: "B" }} className="text-xs text-primary hover:underline inline-flex items-center gap-1">
-                Ver detalle de iniciativas <ArrowRight className="h-3 w-3" />
-              </Link>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-sm">Semáforo consolidado · todas las entidades</CardTitle>
-          {/* ZOOM-54: qué significa "consolidado" en este panel. */}
-          <p className="text-xs text-muted-foreground">Consolidado = las entidades de ambos mecanismos en una sola tabla, con su avance técnico/físico y financiero acumulados y su reporte del trimestre {etiquetaTrim(q)}. {NOTA_ACUMULADO_FISICO}</p>
-        </CardHeader>
-        <CardContent>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="sticky top-0 bg-background z-10">
-                <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
-                  <th className="py-2 px-2">Entidad</th>
-                  <th className="py-2 px-2">Mec.</th>
-                  <th className="py-2 px-2">Región</th>
-                  <th className="py-2 px-2">Avance técnico/físico acumulado</th>
-                  <th className="py-2 px-2">Avance financiero</th>
-                  <th className="py-2 px-2">Trimestral técnico</th>
-                  <th className="py-2 px-2">Trimestral financiero</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((r) => (
-                  <tr key={r.id} className="border-b last:border-0 hover:bg-muted/30">
-                    <td className="py-3 px-2">
-                      <div className="font-medium">{r.nombre}</div>
-                      <div className="text-xs text-muted-foreground">{r.cadena_valor ?? "—"}</div>
-                    </td>
-                    <td className="py-3 px-2"><Badge variant="outline" className={r.mecanismo === "A" ? "bg-violet-50 text-violet-700" : "bg-blue-50 text-blue-700"}>{r.mecanismo}</Badge></td>
-                    <td className="py-3 px-2 text-xs">{r.region ?? "—"}</td>
-                    <td className="py-3 px-2 w-40"><div className={`text-xs ${SEMAFORO_TEXT[r.semTec]}`}>{r.pctTec !== null ? fmtPct(r.pctTec) : SEMAFORO_LABEL[r.semTec]}</div><Progress value={r.pctTec ?? 0} className="h-1.5" /></td>
-                    <td className="py-3 px-2 w-40"><div className={`text-xs ${SEMAFORO_TEXT[r.semFin]}`}>{r.pctFin !== null ? fmtPct(r.pctFin) : SEMAFORO_LABEL[r.semFin]}</div><Progress value={r.pctFin ?? 0} className="h-1.5" /></td>
-                    <td className="py-3 px-2"><EstadoReporteBadge estado={r.estTec} /></td>
-                    <td className="py-3 px-2"><EstadoReporteBadge estado={r.estFin} /></td>
-                  </tr>
-                ))}
-                {rows.length === 0 && <tr><td colSpan={7} className="py-8 text-center text-muted-foreground">Sin entidades registradas.</td></tr>}
-              </tbody>
-            </table>
-          </div>
-        </CardContent>
-      </Card>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <Card>
-          <CardHeader className="pb-2"><CardTitle className="text-sm flex items-center gap-2"><Calendar className="h-4 w-4" /> Reportes próximos</CardTitle></CardHeader>
-          <CardContent className="space-y-2 text-sm">
-            <Row k={`Mensual ${etiquetaMes(m)}`} v="15 del mes" />
-            <Row k={`Trimestral ${etiquetaTrim(q)}`} v="Mes siguiente al cierre" />
-            <Row k="Semestral" v="30 días tras semestre" />
-            <Row k="Anual" v="Marzo del año siguiente" />
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2"><CardTitle className="text-sm flex items-center gap-2 text-red-600"><AlertTriangle className="h-4 w-4" /> Alertas críticas</CardTitle></CardHeader>
-          <CardContent className="space-y-2 text-sm">
-            {alertEnts.length === 0 && <p className="text-muted-foreground text-xs">Sin entidades en alerta.</p>}
-            {alertEnts.slice(0, 6).map((e) => (
-              <div key={e.id} className="flex justify-between text-xs">
-                <span className="font-medium">{e.nombre}</span>
-                <span className="text-red-600">Tec {fmtPct(e.pctTec)} · Fin {fmtPct(e.pctFin)}</span>
-              </div>
-            ))}
-            {pendMonthly > 0 && <div className="text-xs text-amber-700 pt-2 border-t">⚠ {pendMonthly} entidades sin reporte mensual {etiquetaMes(m)} enviado</div>}
-          </CardContent>
-        </Card>
-      </div>
 
       {/* ZOOM-55: indicadores del programa al final del panel, no en el inicio. */}
       <IndicadoresProgramaKpiCard
