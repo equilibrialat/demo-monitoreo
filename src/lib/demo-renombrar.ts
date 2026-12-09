@@ -55,6 +55,9 @@ const REGLAS: [RegExp, string][] = [
   [r(`${B}CORE${E}`), "Monitoreo"],
   [r(`${B}MEL${E}`), "Monitoreo"],
   [r(`${B}Entidades Implementadoras${E}`), "Socios implementadores"],
+  [r(`${B}entidades implementadoras${E}`), "socios implementadores"],
+  [r(`${B}la entidad implementadora${E}`), "el socio implementador"],
+  [r(`${B}entidad implementadora${E}`), "socio implementador"],
   [r(`${B}Entidad Implementadora${E}`), "Socio implementador"],
   [r(`${B}Entidad implementadora${E}`), "Socio implementador"],
   // Donante
@@ -63,7 +66,11 @@ const REGLAS: [RegExp, string][] = [
   [r(`${B}CHF${E}`), "USD"],
 ];
 
-const PRUEBA = new RegExp(REGLAS.map(([re]) => `(?:${re.source})`).join("|"), "i");
+// La prueba usa las mismas mayúsculas que las reglas: si la prueba encontrara algo
+// que ninguna regla cambia, el observador volvería a tocar el mismo nodo sin fin
+// (eso congelaba la pantalla Informes con "entidad implementadora" en minúscula).
+const PRUEBAS = REGLAS.map(([re]) => new RegExp(re.source, re.flags.replace("g", "")));
+const PRUEBA = { test: (t: string) => PRUEBAS.some((re) => re.test(t)) };
 const ATRIBUTOS = ["title", "placeholder", "aria-label", "alt"];
 const NO_TOCAR = new Set(["SCRIPT", "STYLE", "TEXTAREA", "INPUT", "CODE", "PRE"]);
 
@@ -77,6 +84,15 @@ export function renombrarTexto(t: string): string {
   let out = t;
   for (const [re, nuevo] of REGLAS) out = out.replace(re, nuevo);
   return out;
+}
+
+/** Cambia un atributo solo si el texto nuevo es distinto: escribir el mismo valor
+ * dispara otra mutación y el observador entraría en un ciclo infinito. */
+function renombrarAtributo(el: Element, a: string) {
+  const v = el.getAttribute(a);
+  if (!v || !tieneRastro(v)) return;
+  const n = renombrarTexto(v);
+  if (n !== v) el.setAttribute(a, n);
 }
 
 function procesarNodo(nodo: Node) {
@@ -93,10 +109,7 @@ function procesarNodo(nodo: Node) {
   if (nodo.nodeType !== Node.ELEMENT_NODE) return;
   const el = nodo as Element;
   if (NO_TOCAR.has(el.tagName) && el.tagName !== "INPUT") return;
-  for (const a of ATRIBUTOS) {
-    const v = el.getAttribute(a);
-    if (v && tieneRastro(v)) el.setAttribute(a, renombrarTexto(v));
-  }
+  for (const a of ATRIBUTOS) renombrarAtributo(el, a);
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
   let t = walker.nextNode();
   while (t) {
@@ -104,10 +117,7 @@ function procesarNodo(nodo: Node) {
     t = walker.nextNode();
   }
   el.querySelectorAll(ATRIBUTOS.map((a) => `[${a}]`).join(",")).forEach((x) => {
-    for (const a of ATRIBUTOS) {
-      const v = x.getAttribute(a);
-      if (v && tieneRastro(v)) x.setAttribute(a, renombrarTexto(v));
-    }
+    for (const a of ATRIBUTOS) renombrarAtributo(x, a);
   });
 }
 
