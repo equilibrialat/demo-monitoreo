@@ -62,6 +62,20 @@ async function loadUsuario(userId: string): Promise<UsuarioRow | null> {
   return data as UsuarioRow | null;
 }
 
+/** Borra el token de Supabase guardado en el navegador (sb-<ref>-auth-token). */
+function limpiarSesionGuardada() {
+  if (typeof window === "undefined") return;
+  try {
+    const ls = window.localStorage;
+    for (let i = ls.length - 1; i >= 0; i--) {
+      const k = ls.key(i);
+      if (k && k.startsWith("sb-") && k.includes("-auth-token")) ls.removeItem(k);
+    }
+  } catch {
+    /* almacenamiento bloqueado: no hay nada que borrar */
+  }
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [usuario, setUsuario] = useState<UsuarioRow | null>(null);
@@ -146,9 +160,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (error) throw error;
   };
 
+  // Cerrar sesión nunca debe quedarse colgado. Antes esperaba a la red
+  // (signOut global) y al candado interno de Supabase, que se demora si hay
+  // consultas o un refresco de token en curso; si fallaba, no se navegaba.
+  // Ahora: cierre local con tope de 3 s, se borra la sesión guardada pase lo
+  // que pase y se recarga la portada (limpia también la caché de consultas).
   const signOut = async () => {
-    await purgeAllDrafts();
-    await supabase.auth.signOut();
+    try {
+      await withTimeout(purgeAllDrafts(), 1_500, "limpiar borradores");
+    } catch {
+      /* seguir */
+    }
+    try {
+      await withTimeout(supabase.auth.signOut({ scope: "local" }), 3_000, "cerrar sesión");
+    } catch (e) {
+      console.warn("[auth] signOut:", e);
+    }
+    limpiarSesionGuardada();
+    setSession(null);
+    setUsuario(null);
+    setProfileStatus("missing");
+    if (typeof window !== "undefined") window.location.replace("/");
   };
 
   return (
