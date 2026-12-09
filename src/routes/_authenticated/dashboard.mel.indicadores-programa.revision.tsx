@@ -26,7 +26,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Check, Undo2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatFechaNumerica } from "@/lib/fecha";
-import { CicloIndicadores } from "@/components/indicadores-programa/ciclo-indicadores";
+import { CicloIndicadores, PuertasRecoger } from "@/components/indicadores-programa/ciclo-indicadores";
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/indicadores-programa/revision")({
   component: Page,
@@ -126,6 +126,26 @@ function Revision({ userId }: { userId: string }) {
     },
   });
 
+  // DEMO-54: cuántas filas de trama respaldan cada contribución (origen del número).
+  const { data: filasTrama = new Map<string, number>() } = useQuery({
+    queryKey: ["revision-filas-trama"],
+    queryFn: async () => {
+      const m = new Map<string, number>();
+      // Se pagina de a 1000 (tope de filas por consulta).
+      for (let desde = 0; ; desde += 1000) {
+        const { data, error } = await (supabase as any)
+          .from("contribucion_indicador_detalle")
+          .select("contribucion_id")
+          .range(desde, desde + 999);
+        if (error) throw error;
+        for (const r of (data ?? []) as { contribucion_id: string }[]) m.set(r.contribucion_id, (m.get(r.contribucion_id) ?? 0) + 1);
+        if (!data || data.length < 1000) break;
+      }
+      return m;
+    },
+    staleTime: 60_000,
+  });
+
   const { data: catalogo = [] } = useQuery({
     queryKey: ["mel-revision-cat"],
     queryFn: async () => {
@@ -190,11 +210,15 @@ function Revision({ userId }: { userId: string }) {
   return (
     <div className="mx-auto max-w-5xl space-y-4 p-2 sm:p-4">
       <CicloIndicadores paso="recoger" />
+      <PuertasRecoger activa="reportes" />
       <header className="space-y-1">
-        <h1 className="text-2xl font-semibold">Contribuciones de las entidades</h1>
+        <h1 className="text-2xl font-semibold">Recoger · lo que aportan las entidades</h1>
         <p className="max-w-3xl text-sm text-muted-foreground">
-          Cada entidad reporta cuánto aportó a un indicador en el periodo, con su sustento. Da la no objeción si el
-          sustento alcanza o devuélvela con una observación. Solo lo que tiene no objeción se suma al valor del programa.
+          Cada entidad envía cuánto aportó a un indicador en el período, con su sustento. Da la no objeción si el
+          sustento alcanza o devuélvela con una observación escrita. Solo lo que tiene no objeción pasa al paso 3.
+        </p>
+        <p className="max-w-3xl text-xs text-muted-foreground">
+          En la demo estos reportes se llenan solos con datos ficticios, para que siempre haya algo que revisar.
         </p>
       </header>
 
@@ -253,9 +277,12 @@ function Revision({ userId }: { userId: string }) {
                     </div>
                   </div>
 
-                  {r.descripcion_avance && (
-                    <p className="mt-2 rounded bg-muted/40 p-2 text-xs text-muted-foreground">{r.descripcion_avance}</p>
-                  )}
+                  <div className="mt-2 rounded bg-muted/40 p-2 text-xs text-muted-foreground">
+                    <span className="font-medium text-foreground">
+                      {filasTrama.get(r.id) ? `Entró por trama · ${nf.format(filasTrama.get(r.id)!)} filas` : "Reporte de la entidad"}
+                    </span>
+                    {r.descripcion_avance ? <> · Sustento: {r.descripcion_avance}</> : null}
+                  </div>
                   {r.estado === "observado" && r.observacion_mel && (
                     <p className="mt-2 rounded border border-red-200 bg-red-50 p-2 text-xs text-red-800">
                       <span className="font-medium">Observación: </span>{r.observacion_mel}

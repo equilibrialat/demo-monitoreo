@@ -37,6 +37,7 @@ import {
 } from "recharts";
 import * as XLSX from "xlsx";
 import { supabase } from "@/integrations/supabase/client";
+import { traerTodo } from "@/lib/traer-todo";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -165,13 +166,12 @@ function Page() {
   const { data: detalle = [], isLoading } = useQuery({
     queryKey: ["cap-detalle"],
     queryFn: async () => {
-      const { data, error } = await (supabase as any)
-        .from("v_contribucion_detalle_publico")
-        .select("indicador_codigo, entidad_id, entidad_nombre, mecanismo, anio, numero_periodo, genero, region, campos_json")
-        .in("indicador_codigo", COD_LIST)
-        .limit(8000);
-      if (error) throw error;
-      return (data ?? []) as DetalleRow[];
+      return traerTodo<DetalleRow>(() =>
+        (supabase as any)
+          .from("v_contribucion_detalle_publico")
+          .select("indicador_codigo, entidad_id, entidad_nombre, mecanismo, anio, numero_periodo, genero, region, campos_json")
+          .in("indicador_codigo", COD_LIST),
+      );
     },
   });
 
