@@ -184,6 +184,8 @@ import { Route as AuthenticatedDashboardInformesEntidadEntidadIdRouteImport } fr
 import { Route as AuthenticatedDashboardMelEntidadEntidadIdRouteImport } from './routes/_authenticated/dashboard.mel.entidad.$entidadId'
 import { Route as AuthenticatedDashboardMelIndicadoresProgramaAnualRouteImport } from './routes/_authenticated/dashboard.mel.indicadores-programa.anual'
 import { Route as AuthenticatedDashboardMelIndicadoresProgramaConectoresRouteImport } from './routes/_authenticated/dashboard.mel.indicadores-programa.conectores'
+import { Route as AuthenticatedDashboardMelIndicadoresProgramaConfigurarRouteImport } from './routes/_authenticated/dashboard.mel.indicadores-programa.configurar'
+import { Route as AuthenticatedDashboardMelIndicadoresProgramaConsolidarRouteImport } from './routes/_authenticated/dashboard.mel.indicadores-programa.consolidar'
 import { Route as AuthenticatedDashboardMelIndicadoresProgramaExternosRouteImport } from './routes/_authenticated/dashboard.mel.indicadores-programa.externos'
 import { Route as AuthenticatedDashboardMelIndicadoresProgramaRevisionRouteImport } from './routes/_authenticated/dashboard.mel.indicadores-programa.revision'
 import { Route as AuthenticatedDashboardMelIndicadoresProgramaSemestralRouteImport } from './routes/_authenticated/dashboard.mel.indicadores-programa.semestral'
@@ -1300,6 +1302,18 @@ const AuthenticatedDashboardMelIndicadoresProgramaConectoresRoute =
     path: '/dashboard/mel/indicadores-programa/conectores',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedDashboardMelIndicadoresProgramaConfigurarRoute =
+  AuthenticatedDashboardMelIndicadoresProgramaConfigurarRouteImport.update({
+    id: '/dashboard/mel/indicadores-programa/configurar',
+    path: '/dashboard/mel/indicadores-programa/configurar',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedDashboardMelIndicadoresProgramaConsolidarRoute =
+  AuthenticatedDashboardMelIndicadoresProgramaConsolidarRouteImport.update({
+    id: '/dashboard/mel/indicadores-programa/consolidar',
+    path: '/dashboard/mel/indicadores-programa/consolidar',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedDashboardMelIndicadoresProgramaExternosRoute =
   AuthenticatedDashboardMelIndicadoresProgramaExternosRouteImport.update({
     id: '/dashboard/mel/indicadores-programa/externos',
@@ -1860,6 +1874,8 @@ export interface FileRoutesByFullPath {
   '/dashboard/mel/entidad/$entidadId': typeof AuthenticatedDashboardMelEntidadEntidadIdRouteWithChildren
   '/dashboard/mel/indicadores-programa/anual': typeof AuthenticatedDashboardMelIndicadoresProgramaAnualRoute
   '/dashboard/mel/indicadores-programa/conectores': typeof AuthenticatedDashboardMelIndicadoresProgramaConectoresRoute
+  '/dashboard/mel/indicadores-programa/configurar': typeof AuthenticatedDashboardMelIndicadoresProgramaConfigurarRoute
+  '/dashboard/mel/indicadores-programa/consolidar': typeof AuthenticatedDashboardMelIndicadoresProgramaConsolidarRoute
   '/dashboard/mel/indicadores-programa/externos': typeof AuthenticatedDashboardMelIndicadoresProgramaExternosRoute
   '/dashboard/mel/indicadores-programa/revision': typeof AuthenticatedDashboardMelIndicadoresProgramaRevisionRoute
   '/dashboard/mel/indicadores-programa/semestral': typeof AuthenticatedDashboardMelIndicadoresProgramaSemestralRoute
@@ -2081,6 +2097,8 @@ export interface FileRoutesByTo {
   '/dashboard/informes/entidad/$entidadId': typeof AuthenticatedDashboardInformesEntidadEntidadIdRoute
   '/dashboard/mel/indicadores-programa/anual': typeof AuthenticatedDashboardMelIndicadoresProgramaAnualRoute
   '/dashboard/mel/indicadores-programa/conectores': typeof AuthenticatedDashboardMelIndicadoresProgramaConectoresRoute
+  '/dashboard/mel/indicadores-programa/configurar': typeof AuthenticatedDashboardMelIndicadoresProgramaConfigurarRoute
+  '/dashboard/mel/indicadores-programa/consolidar': typeof AuthenticatedDashboardMelIndicadoresProgramaConsolidarRoute
   '/dashboard/mel/indicadores-programa/externos': typeof AuthenticatedDashboardMelIndicadoresProgramaExternosRoute
   '/dashboard/mel/indicadores-programa/revision': typeof AuthenticatedDashboardMelIndicadoresProgramaRevisionRoute
   '/dashboard/mel/indicadores-programa/semestral': typeof AuthenticatedDashboardMelIndicadoresProgramaSemestralRoute
@@ -2313,6 +2331,8 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/mel/entidad/$entidadId': typeof AuthenticatedDashboardMelEntidadEntidadIdRouteWithChildren
   '/_authenticated/dashboard/mel/indicadores-programa/anual': typeof AuthenticatedDashboardMelIndicadoresProgramaAnualRoute
   '/_authenticated/dashboard/mel/indicadores-programa/conectores': typeof AuthenticatedDashboardMelIndicadoresProgramaConectoresRoute
+  '/_authenticated/dashboard/mel/indicadores-programa/configurar': typeof AuthenticatedDashboardMelIndicadoresProgramaConfigurarRoute
+  '/_authenticated/dashboard/mel/indicadores-programa/consolidar': typeof AuthenticatedDashboardMelIndicadoresProgramaConsolidarRoute
   '/_authenticated/dashboard/mel/indicadores-programa/externos': typeof AuthenticatedDashboardMelIndicadoresProgramaExternosRoute
   '/_authenticated/dashboard/mel/indicadores-programa/revision': typeof AuthenticatedDashboardMelIndicadoresProgramaRevisionRoute
   '/_authenticated/dashboard/mel/indicadores-programa/semestral': typeof AuthenticatedDashboardMelIndicadoresProgramaSemestralRoute
@@ -2545,6 +2565,8 @@ export interface FileRouteTypes {
     | '/dashboard/mel/entidad/$entidadId'
     | '/dashboard/mel/indicadores-programa/anual'
     | '/dashboard/mel/indicadores-programa/conectores'
+    | '/dashboard/mel/indicadores-programa/configurar'
+    | '/dashboard/mel/indicadores-programa/consolidar'
     | '/dashboard/mel/indicadores-programa/externos'
     | '/dashboard/mel/indicadores-programa/revision'
     | '/dashboard/mel/indicadores-programa/semestral'
@@ -2766,6 +2788,8 @@ export interface FileRouteTypes {
     | '/dashboard/informes/entidad/$entidadId'
     | '/dashboard/mel/indicadores-programa/anual'
     | '/dashboard/mel/indicadores-programa/conectores'
+    | '/dashboard/mel/indicadores-programa/configurar'
+    | '/dashboard/mel/indicadores-programa/consolidar'
     | '/dashboard/mel/indicadores-programa/externos'
     | '/dashboard/mel/indicadores-programa/revision'
     | '/dashboard/mel/indicadores-programa/semestral'
@@ -2997,6 +3021,8 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/mel/entidad/$entidadId'
     | '/_authenticated/dashboard/mel/indicadores-programa/anual'
     | '/_authenticated/dashboard/mel/indicadores-programa/conectores'
+    | '/_authenticated/dashboard/mel/indicadores-programa/configurar'
+    | '/_authenticated/dashboard/mel/indicadores-programa/consolidar'
     | '/_authenticated/dashboard/mel/indicadores-programa/externos'
     | '/_authenticated/dashboard/mel/indicadores-programa/revision'
     | '/_authenticated/dashboard/mel/indicadores-programa/semestral'
@@ -4289,6 +4315,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardMelIndicadoresProgramaConectoresRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/dashboard/mel/indicadores-programa/configurar': {
+      id: '/_authenticated/dashboard/mel/indicadores-programa/configurar'
+      path: '/dashboard/mel/indicadores-programa/configurar'
+      fullPath: '/dashboard/mel/indicadores-programa/configurar'
+      preLoaderRoute: typeof AuthenticatedDashboardMelIndicadoresProgramaConfigurarRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dashboard/mel/indicadores-programa/consolidar': {
+      id: '/_authenticated/dashboard/mel/indicadores-programa/consolidar'
+      path: '/dashboard/mel/indicadores-programa/consolidar'
+      fullPath: '/dashboard/mel/indicadores-programa/consolidar'
+      preLoaderRoute: typeof AuthenticatedDashboardMelIndicadoresProgramaConsolidarRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dashboard/mel/indicadores-programa/externos': {
       id: '/_authenticated/dashboard/mel/indicadores-programa/externos'
       path: '/dashboard/mel/indicadores-programa/externos'
@@ -5119,6 +5159,8 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardMelEntidadEntidadIdRoute: typeof AuthenticatedDashboardMelEntidadEntidadIdRouteWithChildren
   AuthenticatedDashboardMelIndicadoresProgramaAnualRoute: typeof AuthenticatedDashboardMelIndicadoresProgramaAnualRoute
   AuthenticatedDashboardMelIndicadoresProgramaConectoresRoute: typeof AuthenticatedDashboardMelIndicadoresProgramaConectoresRoute
+  AuthenticatedDashboardMelIndicadoresProgramaConfigurarRoute: typeof AuthenticatedDashboardMelIndicadoresProgramaConfigurarRoute
+  AuthenticatedDashboardMelIndicadoresProgramaConsolidarRoute: typeof AuthenticatedDashboardMelIndicadoresProgramaConsolidarRoute
   AuthenticatedDashboardMelIndicadoresProgramaExternosRoute: typeof AuthenticatedDashboardMelIndicadoresProgramaExternosRoute
   AuthenticatedDashboardMelIndicadoresProgramaRevisionRoute: typeof AuthenticatedDashboardMelIndicadoresProgramaRevisionRoute
   AuthenticatedDashboardMelIndicadoresProgramaSemestralRoute: typeof AuthenticatedDashboardMelIndicadoresProgramaSemestralRoute
@@ -5431,6 +5473,10 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedDashboardMelIndicadoresProgramaAnualRoute,
   AuthenticatedDashboardMelIndicadoresProgramaConectoresRoute:
     AuthenticatedDashboardMelIndicadoresProgramaConectoresRoute,
+  AuthenticatedDashboardMelIndicadoresProgramaConfigurarRoute:
+    AuthenticatedDashboardMelIndicadoresProgramaConfigurarRoute,
+  AuthenticatedDashboardMelIndicadoresProgramaConsolidarRoute:
+    AuthenticatedDashboardMelIndicadoresProgramaConsolidarRoute,
   AuthenticatedDashboardMelIndicadoresProgramaExternosRoute:
     AuthenticatedDashboardMelIndicadoresProgramaExternosRoute,
   AuthenticatedDashboardMelIndicadoresProgramaRevisionRoute:
