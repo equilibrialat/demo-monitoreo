@@ -13,6 +13,7 @@ import { AvisoEstados, SelectorPeriodo } from "@/components/estado-reporte-badge
 import { fetchPasosPendientesTipos, type PasoPendiente } from "@/lib/no-objecion";
 import { formatPeriodo, ESTADO_LABEL, type EstadoReporte } from "@/lib/reporte-shared";
 import { diasHastaFecha } from "@/lib/fecha";
+import { InicioPrograma } from "@/components/inicio-programa";
 
 export const Route = createFileRoute("/_authenticated/dashboard/administracion/")({
   component: Page,
@@ -101,17 +102,7 @@ function Page() {
         <Badge variant="outline" className="bg-blue-50 text-blue-700">Acceso financiero · {entidades.length} entidades</Badge>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <KPI icon={<ShieldCheck className="h-4 w-4" />} label="Pendientes de revisión" value={pendRev} sub="Validación trimestral" color="text-amber-600" />
-        <KPI icon={<Banknote className="h-4 w-4" />} label="Financieros enviados" value={`${enviados} / ${entidades.length}`} sub={`${etiquetaTrim(q)} · ${conteo.observado} observados · ${conteo.aprobado} validados`} color="text-violet-700" />
-        <KPI icon={<AlertTriangle className="h-4 w-4" />} label="Líneas SECO sobregiradas" value={sobregiradas.length} sub={`${entSobregiro} entidad${entSobregiro === 1 ? "" : "es"}`} color="text-red-600" />
-        <KPI icon={<FileSignature className="h-4 w-4" />} label="Contratos por vencer" value={proxVencer} sub="≤ 30 días" color="text-orange-600" />
-      </div>
-
-      {sobregiradas.length > 0 && (
-        <Banner tone="red" title="Líneas SECO sobregiradas" body={`${sobregiradas.length} línea${sobregiradas.length > 1 ? "s" : ""} SECO con saldo negativo en ${entSobregiro} entidad${entSobregiro === 1 ? "" : "es"}. La entidad lo resuelve reasignando.`} />
-      )}
-      <Banner tone="blue" title={`Ciclo de revisión ${etiquetaTrim(q)}`} body="Las entidades tienen plazo de 15 días tras el cierre de trimestre para subir su informe financiero." />
+      <InicioPrograma perfil="administracion" />
 
       <PendientesNoObjecion pasos={pasosPend} />
     </div>

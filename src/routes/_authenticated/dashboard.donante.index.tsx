@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { formatFechaNumerica } from "@/lib/fecha";
+import { InicioPrograma } from "@/components/inicio-programa";
 import {
   Select,
   SelectContent,
@@ -1548,6 +1549,11 @@ function VistaSeco() {
               {t("cabecera.corteFinanciero", { fecha: fechaCorteLarga })}
             </div>
           )}
+        </div>
+
+        {/* DEMO-40: Inicio del programa (solo totales de la fuente del Donante). */}
+        <div className="mb-6">
+          <InicioPrograma perfil="donante" />
         </div>
 
         <div className="dg-section-head">

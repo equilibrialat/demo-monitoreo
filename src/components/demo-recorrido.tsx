@@ -142,7 +142,7 @@ const PASOS: Record<Exclude<PerfilUsuario, "entidad_implementadora">, Paso[]> = 
     {
       titulo: "Panel de Monitoreo",
       texto:
-        "Inicio reúne el avance de las cuatro entidades. Busca la diferencia entre la más atrasada (la Agencia) y la más adelantada (la Asociación).",
+        "Inicio reúne el programa: lo que requiere tu atención, las curvas de avance por modalidad y el cruce físico contra financiero. Filtra por modalidad, región o entidad y compara la Agencia (atrasada) con la Asociación (adelantada).",
       ruta: "/dashboard/mel",
     },
     {
@@ -181,6 +181,12 @@ const PASOS: Record<Exclude<PerfilUsuario, "entidad_implementadora">, Paso[]> = 
   ],
   responsable_administracion: [
     {
+      titulo: "Panel financiero",
+      texto:
+        "Inicio muestra el presupuesto y la ejecución del programa por fuente y por modalidad, las líneas sobregiradas y los pendientes de no objeción.",
+      ruta: "/dashboard/administracion",
+    },
+    {
       titulo: "Informes",
       texto:
         "Aquí validas el trimestral financiero. El del 3.er trimestre de la Cooperativa y el de la Agencia esperan tu revisión.",
@@ -207,7 +213,7 @@ const PASOS: Record<Exclude<PerfilUsuario, "entidad_implementadora">, Paso[]> = 
     {
       titulo: "Vista del Donante",
       texto:
-        "Vista de solo lectura: avance del programa, informes aprobados y alertas. No puedes cambiar nada desde aquí.",
+        "Vista de solo lectura: arriba, el avance del programa con los fondos del Donante (curvas, ejecución y cruce por entidad); abajo, cifras, informes aprobados y alertas. No puedes cambiar nada desde aquí.",
       ruta: "/dashboard/donante",
     },
   ],
