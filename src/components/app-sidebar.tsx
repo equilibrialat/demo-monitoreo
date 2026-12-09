@@ -465,6 +465,8 @@ function items(
         { title: "Inicio", url: base, icon: Home },
         { title: "Entidades", url: sub("entidades"), icon: Building2 },
         { title: "Informes", url: INFORMES_URL, icon: FileBarChart },
+        // DEMO-42: el mismo Avance de ejecución del programa que ve Monitoreo.
+        { title: "Avance de ejecución", url: sub("avance"), icon: BarChart3 },
         { title: "Desembolsos", url: sub("desembolsos"), icon: Banknote },
         { title: "Reasignaciones", url: "/dashboard/aprobacion/reasignaciones", icon: ArrowLeftRight },
         { title: "Contratos vigentes", url: sub("contratos-vigentes"), icon: FileSignature },
