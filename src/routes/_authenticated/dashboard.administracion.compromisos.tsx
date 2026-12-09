@@ -58,8 +58,8 @@ function Page() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <KPI label="Presupuesto SECO total" value={fmtSoles(totPpto)} />
-        <KPI label="Gastos pagados" value={fmtSoles(totPag)} color="text-emerald-700" />
-        <KPI label="Compromisos activos" value={fmtSoles(totComp)} color="text-violet-700" />
+        <KPI label="Gastos pagados" value={fmtSoles(totPag)} color="text-primary" />
+        <KPI label="Compromisos activos" value={fmtSoles(totComp)} color="text-primary" />
         <KPI label="Saldo real disponible" value={fmtSoles(totSaldo)} color={totSaldo<0?"text-red-600":"text-foreground"} />
       </div>
 
@@ -89,7 +89,7 @@ function Page() {
                 const pctPag = Math.min(100, Math.round((r.pagado / r.ppto) * 100));
                 const tone = r.riesgo === "Sobregiro" ? "bg-red-100 text-red-800"
                   : r.riesgo === "Ajustado" ? "bg-amber-100 text-amber-800"
-                  : "bg-emerald-100 text-emerald-800";
+                  : "bg-marca-claro text-primary";
                 return (
                   <tr key={r.id} className="border-b last:border-0 hover:bg-muted/30">
                     <td className="py-2 px-2 font-medium">{r.nombre}</td>

@@ -20,12 +20,12 @@ type Clase = "enviado" | "hecho" | "observado" | "revision" | "elaboracion" | "p
 
 /** Punto, fondo y texto de la etiqueta de cada clase de nodo (maqueta 1B). */
 const CLASE: Record<Clase, { punto: string; fondo: string; texto: string }> = {
-  enviado: { punto: "#1F5FAD", fondo: "#E6EEF9", texto: "#163F73" },
+  enviado: { punto: "#1F4E79", fondo: "#EAF1F8", texto: "#1F4E79" },
   hecho: { punto: "#1E7A46", fondo: "#E5F3EA", texto: "#14532D" },
   observado: { punto: "#B54708", fondo: "#FDF0E1", texto: "#7A3306" },
-  revision: { punto: "#1C1F23", fondo: "#1C1F23", texto: "#FFFFFF" },
-  elaboracion: { punto: "#8A9098", fondo: "#EEEDEA", texto: "#3A3F45" },
-  pendiente: { punto: "#C9C6BF", fondo: "#FFFFFF", texto: "#5C636B" },
+  revision: { punto: "#005F5A", fondo: "#005F5A", texto: "#FFFFFF" },
+  elaboracion: { punto: "#64748B", fondo: "#F1F5F9", texto: "#334155" },
+  pendiente: { punto: "#CBD5E1", fondo: "#FFFFFF", texto: "#475569" },
 };
 
 type Nodo = { clase: Clase; estado: string; quien: string; fecha: string };
@@ -161,9 +161,9 @@ export function FranjaInforme({
   return (
     <div
       style={{
-        background: C.fondo,
-        border: `1px solid ${C.texto}`,
-        borderRadius: 10,
+        background: C.grisSuave,
+        border: `1px solid ${C.bordeTarjeta}`,
+        borderRadius: 12,
         padding: "16px 18px",
         display: "flex",
         flexDirection: "column",
@@ -266,7 +266,7 @@ export function FranjaInforme({
                             ? "transparent"
                             : tramoHecho
                               ? "#1E7A46"
-                              : "#D9D6CF",
+                              : "#E2E8F0",
                       }}
                     />
                   </div>

@@ -1,44 +1,39 @@
 import type { CSSProperties } from "react";
 
-// Valores exactos de la maqueta 1B (ESTILO_vista_informes_1B, secciones 2 a 4).
-// Se usan tal cual: no se reemplazan por los colores ni tamaños de la librería
-// de componentes del repo.
+// ID-03: antes eran los valores de la maqueta 1B (arena, Inter, negro). Ahora
+// siguen la identidad unificada del demo (src/lib/paleta.ts): fondo blanco,
+// fuente del sistema, petróleo para acciones y azul tinta para información.
 
 export const C = {
-  fondo: "#F6F5F2",
+  fondo: "#FFFFFF",
   tarjeta: "#FFFFFF",
-  bordeTarjeta: "#E3E1DC",
-  divisor: "#EFEDE8",
-  bordeControl: "#C9C6BF",
-  texto: "#1C1F23",
-  textoSecundario: "#3A3F45",
-  textoApoyo: "#5C636B",
-  textoApagado: "#8A9098",
+  bordeTarjeta: "#E2E8F0",
+  divisor: "#F1F5F9",
+  bordeControl: "#CBD5E1",
+  texto: "#0F172A",
+  textoSecundario: "#334155",
+  textoApoyo: "#475569",
+  textoApagado: "#64748B",
   rojo: "#B42318",
-  azul: "#1F5FAD",
-  azulHover: "#163F73",
+  azul: "#005F5A",
+  azulHover: "#022F2E",
   aprobado: "#1E7A46",
-  enviado: "#1F5FAD",
+  enviado: "#1F4E79",
   observado: "#B54708",
-  enElaboracion: "#C9C6BF",
+  enElaboracion: "#CBD5E1",
   // ML-01 · "Ver como entidad": aviso "Solo lectura" de la plataforma y
   // etiqueta gris de mecanismo (mismos valores de la maqueta 1B).
-  lecturaFondo: "#E6EEF9",
-  lecturaBorde: "#9DB8DE",
-  lecturaTexto: "#163F73",
-  grisSuave: "#EEEDEA",
+  lecturaFondo: "#EAF1F8",
+  lecturaBorde: "#A9C1DA",
+  lecturaTexto: "#1F4E79",
+  grisSuave: "#F1F5F9",
 } as const;
 
-export const FUENTE = "Inter,system-ui,sans-serif";
+export const FUENTE = "inherit";
 
-/** Enlace de la fuente de la maqueta; se carga solo en las rutas de Informes. */
-export const INTER_LINKS = [
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
-  },
-];
+/** Ya no se carga Inter: la app usa una sola fuente. Se deja vacío para no
+ *  tocar las rutas que lo importan. */
+export const INTER_LINKS: { rel: string; href: string }[] = [];
 
 export const tarjeta: CSSProperties = {
   background: C.tarjeta,
@@ -76,7 +71,7 @@ export function ficha(activa: boolean): CSSProperties {
     cursor: "pointer",
     fontFamily: "inherit",
     ...(activa
-      ? { background: C.texto, color: "#fff", border: `1px solid ${C.texto}` }
+      ? { background: C.azul, color: "#fff", border: `1px solid ${C.azul}` }
       : { background: "#fff", color: C.texto, border: `1px solid ${C.bordeControl}` }),
   };
 }

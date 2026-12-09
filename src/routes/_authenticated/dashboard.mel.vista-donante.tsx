@@ -236,7 +236,7 @@ function EditorVistaSeco() {
     <div className="mx-auto max-w-3xl space-y-4 p-2 sm:p-4">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold">Edición Vista SECO</h1>
+          <h1 className="text-2xl font-bold">Edición Vista SECO</h1>
           <p className="max-w-2xl text-sm text-muted-foreground">
             Narrativa por entidad que se publica en la vista del donante. Elige la entidad,
             escribe el texto y publica cuando esté listo.

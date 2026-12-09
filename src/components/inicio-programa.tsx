@@ -31,20 +31,22 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { montoUSD } from "@/lib/moneda";
 import { mesAnterior } from "@/lib/periodo-supervision";
+import { SERIES, COLOR_MODALIDAD, DATO, COLOR_FUENTE } from "@/lib/paleta";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const db = supabase as unknown as { from: (t: string) => any; rpc: (f: string, a?: Record<string, unknown>) => any };
 
 export type PerfilPrograma = "monitoreo" | "administracion" | "donante";
 
-const PALETA = ["#2f86c9", "#4f9d69", "#e0a100", "#8b5cf6", "#d9534f", "#0f9aa8"];
-const COLOR_MEC: Record<string, string> = { A: "#8b5cf6", B: "#2f86c9" };
-const COLOR_PROG = "#7b8796";
-const COLOR_EJEC = "#4f9d69";
-const COLOR_COMP = "#E0A100";
-const COLOR_SALDO = "#3b82c4";
-const COLOR_TOTAL = "#1f2937";
-const COLOR_FUENTE: Record<string, string> = { SECO: "#4f9d69", CM: "#8fc09f", CNM: "#c3dccb" };
+// ID-05: colores de la paleta única del demo (src/lib/paleta.ts).
+const PALETA = [...SERIES];
+const COLOR_MEC = COLOR_MODALIDAD;
+const COLOR_PROG = "#64748b";
+const COLOR_EJEC = DATO.ejecutado;
+const COLOR_COMP = DATO.comprometido;
+const COLOR_SALDO = "#cbd5e1";
+const COLOR_TOTAL = DATO.total;
+
 const NOMBRE_FUENTE: Record<string, string> = { SECO: "Donante", CM: "Contrapartida monetaria", CNM: "Contrapartida no monetaria" };
 const CORTO_FUENTE: Record<string, string> = { SECO: "Donante", CM: "Contrap. monetaria", CNM: "Contrap. no monetaria" };
 const FUENTES = ["SECO", "CM", "CNM"] as const;
@@ -57,7 +59,7 @@ const usdM = (n: number) => `USD ${(n / 1_000_000).toFixed(2)} M`;
 const usdCorto = (n: number) =>
   Math.abs(n) >= 1_000_000 ? `${(n / 1_000_000).toFixed(2)} M` : Math.abs(n) >= 1_000 ? `${Math.round(n / 1_000)} mil` : `${Math.round(n)}`;
 const plural = (n: number, s: string, p: string) => `${n} ${n === 1 ? s : p}`;
-const semColor = (v: number | null) => (v === null ? "#9ca3af" : v > 65 ? "#16a34a" : v >= 45 ? "#d97706" : "#dc2626");
+const semColor = (v: number | null) => (v === null ? "#94a3b8" : v > 65 ? "#1e7a46" : v >= 45 ? "#d79b00" : "#b42318");
 
 function etiquetaPeriodo(p: string): string {
   if (p === "inicio") return "Inicio";
@@ -192,13 +194,13 @@ function Curva({
     <div className="h-64 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={datos} margin={{ top: 12, right: 16, left: enUsd ? 4 : -14, bottom: 0 }}>
-          <CartesianGrid vertical={false} stroke="#eef1f5" />
-          <XAxis dataKey="etiqueta" tick={{ fontSize: 11, fill: "#5d6b7e" }} tickLine={false} axisLine={false} />
+          <CartesianGrid vertical={false} stroke="#f1f5f9" />
+          <XAxis dataKey="etiqueta" tick={{ fontSize: 11, fill: "#475569" }} tickLine={false} axisLine={false} />
           <YAxis
             domain={[0, enUsd ? max ?? "auto" : 100]}
             ticks={enUsd ? undefined : [0, 25, 50, 75, 100]}
             tickFormatter={(v) => (!v ? "0" : enUsd ? usdCorto(Number(v)) : `${v} %`)}
-            tick={{ fontSize: 10.5, fill: "#8a96a6" }}
+            tick={{ fontSize: 10.5, fill: "#94a3b8" }}
             tickLine={false}
             axisLine={false}
             width={enUsd ? 52 : 50}
@@ -344,10 +346,10 @@ function Barras({ suma, periodos, fuente }: { suma: Suma; periodos: string[]; fu
       <div className="mt-2 h-64 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={datos} margin={{ top: 12, right: 8, left: 4, bottom: 0 }}>
-            <CartesianGrid vertical={false} stroke="#eef1f5" />
-            <XAxis dataKey="etiqueta" tick={{ fontSize: 11, fill: "#5d6b7e" }} tickLine={false} axisLine={false} />
-            <YAxis domain={[0, Math.max(suma.vig, 1)]} tickFormatter={(v) => (v ? usdCorto(Number(v)) : "0")} tick={{ fontSize: 10.5, fill: "#8a96a6" }} tickLine={false} axisLine={false} width={52} />
-            <ReferenceLine y={suma.vig} stroke="#8a96a6" strokeDasharray="4 3" />
+            <CartesianGrid vertical={false} stroke="#f1f5f9" />
+            <XAxis dataKey="etiqueta" tick={{ fontSize: 11, fill: "#475569" }} tickLine={false} axisLine={false} />
+            <YAxis domain={[0, Math.max(suma.vig, 1)]} tickFormatter={(v) => (v ? usdCorto(Number(v)) : "0")} tick={{ fontSize: 10.5, fill: "#94a3b8" }} tickLine={false} axisLine={false} width={52} />
+            <ReferenceLine y={suma.vig} stroke="#94a3b8" strokeDasharray="4 3" />
             <Tooltip
               cursor={{ fill: "rgba(0,0,0,0.04)" }}
               content={({ active, payload, label }) => {
@@ -388,7 +390,7 @@ function Barras({ suma, periodos, fuente }: { suma: Suma; periodos: string[]; fu
           Meta acumulada
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <i className="inline-block w-[18px]" style={{ borderTop: "2px dashed #8a96a6" }} />
+          <i className="inline-block w-[18px]" style={{ borderTop: "2px dashed #94a3b8" }} />
           Presupuesto vigente
         </span>
       </div>
@@ -407,11 +409,11 @@ function Dispersion({ ents, fin, hoy }: { ents: Ent[]; fin: Map<string, number |
       <div className="h-80 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <ScatterChart margin={{ top: 10, right: 16, left: 0, bottom: 18 }}>
-            <CartesianGrid stroke="#eef1f5" />
-            <XAxis type="number" dataKey="x" domain={[0, hi]} tickFormatter={(v) => `${v} %`} tick={{ fontSize: 10.5, fill: "#8a96a6" }} name="Avance físico" label={{ value: "Avance físico acumulado (%)", position: "insideBottom", offset: -10, fontSize: 11.5, fill: "#5d6b7e" }} />
-            <YAxis type="number" dataKey="y" domain={[0, hi]} tickFormatter={(v) => `${v} %`} tick={{ fontSize: 10.5, fill: "#8a96a6" }} width={48} label={{ value: "Avance financiero (%)", angle: -90, position: "insideLeft", offset: 12, fontSize: 11.5, fill: "#5d6b7e" }} />
+            <CartesianGrid stroke="#f1f5f9" />
+            <XAxis type="number" dataKey="x" domain={[0, hi]} tickFormatter={(v) => `${v} %`} tick={{ fontSize: 10.5, fill: "#94a3b8" }} name="Avance físico" label={{ value: "Avance físico acumulado (%)", position: "insideBottom", offset: -10, fontSize: 11.5, fill: "#475569" }} />
+            <YAxis type="number" dataKey="y" domain={[0, hi]} tickFormatter={(v) => `${v} %`} tick={{ fontSize: 10.5, fill: "#94a3b8" }} width={48} label={{ value: "Avance financiero (%)", angle: -90, position: "insideLeft", offset: 12, fontSize: 11.5, fill: "#475569" }} />
             <ZAxis type="number" dataKey="z" range={[120, 900]} />
-            <ReferenceLine segment={[{ x: 0, y: 0 }, { x: hi, y: hi }]} stroke="#8a96a6" strokeDasharray="4 4" />
+            <ReferenceLine segment={[{ x: 0, y: 0 }, { x: hi, y: hi }]} stroke="#94a3b8" strokeDasharray="4 4" />
             <Tooltip
               cursor={false}
               content={({ active, payload }) => {
@@ -439,7 +441,7 @@ function Dispersion({ ents, fin, hoy }: { ents: Ent[]; fin: Map<string, number |
                 fillOpacity={0.55}
                 stroke="#fff"
                 isAnimationActive={false}
-                label={puntos.length <= 6 ? { dataKey: "corto", position: "right", fontSize: 11, fontWeight: 600, fill: "#1f2937" } : undefined}
+                label={puntos.length <= 6 ? { dataKey: "corto", position: "right", fontSize: 11, fontWeight: 600, fill: "#0f172a" } : undefined}
               />
             ))}
           </ScatterChart>
@@ -453,7 +455,7 @@ function Dispersion({ ents, fin, hoy }: { ents: Ent[]; fin: Map<string, number |
           </span>
         ))}
         <span className="inline-flex items-center gap-1.5">
-          <i className="inline-block w-[18px]" style={{ borderTop: "2px dashed #8a96a6" }} />
+          <i className="inline-block w-[18px]" style={{ borderTop: "2px dashed #94a3b8" }} />
           Mismo avance físico y financiero
         </span>
       </div>
@@ -545,14 +547,14 @@ async function cargarAtencion(perfil: PerfilPrograma, ents: Ent[]): Promise<{ co
   const contadores: Contador[] =
     perfil === "administracion"
       ? [
-          { n: enEspera.length, t: "informes financieros esperan tu no objeción", color: "#d97706" },
-          { n: lineas.length, t: "líneas del Donante con saldo negativo", color: "#dc2626" },
+          { n: enEspera.length, t: "informes financieros esperan tu no objeción", color: "#d79b00" },
+          { n: lineas.length, t: "líneas del Donante con saldo negativo", color: "#b42318" },
           { n: porVencer.length + vencidos.length, t: "contratos vencidos o por vencer en 30 días" },
           { n: entsNeg.length, t: "entidades con sobregiro" },
         ]
       : [
-          { n: enEspera.length, t: "informes esperan tu no objeción", color: "#d97706" },
-          { n: fisBajo.length, t: "entidades con avance físico menor a 45 %", color: "#dc2626" },
+          { n: enEspera.length, t: "informes esperan tu no objeción", color: "#d79b00" },
+          { n: fisBajo.length, t: "entidades con avance físico menor a 45 %", color: "#b42318" },
           { n: mensualSinEnviar.length, t: "mensuales del mes pasado sin enviar" },
           { n: porVencer.length + vencidos.length, t: "contratos vencidos o por vencer en 30 días" },
         ];
@@ -598,7 +600,7 @@ function AtencionPrograma({ perfil, ents }: { perfil: PerfilPrograma; ents: Ent[
             ) : (
               q.data!.alertas.slice(0, 4).map((a, i) => (
                 <div key={i} className="grid grid-cols-[4px_minmax(0,1fr)] items-center gap-x-3.5 border-t border-border/60 py-3 pr-4 first:border-t-0 sm:grid-cols-[4px_minmax(0,1fr)_auto]">
-                  <i className="self-stretch rounded-r" style={{ background: a.g === "rojo" ? "#dc2626" : "#d97706" }} />
+                  <i className="self-stretch rounded-r" style={{ background: a.g === "rojo" ? "#b42318" : "#d79b00" }} />
                   <div className="min-w-0">
                     <b className="block text-sm font-semibold">{a.titulo}</b>
                     {a.meta && <span className="mt-0.5 block text-xs text-muted-foreground">{a.meta}</span>}

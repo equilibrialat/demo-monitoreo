@@ -241,7 +241,7 @@ function Page() {
                 {pendingFiltered.map((r) => (
                   <tr key={r.id} className="border-b last:border-0 hover:bg-muted/30">
                     <td className="py-3 px-2 font-medium">{r.nombre}</td>
-                    <td className="py-3 px-2"><Badge variant="outline" className={r.mecanismo === "A" ? "bg-violet-50 text-violet-700" : "bg-blue-50 text-blue-700"}>{r.mecanismo}</Badge></td>
+                    <td className="py-3 px-2"><Badge variant="outline" className={r.mecanismo === "A" ? "bg-marca-claro text-primary" : "bg-acompana-claro text-acompana"}>{r.mecanismo}</Badge></td>
                     <td className="py-3 px-2 text-xs">
                       <div>{r.region ?? "—"}</div>
                       <div className="text-muted-foreground">{r.cadena_valor ?? "—"}</div>

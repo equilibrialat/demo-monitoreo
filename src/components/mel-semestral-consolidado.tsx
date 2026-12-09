@@ -25,8 +25,8 @@ const ESTADO_REPORTE: Record<EstadoReporte, { label: string; cls: string; orden:
   sin_iniciar: { label: "Sin iniciar", cls: "bg-muted text-muted-foreground", orden: 0 },
   en_proceso: { label: "En proceso", cls: "bg-amber-50 text-amber-800", orden: 1 },
   observado: { label: "Observado", cls: "bg-red-100 text-red-800", orden: 2 },
-  enviado: { label: "Enviado", cls: "bg-blue-50 text-blue-700", orden: 3 },
-  aprobado: { label: "Aprobado", cls: "bg-emerald-100 text-emerald-800", orden: 4 },
+  enviado: { label: "Enviado", cls: "bg-acompana-claro text-acompana", orden: 3 },
+  aprobado: { label: "Aprobado", cls: "bg-marca-claro text-primary", orden: 4 },
 };
 
 const ENVIADO_PLUS = new Set(["enviado", "en_revision", "aprobado"]);
@@ -167,7 +167,7 @@ export function MelSemestralConsolidado({ periodo }: { periodo: string }) {
                   return (
                     <tr key={r.id} className="border-b last:border-0 hover:bg-muted/30">
                       <td className="py-3 px-2"><div className="font-medium">{r.nombre}</div><div className="text-xs text-muted-foreground">{r.region ?? "—"}</div></td>
-                      <td className="py-3 px-2"><Badge variant="outline" className={r.mecanismo === "A" ? "bg-violet-50 text-violet-700" : "bg-blue-50 text-blue-700"}>{r.mecanismo}</Badge></td>
+                      <td className="py-3 px-2"><Badge variant="outline" className={r.mecanismo === "A" ? "bg-marca-claro text-primary" : "bg-acompana-claro text-acompana"}>{r.mecanismo}</Badge></td>
                       <td className="py-3 px-2"><Badge variant="outline" className={v.cls}>{v.label}</Badge></td>
                       <td className="py-3 px-2 text-xs">{r.totalInd > 0 ? `${r.conAvance} / ${r.totalInd}` : "Sin indicadores registrados"}</td>
                       <td className="py-3 px-2 w-40"><Progress value={r.pctReportado ?? 0} className="h-1.5" /></td>

@@ -27,16 +27,18 @@ import { Info } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { montoUSD } from "@/lib/moneda";
 import { formatFechaNumerica } from "@/lib/fecha";
+import { SERIES, DATO, COLOR_FUENTE } from "@/lib/paleta";
 
 // Las vistas nuevas no están en los tipos generados; se leen sin tipar.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const db = supabase as unknown as { from: (t: string) => any };
 
-const PALETA = ["#2f86c9", "#4f9d69", "#e0a100", "#8b5cf6", "#d9534f", "#0f9aa8"];
-const COLOR_TOTAL = "#1f2937";
-const COLOR_PROG = "#7b8796";
-const COLOR_COMP = "#E0A100";
-const COLOR_FUENTE: Record<string, string> = { SECO: "#4f9d69", CM: "#8fc09f", CNM: "#c3dccb" };
+// ID-05: colores de la paleta única del demo (src/lib/paleta.ts).
+const PALETA = [...SERIES];
+const COLOR_TOTAL = DATO.total;
+const COLOR_PROG = "#64748b";
+const COLOR_COMP = DATO.comprometido;
+
 const NOMBRE_FUENTE: Record<string, string> = {
   SECO: "Donante",
   CM: "Contrapartida monetaria",
@@ -62,8 +64,8 @@ function etiquetaPeriodo(p: string): string {
 
 export function AnillosAvance({ fisico, financiero }: { fisico: number | null; financiero: number | null }) {
   const items = [
-    { t: "Avance físico", v: fisico, c: "#2f86c9", r: 44 },
-    { t: "Avance financiero", v: financiero, c: "#4f9d69", r: 31 },
+    { t: "Avance físico", v: fisico, c: DATO.fisico, r: 44 },
+    { t: "Avance financiero", v: financiero, c: DATO.financiero, r: 31 },
   ];
   return (
     <div className="flex items-center gap-3 rounded-xl border border-border bg-card py-2 pl-2 pr-4">
@@ -71,7 +73,7 @@ export function AnillosAvance({ fisico, financiero }: { fisico: number | null; f
         <g transform="rotate(-90 52 52)">
           {items.map((x) => (
             <g key={x.t}>
-              <circle cx="52" cy="52" r={x.r} fill="none" stroke="#eef1f5" strokeWidth="9.5" />
+              <circle cx="52" cy="52" r={x.r} fill="none" stroke="#f1f5f9" strokeWidth="9.5" />
               <circle
                 cx="52"
                 cy="52"
@@ -106,10 +108,10 @@ type Gravedad = "critica" | "alta" | "media" | "baja";
 type ItemAtencion = { g: Gravedad; titulo: string; meta: string; accion?: { texto: string; ruta: string; prim?: boolean } };
 
 const GRAV: Record<Gravedad, { etiqueta: string; barra: string; fondo: string; texto: string; orden: number }> = {
-  critica: { etiqueta: "Crítica", barra: "#dc2626", fondo: "bg-red-50", texto: "text-red-700", orden: 0 },
-  alta: { etiqueta: "Alta", barra: "#d97706", fondo: "bg-amber-50", texto: "text-amber-700", orden: 1 },
+  critica: { etiqueta: "Crítica", barra: "#b42318", fondo: "bg-red-50", texto: "text-red-700", orden: 0 },
+  alta: { etiqueta: "Alta", barra: "#d79b00", fondo: "bg-amber-50", texto: "text-amber-700", orden: 1 },
   media: { etiqueta: "Media", barra: "#2f86c9", fondo: "bg-sky-50", texto: "text-sky-700", orden: 2 },
-  baja: { etiqueta: "Baja", barra: "#9ca3af", fondo: "bg-muted/40", texto: "text-muted-foreground", orden: 3 },
+  baja: { etiqueta: "Baja", barra: "#94a3b8", fondo: "bg-muted/40", texto: "text-muted-foreground", orden: 3 },
 };
 
 const TIPO_GASTO: Record<string, string> = {
@@ -454,9 +456,9 @@ function PanelCurva({
         <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={datos} margin={{ top: 12, right: 16, left: -14, bottom: 0 }}>
-              <CartesianGrid vertical={false} stroke="#eef1f5" />
-              <XAxis dataKey="etiqueta" tick={{ fontSize: 11, fill: "#5d6b7e" }} tickLine={false} axisLine={false} />
-              <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickFormatter={(v) => (v ? `${v} %` : "0")} tick={{ fontSize: 10.5, fill: "#8a96a6" }} tickLine={false} axisLine={false} />
+              <CartesianGrid vertical={false} stroke="#f1f5f9" />
+              <XAxis dataKey="etiqueta" tick={{ fontSize: 11, fill: "#475569" }} tickLine={false} axisLine={false} />
+              <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickFormatter={(v) => (v ? `${v} %` : "0")} tick={{ fontSize: 10.5, fill: "#94a3b8" }} tickLine={false} axisLine={false} />
               <Tooltip content={<TooltipCurva series={series} conProg={conProg} />} />
               {conProg && <Line dataKey="p_TOTAL" stroke={COLOR_PROG} strokeWidth={1.8} strokeDasharray="5 4" dot={false} connectNulls isAnimationActive={false} />}
               {series
@@ -623,9 +625,9 @@ export function BarrasFuenteTrimestre({ entidadId }: { entidadId: string }) {
           <div className="mt-2 h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={datos} margin={{ top: 12, right: 8, left: 4, bottom: 0 }}>
-                <CartesianGrid vertical={false} stroke="#eef1f5" />
-                <XAxis dataKey="etiqueta" tick={{ fontSize: 11, fill: "#5d6b7e" }} tickLine={false} axisLine={false} />
-                <YAxis tickFormatter={(v) => (v ? usdCorto(Number(v)) : "0")} tick={{ fontSize: 10.5, fill: "#8a96a6" }} tickLine={false} axisLine={false} width={52} />
+                <CartesianGrid vertical={false} stroke="#f1f5f9" />
+                <XAxis dataKey="etiqueta" tick={{ fontSize: 11, fill: "#475569" }} tickLine={false} axisLine={false} />
+                <YAxis tickFormatter={(v) => (v ? usdCorto(Number(v)) : "0")} tick={{ fontSize: 10.5, fill: "#94a3b8" }} tickLine={false} axisLine={false} width={52} />
                 <Tooltip
                   cursor={{ fill: "rgba(0,0,0,0.04)" }}
                   content={({ active, payload, label }) => {

@@ -15,7 +15,7 @@ const ESTADO: Record<string, string> = {
 
 const CLASE_ESTADO: Record<string, string> = {
   enviada: "bg-amber-100 text-amber-900",
-  aprobada: "bg-emerald-100 text-emerald-900",
+  aprobada: "bg-marca-claro text-primary",
   observada: "bg-orange-100 text-orange-900",
   rechazada: "bg-red-100 text-red-900",
 };
@@ -51,7 +51,7 @@ export function AvisoReasignacionesMel() {
   const filas = q.data ?? [];
   if (q.isLoading || q.isError || filas.length === 0) return null;
   return (
-    <div className="rounded-lg border-2 border-sky-300 bg-sky-50 p-3 text-sm dark:border-sky-700 dark:bg-sky-950/30">
+    <div className="rounded-lg border-2 border-acompana/30 bg-acompana-claro p-3 text-sm dark:border-sky-700 dark:bg-sky-950/30">
       <div className="mb-1 flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 font-semibold">
           <Shuffle className="h-4 w-4" /> Reasignaciones de los últimos {DIAS} días ({filas.length}
@@ -63,7 +63,7 @@ export function AvisoReasignacionesMel() {
       </div>
       {/* Nota 34 (prueba 8-nov): filas con la entidad, la solicitud y el estado
           como etiqueta de color, en vez de una línea de texto corrido. */}
-      <div className="divide-y divide-sky-200 rounded-md border border-sky-200 bg-white text-xs dark:divide-sky-800 dark:border-sky-800 dark:bg-transparent">
+      <div className="divide-y divide-sky-200 rounded-md border border-acompana/30 bg-white text-xs dark:divide-sky-800 dark:border-sky-800 dark:bg-transparent">
         {filas.map((f) => (
           <div key={f.reasignacion_id} className="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5">
             <div className="min-w-0">

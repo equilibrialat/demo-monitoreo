@@ -59,9 +59,9 @@ type Etapa = { rol: string; texto: string; clase: "hecho" | "actual" | "observad
 
 const ETAPA: Record<Etapa["clase"], CSSProperties> = {
   hecho: { background: "#E5F3EA", color: "#14532D" },
-  actual: { background: C.texto, color: "#fff" },
+  actual: { background: C.azul, color: "#fff" },
   observado: { background: "#FDF0E1", color: "#7A3306" },
-  pendiente: { background: C.fondo, color: C.textoApoyo },
+  pendiente: { background: C.grisSuave, color: C.textoApoyo },
 };
 
 function etapas(
@@ -154,7 +154,7 @@ function FranjaRuta({ lista }: { lista: Etapa[] }) {
 // ── Columna derecha ──────────────────────────────────────────────────────────
 
 const COLOR_EVENTO: Record<string, { punto: string; fondo: string; texto: string }> = {
-  enviado: { punto: "#1F5FAD", fondo: "#E6EEF9", texto: "#163F73" },
+  enviado: { punto: "#1F4E79", fondo: "#EAF1F8", texto: "#1F4E79" },
   observado: { punto: "#B54708", fondo: "#FDF0E1", texto: "#7A3306" },
   hecho: { punto: "#1E7A46", fondo: "#E5F3EA", texto: "#14532D" },
 };
@@ -247,7 +247,7 @@ function HistorialVertical({
                   {n.comentarios && (
                     <div
                       style={{
-                        background: C.fondo,
+                        background: C.grisSuave,
                         borderRadius: 8,
                         padding: "10px 12px",
                         fontSize: 14,
@@ -469,7 +469,7 @@ function Aviso({
   const t =
     tono === "verde"
       ? { fondo: "#E5F3EA", borde: "#9BCBAE", titulo: "#14532D" }
-      : { fondo: "#E6EEF9", borde: "#9DB8DE", titulo: "#163F73" };
+      : { fondo: "#EAF1F8", borde: "#A9C1DA", titulo: "#1F4E79" };
   return (
     <div
       style={{
