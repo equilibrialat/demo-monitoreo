@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { formatFechaNumerica } from "@/lib/fecha";
-import { InicioPrograma } from "@/components/inicio-programa";
+import { VistaDonante } from "@/components/donante/vista-donante";
 import {
   Select,
   SelectContent,
@@ -1551,11 +1551,19 @@ function VistaSeco() {
           )}
         </div>
 
-        {/* DEMO-40: Inicio del programa (solo totales de la fuente del Donante). */}
-        <div className="mb-6">
-          <InicioPrograma perfil="donante" />
-        </div>
+        {/* DEMO-44: vista con hilo conductor (cómo leer, contribución, metas, aporte, riesgos y logro). */}
+        <VistaDonante />
+      </div>
 
+      {/* DEMO-44: la vista anterior (cifras del convenio, fichas por entidad y consolidación)
+          queda como detalle plegado al final. */}
+      <details id="detalle" className="dg-section group rounded-xl border border-[#e2e8f0] bg-white p-4">
+        <summary className="cursor-pointer select-none text-base font-semibold text-[#0f172a]">
+          Detalle por entidad y cifras del convenio
+          <span className="ml-2 text-sm font-normal text-[#475569]">Fichas de cada iniciativa y proyecto, con su semáforo</span>
+        </summary>
+        <div className="mt-4">
+      <div className="dg-section">
         <div className="dg-section-head">
           <div className="dg-section-title">{t("cabecera.seccionCifras")}</div>
         </div>
@@ -1823,6 +1831,8 @@ function VistaSeco() {
         )}
       </div>
       )}
+        </div>
+      </details>
     </>
   );
 }
