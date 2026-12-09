@@ -629,7 +629,7 @@ function AtencionPrograma({ perfil, ents }: { perfil: PerfilPrograma; ents: Ent[
 // ── Vista principal ─────────────────────────────────────────────────────────
 
 const ELEGIR = "border-border bg-card text-muted-foreground hover:bg-accent";
-const ELEGIDO = "border-foreground bg-foreground text-background";
+const ELEGIDO = "border-primary bg-primary text-primary-foreground";
 
 export function InicioPrograma({ perfil }: { perfil: PerfilPrograma }) {
   const navigate = useNavigate();
@@ -750,7 +750,7 @@ export function InicioPrograma({ perfil }: { perfil: PerfilPrograma }) {
         title={`Ver solo el Mecanismo ${m}`}
       >
         <span className="flex items-center gap-2">
-          <span className="rounded-md bg-sky-100 px-2 py-0.5 text-[11.5px] font-medium text-sky-800">Mecanismo {m}</span>
+          <span className="rounded-md bg-acompana-claro px-2 py-0.5 text-[11.5px] font-medium text-acompana">Mecanismo {m}</span>
           <small className="text-[11.5px] text-muted-foreground">
             {plural(l.length, "entidad", "entidades")} · {usdM(s.vig)}
           </small>
@@ -933,8 +933,8 @@ export function InicioPrograma({ perfil }: { perfil: PerfilPrograma }) {
           <div className="overflow-hidden rounded-lg border border-border">
             <div className="grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)] border-b border-border text-xs font-semibold">
               <span className="px-3 py-2" />
-              <span className="border-l border-border bg-sky-50/60 px-3 py-2 text-sky-700">Avance físico</span>
-              <span className="border-l border-border bg-emerald-50/60 px-3 py-2 text-emerald-700">Avance financiero</span>
+              <span className="border-l border-border bg-muted/60 px-3 py-2 text-primary">Avance físico</span>
+              <span className="border-l border-border bg-acompana-claro px-3 py-2 text-acompana">Avance financiero</span>
             </div>
             {elegidas.map((e) => {
               const fis = e.fisico.get(hoyFis) ?? null;
@@ -956,8 +956,8 @@ export function InicioPrograma({ perfil }: { perfil: PerfilPrograma }) {
                     )}
                   </div>
                   {[
-                    { v: fis, p: null as number | null, bg: "bg-sky-50/40" },
-                    { v: fin, p: prog, bg: "bg-emerald-50/40" },
+                    { v: fis, p: null as number | null, bg: "bg-muted/40" },
+                    { v: fin, p: prog, bg: "bg-acompana-claro/50" },
                   ].map((c, i) => (
                     <div key={i} className={`flex flex-col justify-center gap-1.5 border-l border-border px-3 py-2.5 ${c.bg}`}>
                       <div className="flex items-baseline justify-between gap-2 text-[13px] tabular-nums">
@@ -1100,7 +1100,7 @@ export function InicioPrograma({ perfil }: { perfil: PerfilPrograma }) {
       ) : (
         <>
           {dos && (
-            <p className="rounded-lg bg-sky-50 px-3 py-2 text-[13px] text-muted-foreground">
+            <p className="rounded-lg bg-acompana-claro px-3 py-2 text-[13px] text-acompana">
               Los dos mecanismos se muestran lado a lado y nunca se suman entre sí. Para ver montos en dólares y la composición por trimestre, elige un mecanismo en el filtro.
             </p>
           )}

@@ -32,6 +32,7 @@ import { Route as AuthenticatedDashboardAdminUsuariosRouteImport } from './route
 import { Route as AuthenticatedDashboardAdministracionIndexRouteImport } from './routes/_authenticated/dashboard.administracion.index'
 import { Route as AuthenticatedDashboardAdministracionAlertasRouteImport } from './routes/_authenticated/dashboard.administracion.alertas'
 import { Route as AuthenticatedDashboardAdministracionAuxiliarBancosRouteImport } from './routes/_authenticated/dashboard.administracion.auxiliar-bancos'
+import { Route as AuthenticatedDashboardAdministracionAvanceRouteImport } from './routes/_authenticated/dashboard.administracion.avance'
 import { Route as AuthenticatedDashboardAdministracionCompromisosRouteImport } from './routes/_authenticated/dashboard.administracion.compromisos'
 import { Route as AuthenticatedDashboardAdministracionConciliacionRouteImport } from './routes/_authenticated/dashboard.administracion.conciliacion'
 import { Route as AuthenticatedDashboardAdministracionConciliacionBancariaRouteImport } from './routes/_authenticated/dashboard.administracion.conciliacion-bancaria'
@@ -369,6 +370,12 @@ const AuthenticatedDashboardAdministracionAuxiliarBancosRoute =
   AuthenticatedDashboardAdministracionAuxiliarBancosRouteImport.update({
     id: '/dashboard/administracion/auxiliar-bancos',
     path: '/dashboard/administracion/auxiliar-bancos',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedDashboardAdministracionAvanceRoute =
+  AuthenticatedDashboardAdministracionAvanceRouteImport.update({
+    id: '/dashboard/administracion/avance',
+    path: '/dashboard/administracion/avance',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedDashboardAdministracionCompromisosRoute =
@@ -1701,6 +1708,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/admin/usuarios': typeof AuthenticatedDashboardAdminUsuariosRoute
   '/dashboard/administracion/alertas': typeof AuthenticatedDashboardAdministracionAlertasRoute
   '/dashboard/administracion/auxiliar-bancos': typeof AuthenticatedDashboardAdministracionAuxiliarBancosRoute
+  '/dashboard/administracion/avance': typeof AuthenticatedDashboardAdministracionAvanceRoute
   '/dashboard/administracion/compromisos': typeof AuthenticatedDashboardAdministracionCompromisosRoute
   '/dashboard/administracion/conciliacion': typeof AuthenticatedDashboardAdministracionConciliacionRoute
   '/dashboard/administracion/conciliacion-bancaria': typeof AuthenticatedDashboardAdministracionConciliacionBancariaRoute
@@ -1929,6 +1937,7 @@ export interface FileRoutesByTo {
   '/dashboard/admin/usuarios': typeof AuthenticatedDashboardAdminUsuariosRoute
   '/dashboard/administracion/alertas': typeof AuthenticatedDashboardAdministracionAlertasRoute
   '/dashboard/administracion/auxiliar-bancos': typeof AuthenticatedDashboardAdministracionAuxiliarBancosRoute
+  '/dashboard/administracion/avance': typeof AuthenticatedDashboardAdministracionAvanceRoute
   '/dashboard/administracion/compromisos': typeof AuthenticatedDashboardAdministracionCompromisosRoute
   '/dashboard/administracion/conciliacion': typeof AuthenticatedDashboardAdministracionConciliacionRoute
   '/dashboard/administracion/conciliacion-bancaria': typeof AuthenticatedDashboardAdministracionConciliacionBancariaRoute
@@ -2152,6 +2161,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/admin/usuarios': typeof AuthenticatedDashboardAdminUsuariosRoute
   '/_authenticated/dashboard/administracion/alertas': typeof AuthenticatedDashboardAdministracionAlertasRoute
   '/_authenticated/dashboard/administracion/auxiliar-bancos': typeof AuthenticatedDashboardAdministracionAuxiliarBancosRoute
+  '/_authenticated/dashboard/administracion/avance': typeof AuthenticatedDashboardAdministracionAvanceRoute
   '/_authenticated/dashboard/administracion/compromisos': typeof AuthenticatedDashboardAdministracionCompromisosRoute
   '/_authenticated/dashboard/administracion/conciliacion': typeof AuthenticatedDashboardAdministracionConciliacionRoute
   '/_authenticated/dashboard/administracion/conciliacion-bancaria': typeof AuthenticatedDashboardAdministracionConciliacionBancariaRoute
@@ -2383,6 +2393,7 @@ export interface FileRouteTypes {
     | '/dashboard/admin/usuarios'
     | '/dashboard/administracion/alertas'
     | '/dashboard/administracion/auxiliar-bancos'
+    | '/dashboard/administracion/avance'
     | '/dashboard/administracion/compromisos'
     | '/dashboard/administracion/conciliacion'
     | '/dashboard/administracion/conciliacion-bancaria'
@@ -2611,6 +2622,7 @@ export interface FileRouteTypes {
     | '/dashboard/admin/usuarios'
     | '/dashboard/administracion/alertas'
     | '/dashboard/administracion/auxiliar-bancos'
+    | '/dashboard/administracion/avance'
     | '/dashboard/administracion/compromisos'
     | '/dashboard/administracion/conciliacion'
     | '/dashboard/administracion/conciliacion-bancaria'
@@ -2833,6 +2845,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/admin/usuarios'
     | '/_authenticated/dashboard/administracion/alertas'
     | '/_authenticated/dashboard/administracion/auxiliar-bancos'
+    | '/_authenticated/dashboard/administracion/avance'
     | '/_authenticated/dashboard/administracion/compromisos'
     | '/_authenticated/dashboard/administracion/conciliacion'
     | '/_authenticated/dashboard/administracion/conciliacion-bancaria'
@@ -3210,6 +3223,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard/administracion/auxiliar-bancos'
       fullPath: '/dashboard/administracion/auxiliar-bancos'
       preLoaderRoute: typeof AuthenticatedDashboardAdministracionAuxiliarBancosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dashboard/administracion/avance': {
+      id: '/_authenticated/dashboard/administracion/avance'
+      path: '/dashboard/administracion/avance'
+      fullPath: '/dashboard/administracion/avance'
+      preLoaderRoute: typeof AuthenticatedDashboardAdministracionAvanceRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/dashboard/administracion/compromisos': {
@@ -4959,6 +4979,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardAdminUsuariosRoute: typeof AuthenticatedDashboardAdminUsuariosRoute
   AuthenticatedDashboardAdministracionAlertasRoute: typeof AuthenticatedDashboardAdministracionAlertasRoute
   AuthenticatedDashboardAdministracionAuxiliarBancosRoute: typeof AuthenticatedDashboardAdministracionAuxiliarBancosRoute
+  AuthenticatedDashboardAdministracionAvanceRoute: typeof AuthenticatedDashboardAdministracionAvanceRoute
   AuthenticatedDashboardAdministracionCompromisosRoute: typeof AuthenticatedDashboardAdministracionCompromisosRoute
   AuthenticatedDashboardAdministracionConciliacionRoute: typeof AuthenticatedDashboardAdministracionConciliacionRoute
   AuthenticatedDashboardAdministracionConciliacionBancariaRoute: typeof AuthenticatedDashboardAdministracionConciliacionBancariaRoute
@@ -5140,6 +5161,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedDashboardAdministracionAlertasRoute,
   AuthenticatedDashboardAdministracionAuxiliarBancosRoute:
     AuthenticatedDashboardAdministracionAuxiliarBancosRoute,
+  AuthenticatedDashboardAdministracionAvanceRoute:
+    AuthenticatedDashboardAdministracionAvanceRoute,
   AuthenticatedDashboardAdministracionCompromisosRoute:
     AuthenticatedDashboardAdministracionCompromisosRoute,
   AuthenticatedDashboardAdministracionConciliacionRoute:
