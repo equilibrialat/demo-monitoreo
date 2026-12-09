@@ -122,6 +122,38 @@ function createQueryProxy(
   });
 }
 
+/**
+ * DEMO-56 · Cupo de consultas simultáneas a la base.
+ * Al entrar a un perfil, el Inicio y el menú disparaban ~30 consultas a la vez.
+ * La base de la demo es la instancia más chica: con 30 a la vez se atoraba
+ * (consultas de 100 ms pasaban a 10-25 s y algunas fallaban por tiempo).
+ * Con un cupo de 4 en paralelo cada consulta corre a su velocidad normal y la
+ * página termina antes. Solo aplica a datos (/rest/v1); el login no espera.
+ */
+const CUPO_CONSULTAS = 4;
+let enCurso = 0;
+const enEspera: Array<() => void> = [];
+function liberar() {
+  // El cupo pasa directo a la siguiente consulta en espera (sin soltarlo).
+  const siguiente = enEspera.shift();
+  if (siguiente) siguiente();
+  else enCurso--;
+}
+async function fetchConCupo(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+  if (!url.includes("/rest/v1/")) return fetch(input, init);
+  if (enCurso >= CUPO_CONSULTAS) {
+    await new Promise<void>((r) => enEspera.push(r));
+  } else {
+    enCurso++;
+  }
+  try {
+    return await fetch(input, init);
+  } finally {
+    liberar();
+  }
+}
+
 function createSupabaseClient() {
   // Use import.meta.env for client-side (Vite build-time replacement)
   // Fall back to process.env for SSR (server-side rendering)
@@ -140,6 +172,7 @@ function createSupabaseClient() {
   }
 
   return createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    global: { fetch: fetchConCupo },
     auth: {
       storage: brokeredPreviewStorage(),
       persistSession: true,
