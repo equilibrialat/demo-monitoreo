@@ -49,7 +49,7 @@ export function MecAReportPanel(props: MecAReportPanelProps) {
     if (initialEntidadId) setEntidadId(initialEntidadId);
   }, [initialEntidadId]);
   // ZOOM-07: sin entidad elegida NO se cae a la primera de la lista (mostraba
-  // COFIDE al entrar a validar). Sin selección → estado vacío intencional.
+  // otra entidad al entrar a validar). Sin selección → estado vacío intencional.
 
   const { data: rows } = useQuery({
     queryKey: ["meca-report", entidadId, periodo],

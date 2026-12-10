@@ -39,9 +39,8 @@ function Page() {
     const pagado = Math.round(ppto * (0.35 + ((i % 5) * 0.1)));
     const comprometido = Math.round((ppto - pagado) * 0.6);
     const saldo = ppto - pagado - comprometido;
-    const sobreflag = /PALMITO/i.test(e.nombre) ? -11000 : /COOPAIN/i.test(e.nombre) ? -3600 : saldo;
-    const riesgo = sobreflag < 0 ? "Sobregiro" : saldo < ppto * 0.1 ? "Ajustado" : "Sin riesgo";
-    return { ...e, ppto, pagado, comprometido, saldo: sobreflag, riesgo };
+    const riesgo = saldo < 0 ? "Sobregiro" : saldo < ppto * 0.1 ? "Ajustado" : "Sin riesgo";
+    return { ...e, ppto, pagado, comprometido, saldo, riesgo };
   });
 
   const totPpto = rows.reduce((a, r) => a + r.ppto, 0);
@@ -109,13 +108,16 @@ function Page() {
         </div>
       </CardContent></Card>
 
-      <div className="rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-900">
-        <div className="text-sm font-semibold mb-1 flex items-center gap-1"><AlertTriangle className="h-4 w-4" />Notas de gestión</div>
-        <ul className="list-disc pl-5 space-y-0.5">
-          <li><b>PALMITO UNICA</b> — sobregiro estimado de S/ 11,000. Requiere reasignación inmediata.</li>
-          <li><b>COOPAIN</b> — sobregiro de S/ 3,600 agravado por contrapartida insuficiente (déficit S/ 3,867).</li>
-        </ul>
-      </div>
+      {rows.some((r) => r.riesgo === "Sobregiro") && (
+        <div className="rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-900">
+          <div className="text-sm font-semibold mb-1 flex items-center gap-1"><AlertTriangle className="h-4 w-4" />Notas de gestión</div>
+          <ul className="list-disc pl-5 space-y-0.5">
+            {rows.filter((r) => r.riesgo === "Sobregiro").map((r) => (
+              <li key={r.id}><b>{r.nombre}</b>: sobregiro estimado de {fmtSoles(-r.saldo)}. Necesita una reasignación.</li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="flex flex-wrap gap-2">
         <Button size="sm" variant="destructive"><ShieldAlert className="h-3.5 w-3.5 mr-1" />Escalar sobregiros</Button>

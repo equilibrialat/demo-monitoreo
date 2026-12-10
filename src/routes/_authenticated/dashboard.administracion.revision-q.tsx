@@ -75,14 +75,14 @@ function Page() {
       <section>
         <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-2">Modalidad Productiva — informe financiero ({mecB.length})</h2>
         <div className="space-y-2">
-          {mecB.map((e, idx) => <EntidadMecB key={e.id} entidad={e} simulateDescuadre={idx === 0 || /APAGAM/i.test(e.nombre) ? 1840 : /COOPAIN/i.test(e.nombre) ? 3867 : 0} esContrapartidaDef={/COOPAIN/i.test(e.nombre)} />)}
+          {mecB.map((e, idx) => <EntidadMecB key={e.id} entidad={e} simulateDescuadre={idx === 0 ? 1840 : 0} esContrapartidaDef={false} />)}
         </div>
       </section>
 
       <section>
         <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-2">Modalidad Institucional — informe financiero ({mecA.length})</h2>
         <div className="space-y-2">
-          {mecA.map((e) => <EntidadMecA key={e.id} entidad={e} pendiente={/COFIDE/i.test(e.nombre)} />)}
+          {mecA.map((e) => <EntidadMecA key={e.id} entidad={e} pendiente={false} />)}
         </div>
       </section>
     </div>
