@@ -25,7 +25,7 @@ import { InicioPrograma } from "@/components/inicio-programa";
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/")({
   component: Page,
-  head: () => ({ meta: [{ title: "Panel MEL — Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Panel MEL · Monitoreo demo" }] }),
 });
 
 function Page() {

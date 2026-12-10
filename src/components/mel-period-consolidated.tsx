@@ -184,7 +184,7 @@ export function MelPeriodConsolidated({
       case "enviado":
         return {
           texto: c.paso ? perfilPeldanoLabel(c.paso.perfil_requerido) : "En revisión",
-          sub: c.paso?.es_paso_final ? "peldaño final" : "",
+          sub: c.paso?.es_paso_final ? "paso final" : "",
         };
       case "observado":
         return {
@@ -478,7 +478,7 @@ function EntidadMotorHistorial({ cabeceras }: { cabeceras: Array<{ tipo: TipoRep
   if (cabeceras.length === 0) {
     return (
       <div className="rounded-md border border-dashed px-4 py-3 text-xs text-muted-foreground">
-        Sin reportes en el motor de no-objeción para este período (aún no enviados).
+        No hay reportes enviados en este período.
       </div>
     );
   }
@@ -624,7 +624,7 @@ function EntidadReportePeriodoDetalle({ entidadId, periodo, actMap }: { entidadI
     return (
       <div className="rounded-md border border-dashed px-4 py-4 text-xs text-muted-foreground">
         La entidad aún no reporta este periodo. La fecha límite se mostrará aquí
-        cuando exista el calendario de reportes (BD-1).
+        cuando exista el calendario de reportes.
       </div>
     );
   }

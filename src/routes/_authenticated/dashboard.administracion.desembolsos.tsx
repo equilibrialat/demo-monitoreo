@@ -29,7 +29,7 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/dashboard/administracion/desembolsos")({
   component: Page,
-  head: () => ({ meta: [{ title: "Remesas — Administración" }] }),
+  head: () => ({ meta: [{ title: "Remesas · Administración" }] }),
 });
 
 const fmtUsd = (n: number | null | undefined) =>

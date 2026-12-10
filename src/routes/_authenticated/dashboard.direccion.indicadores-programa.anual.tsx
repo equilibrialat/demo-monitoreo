@@ -3,5 +3,5 @@ import { DireccionIndicadoresProgramaPanel } from "@/components/indicadores-prog
 
 export const Route = createFileRoute("/_authenticated/dashboard/direccion/indicadores-programa/anual")({
   component: () => <DireccionIndicadoresProgramaPanel tipo_periodo="anual" />,
-  head: () => ({ meta: [{ title: "Indicadores de Programa · anual — Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Indicadores de Programa · anual · Monitoreo demo" }] }),
 });

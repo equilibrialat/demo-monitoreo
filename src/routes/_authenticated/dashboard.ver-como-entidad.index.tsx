@@ -195,8 +195,8 @@ function SelectorBody({
             <p style={{ margin: 0, fontSize: 15, color: C.textoSecundario }}>
               Entras a la plataforma tal como la ve esa entidad: su mismo menú y sus mismas
               pantallas, con todo lo que ha cargado hasta hoy, incluidos borradores y alertas. Solo
-              puedes mirar y descargar: nada se guarda, se envía ni se borra. Para aprobar u
-              observar, usa tu menú de Informes.
+              puedes mirar y descargar, y nada se guarda, se envía ni se borra. Para dar la no
+              objeción u observar, usa tu menú de Informes.
             </p>
           </div>
         </div>

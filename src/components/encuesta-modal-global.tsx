@@ -201,13 +201,13 @@ function ModalEncuesta({
             )}
             {encuesta.obligatoria && !verComo && (
               <p className="mt-2 text-xs font-medium text-foreground">
-                Esta encuesta es obligatoria: responda para seguir usando la plataforma. Basta una
+                Esta encuesta es obligatoria. Respóndela para seguir usando la plataforma. Basta una
                 respuesta por entidad.
               </p>
             )}
             {verComo && (
               <p className="mt-2 rounded-md border border-amber-300 bg-amber-50 p-2 text-xs text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100">
-                Está en «Ver como…»: puede cerrar este aviso. No responda en nombre de la entidad.
+                Estás en «Ver como…». Puedes cerrar este aviso, pero no respondas en nombre de la entidad.
               </p>
             )}
             {cerrable && (

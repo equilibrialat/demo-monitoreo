@@ -835,7 +835,7 @@ export function EditorEncuesta({ id }: { id: string }) {
                 </p>
                 {destino.reales + destino.prueba === 0 && (
                   <p className="text-destructive">
-                    No hay ninguna entidad destinataria: revise el mecanismo y las entidades.
+                    No hay ninguna entidad destinataria. Revisa el mecanismo y las entidades.
                   </p>
                 )}
                 {sinInicio && (

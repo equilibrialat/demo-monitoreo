@@ -16,7 +16,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/direccion/alerta
     return out;
   },
   component: Alertas,
-  head: () => ({ meta: [{ title: "Alertas del programa — Monitoreo" }] }),
+  head: () => ({ meta: [{ title: "Alertas del programa · Monitoreo" }] }),
 });
 
 type AlertaRow = {

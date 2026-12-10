@@ -13,7 +13,7 @@ import { fetchMetasActividad, type MetaActividad } from "@/lib/metas-actividad";
 
 export const Route = createFileRoute("/_authenticated/dashboard/coordinador-cadenas/planificaciones")({
   component: Page,
-  head: () => ({ meta: [{ title: "Planificaciones — Modalidad Productiva" }] }),
+  head: () => ({ meta: [{ title: "Planificaciones · Modalidad Productiva" }] }),
 });
 
 type Resultado = { id: string; codigo: string; descripcion: string };
@@ -266,7 +266,7 @@ function Page() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Planificaciones — Mecanismo B</h1>
-        <p className="text-sm text-muted-foreground">Consulta de solo lectura del Marco Lógico, cronograma y presupuesto por entidad Mec B — línea base para la validación de 1er nivel.</p>
+        <p className="text-sm text-muted-foreground">Consulta de solo lectura del Marco Lógico, cronograma y presupuesto por entidad Mec B. Sirve de línea base para la validación de 1.er nivel.</p>
       </div>
 
       <Card>
@@ -286,7 +286,7 @@ function Page() {
           <div className="flex items-center justify-between gap-4 flex-wrap">
             <div>
               <CardTitle className="text-sm uppercase tracking-wide text-muted-foreground">Línea base de la entidad</CardTitle>
-              <p className="text-xs text-muted-foreground mt-1">Vista de solo lectura idéntica a la del perfil Entidad Implementadora (P1).</p>
+              <p className="text-xs text-muted-foreground mt-1">Vista de solo lectura igual a la que ve la entidad implementadora.</p>
             </div>
             <div className="w-72">
               <Select value={entidadId ?? ""} onValueChange={(v) => setEntidadId(v || null)}>

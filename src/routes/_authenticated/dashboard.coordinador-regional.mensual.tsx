@@ -11,7 +11,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/coordinador-regi
     entidad: typeof s.entidad === "string" ? s.entidad : undefined,
     periodo: typeof s.periodo === "string" ? s.periodo : undefined,
   }),
-  head: () => ({ meta: [{ title: "No objeción · Mensual — Monitoreo" }] }),
+  head: () => ({ meta: [{ title: "No objeción · Mensual · Monitoreo" }] }),
 });
 
 function Page() {
@@ -22,7 +22,7 @@ function Page() {
     <MensualBandejaRevisor
       perfil="coordinador_regional"
       titulo="No objeción · Reporte mensual (Mec B)"
-      descripcion="Primer peldaño de revisión de los reportes mensuales de las entidades de tu región. Al dar la no objeción, el reporte pasa a Coordinación de Cadenas de Valor."
+      descripcion="Primera revisión de los reportes mensuales de las entidades de tu región. Al dar la no objeción, el reporte pasa a Coordinación de Cadenas de Valor."
       aprobarLabel="Dar no objeción"
     />
     {/* FE-C2: consulta por estado, borradores incluidos, en lectura. */}

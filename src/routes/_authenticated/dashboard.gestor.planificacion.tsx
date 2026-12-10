@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 
 export const Route = createFileRoute("/_authenticated/dashboard/gestor/planificacion")({
   component: Page,
-  head: () => ({ meta: [{ title: "Planificación — Monitoreo" }] }),
+  head: () => ({ meta: [{ title: "Planificación · Monitoreo" }] }),
 });
 
 type Resultado = { id: string; codigo: string; descripcion: string };
@@ -234,7 +234,7 @@ function Page() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Planificación de iniciativas</h1>
-        <p className="text-sm text-muted-foreground">Consulta de solo lectura del Marco Lógico, cronograma y presupuesto por iniciativa Mec A — línea base para la validación de 1er nivel.</p>
+        <p className="text-sm text-muted-foreground">Consulta de solo lectura del Marco Lógico, cronograma y presupuesto por iniciativa Mec A. Sirve de línea base para la validación de 1.er nivel.</p>
       </div>
 
       <Card>
@@ -276,7 +276,7 @@ function Page() {
           <div className="flex items-center justify-between gap-4 flex-wrap">
             <div>
               <CardTitle className="text-sm uppercase tracking-wide text-muted-foreground">Línea base de la iniciativa</CardTitle>
-              <p className="text-xs text-muted-foreground mt-1">Vista de solo lectura idéntica a la del perfil Entidad Implementadora (P1).</p>
+              <p className="text-xs text-muted-foreground mt-1">Vista de solo lectura igual a la que ve la entidad implementadora.</p>
             </div>
             <div className="w-72">
               <Select value={entidadId ?? ""} onValueChange={(v) => setEntidadId(v || null)}>

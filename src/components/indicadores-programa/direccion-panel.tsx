@@ -229,7 +229,7 @@ export function DireccionIndicadoresProgramaPanel({ tipo_periodo }: { tipo_perio
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-xl font-semibold">Indicadores de Programa · {tipoLabel(tipo_periodo)}</h1>
-          <p className="text-sm text-muted-foreground">Vista ejecutiva — solo lectura.</p>
+          <p className="text-sm text-muted-foreground">Vista ejecutiva en solo lectura.</p>
         </div>
         <div className="flex items-end gap-2">
           <div className="flex flex-col gap-1">

@@ -10,7 +10,7 @@ import { INFORMES_URL } from "@/lib/informes";
 export const Route = createFileRoute("/_authenticated/dashboard/informes/")({
   component: () => <PaginaInformes base={INFORMES_URL} />,
   head: () => ({
-    meta: [{ title: "Informes — Monitoreo demo" }],
+    meta: [{ title: "Informes · Monitoreo demo" }],
     links: INTER_LINKS,
   }),
 });

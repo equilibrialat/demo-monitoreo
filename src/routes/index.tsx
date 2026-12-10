@@ -159,9 +159,9 @@ function Landing() {
               ¿Con qué perfil quieres entrar?
             </h2>
             <p className="mt-2.5 max-w-3xl text-[17px] text-slate-600">
-              Cada perfil es una pieza del mismo circuito: lo que envía el socio lo revisa
-              Monitoreo, lo valida Administración y lo ve el Donante. Puedes cambiar de perfil
-              cuando quieras.
+              Los cuatro perfiles trabajan sobre la misma información. Lo que envía el socio lo
+              revisa Monitoreo, lo valida Administración y lo ve el Donante. Puedes cambiar de
+              perfil cuando quieras.
             </p>
             <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {PERFILES.map((p) => (
@@ -177,11 +177,11 @@ function Landing() {
             {[
               [
                 "Entras sin contraseña",
-                "Un clic en el perfil y ya estás dentro, con un recorrido guiado que te muestra lo principal.",
+                "Con un clic en el perfil entras a la demo, y un recorrido guiado te muestra las pantallas principales.",
               ],
               [
                 "Cambias de perfil cuando quieras",
-                "Al cerrar sesión vuelves a esta página para mirar el mismo programa desde otro lugar.",
+                "Al cerrar sesión vuelves a esta página y puedes entrar con otro perfil para ver el mismo programa.",
               ],
               [
                 "Puedes tocar todo",

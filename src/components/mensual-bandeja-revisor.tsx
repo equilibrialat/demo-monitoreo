@@ -159,7 +159,7 @@ export function MensualBandejaRevisor({
             <p className="text-sm text-muted-foreground">
               Reporte mensual · {formatPeriodo("mensual", sel.periodo)}
               {sel.mecanismo ? ` · Mecanismo ${sel.mecanismo}` : ""}
-              {sel.es_paso_final ? " · peldaño final" : ""}
+              {sel.es_paso_final ? " · paso final" : ""}
             </p>
           </div>
           <Button variant="ghost" size="sm" onClick={() => { setSel(null); setObs(""); }}>

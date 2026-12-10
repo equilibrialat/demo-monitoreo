@@ -61,7 +61,7 @@ const SECCIONES_FIN: { value: SeccionReporte; label: string }[] = [
 // Estado legible de la OTRA ruta, para la nota de contexto del revisor.
 function notaOtraRuta(estado: string | null | undefined): string {
   if (!estado || estado === "no_iniciado") return "aún no iniciado";
-  if (estado === "en_progreso") return "en borrador — la entidad aún no lo envió";
+  if (estado === "en_progreso") return "en borrador, la entidad aún no lo envía";
   if (estado === "enviado" || estado === "en_revision") return "en revisión";
   if (estado === "observado") return "observado (devuelto a la entidad)";
   if (estado === "aprobado") return "aprobado";
@@ -224,7 +224,7 @@ export function TrimestralBandejaRevisor({
             <p className="text-sm text-muted-foreground">
               Informe trimestral · <span className="font-medium">{trackLabel(sel.tipo_reporte)}</span> · {formatPeriodo("trimestral", sel.periodo)}
               {sel.mecanismo ? ` · Mecanismo ${sel.mecanismo}` : ""}
-              {sel.es_paso_final ? " · peldaño final" : ""}
+              {sel.es_paso_final ? " · paso final" : ""}
             </p>
           </div>
           <Button variant="ghost" size="sm" onClick={() => { setSel(null); setObs(""); }}>
@@ -238,7 +238,7 @@ export function TrimestralBandejaRevisor({
           <span className="font-semibold">Estás revisando: {trackLabel(sel.tipo_reporte).toUpperCase()}.</span>{" "}
           Tu {decision} (o devolución) aplica <span className="font-medium">solo a esta ruta</span>.
           <span className="block text-xs text-muted-foreground mt-0.5">
-            El informe {trackLabel(otherTipo)} de este trimestre está: <span className="font-medium">{notaOtraRuta(otherCab?.estado)}</span> — se aprueba por su lado.
+            El informe {trackLabel(otherTipo)} de este trimestre está: <span className="font-medium">{notaOtraRuta(otherCab?.estado)}</span>. Se revisa por separado.
           </span>
         </div>
 
@@ -333,7 +333,7 @@ export function TrimestralBandejaRevisor({
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent className="max-w-xs">
-                    Observar = devolver a la entidad con observaciones para que corrija y reenvíe.
+                    Observar significa devolver el informe a la entidad con observaciones para que lo corrija y lo reenvíe.
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>

@@ -3,7 +3,7 @@ import { TrimestralBandejaRevisor } from "@/components/trimestral-bandeja-reviso
 
 export const Route = createFileRoute("/_authenticated/dashboard/administracion/trimestral")({
   component: Comp,
-  head: () => ({ meta: [{ title: "Validación trimestral — Administración" }] }),
+  head: () => ({ meta: [{ title: "Validación trimestral · Administración" }] }),
 });
 
 function Comp() {

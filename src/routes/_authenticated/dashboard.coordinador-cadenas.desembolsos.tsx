@@ -22,7 +22,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/coordinador-cade
     throw redirect({ to: "/dashboard/coordinador-cadenas" });
   },
   component: Page,
-  head: () => ({ meta: [{ title: "Desembolsos — Monitoreo" }] }),
+  head: () => ({ meta: [{ title: "Desembolsos · Monitoreo" }] }),
 });
 
 function currentQuarter() { const d = new Date(); return `${d.getFullYear()}-Q${Math.floor(d.getMonth()/3)+1}`; }

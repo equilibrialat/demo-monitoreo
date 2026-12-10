@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/mel/indicadores-
         <CicloIndicadores paso="recoger" />
         <PuertasRecoger activa="tramas" />
         <p className="rounded-lg border border-border bg-muted/40 px-4 py-2.5 text-sm text-slate-700">
-          La trama es la fuente oficial: al importarla, el aporte de cada entidad entra con no objeción y las gráficas del
+          La trama es la fuente oficial. Al importarla, el aporte de cada entidad entra con no objeción y las gráficas del
           tablero se actualizan. Para probar, usa los Excel ficticios de la demo (R2.I5 y R2.P5.I2, tercer trimestre).
         </p>
       </div>

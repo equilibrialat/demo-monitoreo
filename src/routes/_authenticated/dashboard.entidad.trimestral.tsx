@@ -56,7 +56,7 @@ const MOSTRAR_FINANCIERO_POR_PRODUCTO = false;
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/trimestral")({
   component: Page,
-  head: () => ({ meta: [{ title: "Informe trimestral — Socio implementador · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Informe trimestral · Socio implementador · Monitoreo demo" }] }),
 });
 
 type Estado = "no_iniciado" | "en_progreso" | "enviado" | "en_revision" | "observado" | "aprobado";
@@ -2126,7 +2126,7 @@ function Panel({
               </Button>
               <span className="text-xs text-muted-foreground">
                 {estadoFin === "enviado" || estadoFin === "en_revision"
-                  ? "Financiero en revisión — edición bloqueada."
+                  ? "Financiero en revisión. La edición está bloqueada."
                   : estadoFin === "aprobado"
                   ? "Financiero aprobado."
                   : estadoFin === "observado"
@@ -2295,7 +2295,7 @@ function Panel({
           {/* Resumen por resultado (4-dic-2026): etiqueta roja solo cuando la caja es editable. */}
           {!bloqueado && !resumenEsperaIA && (
             <div className="text-xs font-semibold text-destructive">
-              Diferenciado por resultado - Este campo es editable (no borrar el código de resultado propuesto por la IA).
+              Diferenciado por resultado. Puedes editar este campo, pero no borres el código de resultado que propuso la IA.
             </div>
           )}
         </CardHeader>
@@ -2935,7 +2935,7 @@ function Panel({
                   </div>
                   {unica && (
                     <div className="text-[11px] text-amber-700 italic">
-                      Total de la iniciativa — se registra una sola vez y se edita si cambia (no se suma entre trimestres).
+                      Total de la iniciativa. Se registra una sola vez, se edita si cambia y no se suma entre trimestres.
                     </div>
                   )}
                   <Textarea rows={2} placeholder="Detalle (opcional)" value={row.detalle} disabled={bloqueado}

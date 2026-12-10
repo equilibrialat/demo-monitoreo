@@ -233,7 +233,7 @@ export function ProductoConocimientoFormFields({
                   className="block w-full px-2 py-1.5 text-left text-xs hover:bg-muted"
                   onClick={() => onPickSugerencia(p)}
                 >
-                  {p.nombre?.trim() ? p.nombre : "(sin nombre — completar)"}
+                  {p.nombre?.trim() ? p.nombre : "(sin nombre, complétalo)"}
                   <span className="text-muted-foreground"> · {p.estado ?? "—"}</span>
                 </button>
               ))}
@@ -317,7 +317,7 @@ export function ProductoConocimientoFormFields({
           <Input value={form.url} placeholder="https://…"
             onChange={(e) => setForm((f) => ({ ...f, url: e.target.value }))} />
           <p className="mt-1 text-[11px] text-muted-foreground">
-            Enlace permanente en Google Drive, OneDrive, SharePoint, Dropbox o repositorio institucional. Debe permitir ver y descargar. No usar enlaces temporales ni de transferencia (p. ej. WeTransfer).
+            Enlace permanente en Google Drive, OneDrive, SharePoint, Dropbox o repositorio institucional. Debe permitir ver y descargar. No uses enlaces temporales ni de transferencia (por ejemplo, WeTransfer).
           </p>
         </div>
 

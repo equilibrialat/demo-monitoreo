@@ -7,7 +7,7 @@ import { BancosPendientesCierre } from "@/components/bancos-pendientes-cierre";
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/bancos/conciliacion")({
   component: BancosConciliacionEntidadPage,
-  head: () => ({ meta: [{ title: "Conciliación Bancaria — Socio implementador" }] }),
+  head: () => ({ meta: [{ title: "Conciliación Bancaria · Socio implementador" }] }),
 });
 
 // ML-02: exportada para "Ver como entidad". En modo lectura la conciliación va

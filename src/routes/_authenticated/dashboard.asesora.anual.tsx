@@ -7,7 +7,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/asesora/anual")(
     entidad: typeof s.entidad === "string" && s.entidad ? s.entidad : undefined,
   }),
   component: Comp,
-  head: () => ({ meta: [{ title: "No objeción · Anual — Monitoreo" }] }),
+  head: () => ({ meta: [{ title: "No objeción · Anual · Monitoreo" }] }),
 });
 
 // FE-C3: cadena anual Mec A (P75): asesora → MEL → Dirección.

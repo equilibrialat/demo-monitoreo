@@ -19,7 +19,7 @@ import { fetchCulminadosF, QK_TABLERO_F } from "@/lib/tablero-productos";
 
 export const Route = createFileRoute("/_authenticated/dashboard/administracion/contratos-vigentes")({
   component: Page,
-  head: () => ({ meta: [{ title: "Contratos vigentes — Administración" }] }),
+  head: () => ({ meta: [{ title: "Contratos vigentes · Administración" }] }),
 });
 
 // REC-09 — Tablero read-only multi-entidad de contratos vigentes para
@@ -329,8 +329,8 @@ function Page() {
             <p className="text-sm text-muted-foreground">Cargando…</p>
           ) : contratosQ.isError ? (
             <p className="text-sm text-red-700">
-              No se pudieron cargar los contratos. Si el problema persiste, puede tratarse de un
-              permiso de lectura (RLS) del rol de administración sobre las entidades supervisadas.
+              No se pudieron cargar los contratos. Si el problema persiste, puede faltar un
+              permiso de lectura del perfil de Administración sobre las entidades supervisadas.
             </p>
           ) : rows.length === 0 ? (
             <p className="text-sm text-muted-foreground">

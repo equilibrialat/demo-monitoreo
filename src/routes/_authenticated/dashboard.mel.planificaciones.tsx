@@ -8,7 +8,7 @@ import { PlanificacionesResumenTabla } from "@/components/planificaciones-resume
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/planificaciones")({
   component: Page,
-  head: () => ({ meta: [{ title: "Planificaciones — Monitoreo" }] }),
+  head: () => ({ meta: [{ title: "Planificaciones · Monitoreo" }] }),
 });
 
 function Page() {
@@ -29,7 +29,7 @@ function Page() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Planificaciones</h1>
-        <p className="text-sm text-muted-foreground">Consulta de solo lectura de la planificación operativa y financiera de cada entidad — línea base para la validación de coherencia.</p>
+        <p className="text-sm text-muted-foreground">Consulta de solo lectura de la planificación operativa y financiera de cada entidad. Sirve de línea base para la validación de coherencia.</p>
       </div>
 
       <Card>

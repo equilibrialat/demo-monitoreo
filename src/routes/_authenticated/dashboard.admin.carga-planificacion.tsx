@@ -111,8 +111,8 @@ function Page() {
       <div>
         <h1 className="text-2xl font-bold text-foreground">Carga de planificación</h1>
         <p className="text-sm text-muted-foreground">
-          Sube el JSON del extractor de planificación, previsualiza los conteos y el cuadre, y
-          confirma. La carga es idempotente por entidad: re-subir la misma entidad no duplica.
+          Sube el archivo JSON que genera el extractor de planificación, revisa los conteos y el
+          cuadre en la vista previa, y confirma. Si vuelves a subir la misma entidad, sus datos no se duplican.
         </p>
       </div>
 

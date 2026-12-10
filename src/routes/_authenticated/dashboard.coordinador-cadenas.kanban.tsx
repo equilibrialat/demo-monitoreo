@@ -4,7 +4,7 @@ import { TableroProductos } from "@/components/tablero-productos";
 // Tablero de productos (opción F), en lectura. La vista le entrega solo el Mecanismo B.
 export const Route = createFileRoute("/_authenticated/dashboard/coordinador-cadenas/kanban")({
   component: Page,
-  head: () => ({ meta: [{ title: "Tablero de productos — Monitoreo · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Tablero de productos · Monitoreo · Monitoreo demo" }] }),
 });
 
 function Page() {

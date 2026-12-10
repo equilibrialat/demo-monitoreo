@@ -20,7 +20,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/administracion/r
     throw redirect({ to: "/dashboard/administracion" });
   },
   component: Page,
-  head: () => ({ meta: [{ title: "Revisión trimestral — Administración" }] }),
+  head: () => ({ meta: [{ title: "Revisión trimestral · Administración" }] }),
 });
 
 const hojasInforme = [

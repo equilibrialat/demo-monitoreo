@@ -3,7 +3,7 @@ import { MensualBandejaRevisor } from "@/components/mensual-bandeja-revisor";
 
 export const Route = createFileRoute("/_authenticated/dashboard/coordinador-cadenas/mensual")({
   component: Page,
-  head: () => ({ meta: [{ title: "No objeción · Mensual — Monitoreo" }] }),
+  head: () => ({ meta: [{ title: "No objeción · Mensual · Monitoreo" }] }),
 });
 
 function Page() {

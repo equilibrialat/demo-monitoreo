@@ -17,7 +17,7 @@ import { InicioPrograma } from "@/components/inicio-programa";
 
 export const Route = createFileRoute("/_authenticated/dashboard/administracion/")({
   component: Page,
-  head: () => ({ meta: [{ title: "Panel — Administración" }] }),
+  head: () => ({ meta: [{ title: "Panel · Administración" }] }),
 });
 
 function Page() {

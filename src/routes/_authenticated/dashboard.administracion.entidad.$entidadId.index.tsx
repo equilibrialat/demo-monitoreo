@@ -5,7 +5,7 @@ export const Route = createFileRoute(
   "/_authenticated/dashboard/administracion/entidad/$entidadId/",
 )({
   component: Page,
-  head: () => ({ meta: [{ title: "Conciliación (lectura) — Administración · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Conciliación (lectura) · Administración · Monitoreo demo" }] }),
 });
 
 // Pestaña de aterrizaje del drill-in: conciliación bancaria en solo lectura

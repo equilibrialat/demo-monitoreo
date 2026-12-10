@@ -38,7 +38,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/gestor/semestral
     entidad: typeof s.entidad === "string" ? s.entidad : undefined,
     periodo: typeof s.periodo === "string" ? s.periodo : undefined,
   }),
-  head: () => ({ meta: [{ title: "Cierre semestral — Monitoreo" }] }),
+  head: () => ({ meta: [{ title: "Cierre semestral · Monitoreo" }] }),
 });
 
 const nowY = new Date().getFullYear();
@@ -280,7 +280,7 @@ function Page() {
         <div>
           <h1 className="text-2xl font-bold">Cierre semestral · Iniciativas Mec A</h1>
           <p className="text-sm text-muted-foreground">
-            Revisión del cierre semestral ({trimestres.join(" + ")}): metas vs ejecutado y balance
+            Revisión del cierre semestral ({trimestres.join(" + ")}): metas frente a lo ejecutado y balance
             presupuestal.
           </p>
         </div>
@@ -374,7 +374,7 @@ function Page() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Resumen semestral de metas vs ejecutado</CardTitle>
+              <CardTitle className="text-base">Resumen semestral de metas frente a lo ejecutado</CardTitle>
             </CardHeader>
             <CardContent>
               <Table>
@@ -554,7 +554,7 @@ function Page() {
               {pendientes > 0 && !yaResuelto && (
                 <p className="text-xs text-muted-foreground flex items-center gap-1">
                   <Check className="h-3 w-3" />
-                  Cierra los informes trimestrales pendientes antes de aprobar el cierre semestral.
+                  Cierra los informes trimestrales pendientes antes de dar la no objeción al cierre semestral.
                 </p>
               )}
             </CardContent>

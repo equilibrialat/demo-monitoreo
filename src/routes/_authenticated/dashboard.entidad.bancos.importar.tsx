@@ -60,7 +60,7 @@ import {
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/bancos/importar")({
   component: Page,
-  head: () => ({ meta: [{ title: "Importar auxiliar de bancos — Socio implementador" }] }),
+  head: () => ({ meta: [{ title: "Importar auxiliar de bancos · Socio implementador" }] }),
 });
 
 function Page() {

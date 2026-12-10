@@ -630,7 +630,7 @@ export function TdrForm({
               <span className="mt-0.5 block text-muted-foreground">
                 {mecanismo === "A"
                   ? "En el Mecanismo A esta marca no cambia la ruta de aprobación."
-                  : "Una consultoría estratégica suma un peldaño a la ruta de aprobación."}
+                  : "Una consultoría estratégica suma un paso a la ruta de aprobación."}
               </span>
             </span>
           </label>

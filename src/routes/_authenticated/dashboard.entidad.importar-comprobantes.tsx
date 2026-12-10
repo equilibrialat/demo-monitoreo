@@ -80,7 +80,7 @@ import {
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/importar-comprobantes")({
   component: Page,
   head: () => ({
-    meta: [{ title: "Importar comprobantes — Socio implementador · Monitoreo demo" }],
+    meta: [{ title: "Importar comprobantes · Socio implementador · Monitoreo demo" }],
   }),
 });
 

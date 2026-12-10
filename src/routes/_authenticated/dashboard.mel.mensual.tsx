@@ -12,7 +12,7 @@ import { demoDocxBlob } from "@/lib/demo-renombrar";
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/mensual")({
   component: Page,
-  head: () => ({ meta: [{ title: "Mensual consolidado — Monitoreo" }] }),
+  head: () => ({ meta: [{ title: "Mensual consolidado · Monitoreo" }] }),
 });
 
 function Page() {
@@ -132,7 +132,7 @@ function Page() {
           leídos del MOTOR de no-objeción, misma fuente que la entidad y los revisores. */}
       <MelPeriodConsolidated
         title="Consolidación mensual"
-        subtitle="Bandeja del mensual: estado y etapa por entidad (motor de no-objeción)"
+        subtitle="Bandeja del mensual: estado y etapa por entidad en el flujo de no objeción"
         periodo={m}
         mecanismo={mec}
         showEntityDrilldown

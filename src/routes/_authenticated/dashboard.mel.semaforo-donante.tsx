@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge";
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/semaforo-donante")({
   component: Page,
-  head: () => ({ meta: [{ title: "Semáforo SECO — Monitoreo · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Semáforo SECO · Monitoreo · Monitoreo demo" }] }),
 });
 
 /**
@@ -123,9 +123,9 @@ function Page() {
       <header>
         <h1 className="text-2xl font-bold">Semáforo SECO</h1>
         <p className="text-sm text-muted-foreground">
-          Ejecución consolidada del cofinanciamiento SECO por mecanismo y resultado — nivel financiero acumulado
-          (ejecutado + comprometido vs vigente) y físico acumulado (promedio entre entidades). {NOTA_ACUMULADO_FISICO} El desglose por año/trimestre financiero
-          llega con BD-2. Semáforo: rojo {LEYENDA_SEMAFORO.rojo}, amarillo {LEYENDA_SEMAFORO.amarillo}, verde{" "}
+          Ejecución consolidada del cofinanciamiento SECO por mecanismo y resultado: nivel financiero acumulado
+          (ejecutado + comprometido frente al vigente) y físico acumulado (promedio entre entidades). {NOTA_ACUMULADO_FISICO} El desglose financiero por año y trimestre
+          todavía no está disponible. Semáforo: rojo {LEYENDA_SEMAFORO.rojo}, amarillo {LEYENDA_SEMAFORO.amarillo}, verde{" "}
           {LEYENDA_SEMAFORO.verde}; gris sin avance.
         </p>
       </header>

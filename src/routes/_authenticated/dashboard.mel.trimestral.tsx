@@ -14,7 +14,7 @@ import { demoDocxBlob } from "@/lib/demo-renombrar";
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/trimestral")({
   component: Page,
-  head: () => ({ meta: [{ title: "Trimestral consolidado — Monitoreo" }] }),
+  head: () => ({ meta: [{ title: "Trimestral consolidado · Monitoreo" }] }),
 });
 
 /** Tiempo máximo para que el trimestral de una entidad arme su informe. */
@@ -162,7 +162,7 @@ function Page() {
           separado (cabeceras independientes). Solo lectura. */}
       <MelPeriodConsolidated
         title="Consolidación trimestral"
-        subtitle="Estado y etapa por entidad — técnico y financiero (motor de no-objeción)"
+        subtitle="Estado y etapa por entidad, técnico y financiero, en el flujo de no objeción"
         periodo={p}
         mecanismo={mec}
         showEntityDrilldown

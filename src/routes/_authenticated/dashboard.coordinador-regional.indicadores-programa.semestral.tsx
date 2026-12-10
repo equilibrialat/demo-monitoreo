@@ -3,5 +3,5 @@ import { CoordinadorIndicadoresProgramaPanel } from "@/components/indicadores-pr
 
 export const Route = createFileRoute("/_authenticated/dashboard/coordinador-regional/indicadores-programa/semestral")({
   component: () => <CoordinadorIndicadoresProgramaPanel tipo_periodo="semestral" role="regional" />,
-  head: () => ({ meta: [{ title: "Indicadores de Programa · semestral — Monitoreo" }] }),
+  head: () => ({ meta: [{ title: "Indicadores de Programa · semestral · Monitoreo" }] }),
 });

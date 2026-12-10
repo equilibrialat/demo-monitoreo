@@ -25,7 +25,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/gestor/anual")({
     entidad: typeof s.entidad === "string" ? s.entidad : undefined,
     anio: typeof s.anio === "string" ? s.anio : undefined,
   }),
-  head: () => ({ meta: [{ title: "Cierre anual — Monitoreo" }] }),
+  head: () => ({ meta: [{ title: "Cierre anual · Monitoreo" }] }),
 });
 
 const nowY = new Date().getFullYear();
@@ -185,7 +185,7 @@ function Page() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">Cierre anual · Iniciativas Mec A</h1>
-          <p className="text-sm text-muted-foreground">Revisión del cierre anual: metas vs ejecutado y balance presupuestal.</p>
+          <p className="text-sm text-muted-foreground">Revisión del cierre anual: metas frente a lo ejecutado y balance presupuestal.</p>
         </div>
         <div className="flex gap-2 items-center">
           <div className="w-64">
@@ -235,7 +235,7 @@ function Page() {
           </div>
 
           <Card>
-            <CardHeader><CardTitle className="text-base">Resumen anual de metas vs ejecutado</CardTitle></CardHeader>
+            <CardHeader><CardTitle className="text-base">Resumen anual de metas frente a lo ejecutado</CardTitle></CardHeader>
             <CardContent>
               <Table>
                 <TableHeader>
@@ -354,7 +354,7 @@ function Page() {
                 </TooltipProvider>
               </div>
               {pendientes > 0 && !yaResuelto && (
-                <p className="text-xs text-muted-foreground flex items-center gap-1"><Check className="h-3 w-3" />Cierra los informes trimestrales pendientes antes de aprobar el cierre anual.</p>
+                <p className="text-xs text-muted-foreground flex items-center gap-1"><Check className="h-3 w-3" />Cierra los informes trimestrales pendientes antes de dar la no objeción al cierre anual.</p>
               )}
             </CardContent>
           </Card>

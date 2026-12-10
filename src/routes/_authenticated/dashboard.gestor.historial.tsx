@@ -8,7 +8,7 @@ import { formatFechaHora } from "@/lib/fecha";
 
 export const Route = createFileRoute("/_authenticated/dashboard/gestor/historial")({
   component: Page,
-  head: () => ({ meta: [{ title: "Historial — Monitoreo" }] }),
+  head: () => ({ meta: [{ title: "Historial · Monitoreo" }] }),
 });
 
 function Page() {

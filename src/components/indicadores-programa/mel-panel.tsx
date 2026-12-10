@@ -315,7 +315,7 @@ function Panel({ tipo_periodo, userId: _userId }: { tipo_periodo: TipoPeriodo; u
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-xl font-semibold">Indicadores de Programa · {tipoLabel(tipo_periodo)}</h1>
-          <p className="text-sm text-muted-foreground">Vista consolidada MEL — todas las entidades del programa.</p>
+          <p className="text-sm text-muted-foreground">Vista consolidada de todas las entidades del programa.</p>
         </div>
         <div className="flex items-end gap-2">
           <div className="flex flex-col gap-1">
@@ -489,7 +489,7 @@ function Panel({ tipo_periodo, userId: _userId }: { tipo_periodo: TipoPeriodo; u
                         <Textarea
                           rows={4}
                           disabled={readOnly}
-                          placeholder="Ingrese el análisis consolidado para este indicador en el período seleccionado..."
+                          placeholder="Escribe el análisis consolidado de este indicador en el período seleccionado…"
                           value={e.analisis}
                           onChange={(ev) => setEdit(ind.codigo, { analisis: ev.target.value })}
                         />

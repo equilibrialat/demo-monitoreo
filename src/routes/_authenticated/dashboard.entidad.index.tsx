@@ -21,7 +21,7 @@ import {
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/")({
   component: InicioEntidad,
-  head: () => ({ meta: [{ title: "Inicio — Socio implementador · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Inicio · Socio implementador · Monitoreo demo" }] }),
 });
 
 export function fmtUSD(n: number | null | undefined) {
@@ -632,9 +632,9 @@ function saldoCopy(fuente: string): { nombre: string; descripcion: string; lectu
       descripcion: "Saldo real = vigente − ejecutado − comprometido. Lo que aún puede ejecutarse o reasignarse.",
       lectura: (
         <>
-          Si el periodo avanza y el saldo no baja, revise el{" "}
+          Si el periodo avanza y el saldo no baja, revisa el{" "}
           <a href="#desglose-resultado" className="font-medium text-foreground underline underline-offset-2">avance por resultado ↓</a>
-          {" "}y evalúe una <span data-link="reasignar" className="font-medium text-foreground underline underline-offset-2 cursor-pointer">reasignación →</span>.
+          {" "}y evalúa una <span data-link="reasignar" className="font-medium text-foreground underline underline-offset-2 cursor-pointer">reasignación →</span>.
         </>
       ),
       mostrarReasignar: true,
@@ -953,7 +953,7 @@ export function ResultadoCard({
               {esTransversal && (
                 <span
                   className="inline-flex items-center rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-slate-700"
-                  title="Bolsa financiera transversal. No tiene meta física ni semáforo técnico."
+                  title="Gastos operativos de la iniciativa. No tiene meta física ni semáforo técnico."
                 >
                   Transversal · Gastos operativos
                 </span>

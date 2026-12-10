@@ -5,7 +5,7 @@ export const Route = createFileRoute(
   "/_authenticated/dashboard/administracion/auxiliar-bancos",
 )({
   component: AuxiliarBancosLector,
-  head: () => ({ meta: [{ title: "Auxiliar de bancos — Administración · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Auxiliar de bancos · Administración · Monitoreo demo" }] }),
 });
 
 // Reusa la lista de entidades; al elegir una, aterriza directo en la pestaña

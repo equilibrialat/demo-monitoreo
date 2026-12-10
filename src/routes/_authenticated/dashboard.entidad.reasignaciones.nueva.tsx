@@ -24,7 +24,7 @@ import { montoUSD } from "@/lib/moneda";
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/reasignaciones/nueva")({
   component: Page,
-  head: () => ({ meta: [{ title: "Nueva reasignación — Socio implementador · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Nueva reasignación · Socio implementador · Monitoreo demo" }] }),
   // REAS-F3e: los enlaces "reasignar" de captura precargan fuente, socio,
   // actividad y tipo (código de tipo_gasto_catalogo) como destino.
   validateSearch: (s: Record<string, unknown>): {
@@ -165,7 +165,7 @@ function PreviewPanel({
             SIN números — el % de afectación no se muestra nunca. */}
         {!isMonitoreo && (
           <div className="rounded-md border border-amber-300 bg-amber-50 text-amber-900 px-3 py-2 text-sm">
-            Supera el umbral permitido entre resultados. Requiere aprobación antes de aplicarse.
+            Supera el umbral permitido entre resultados. Necesita la no objeción antes de aplicarse.
           </div>
         )}
 
@@ -926,7 +926,7 @@ function Page() {
         <h1 className="text-2xl font-bold">
           {editId ? "Editar solicitud de reasignación" : "Nueva solicitud de reasignación"}
         </h1>
-        <p className="text-sm text-muted-foreground">Una sola fuente por solicitud. Suma de movimientos debe cuadrar a 0.</p>
+        <p className="text-sm text-muted-foreground">Una sola fuente por solicitud. La suma de los movimientos debe dar 0.</p>
       </div>
 
       {comentariosObs && (
@@ -985,7 +985,7 @@ function Page() {
                   </SelectContent>
                 </Select>
                 <p className="mt-1 text-[11px] text-muted-foreground">
-                  Origen y destino se limitan a los recursos de este socio: cada socio cuadra en cero.
+                  Origen y destino se limitan a los recursos de este socio, porque las cuentas de cada socio deben cuadrar en cero.
                 </p>
               </div>
             )}
@@ -993,7 +993,7 @@ function Page() {
           {/* REAS-F3c: aviso informativo; la aplicación usa el flujo existente. */}
           {fuente === "CNM" && (
             <div className="rounded-md border border-sky-300 bg-sky-50 text-sky-900 p-3 text-sm">
-              La contrapartida no monetaria se reasigna sin aprobación; queda registrada para monitoreo.
+              La contrapartida no monetaria se reasigna sin no objeción y queda registrada para Monitoreo.
             </div>
           )}
           <div>

@@ -305,7 +305,7 @@ export async function evaluarAlertasAutomaticas(): Promise<{ generadas: number; 
           mecanismo: meta?.mec ?? null,
           // ZOOM-16/27: identificar la actividad concreta en el título.
           titulo: `Desfase técnico-financiero${meta?.codigo ? ` en ${meta.codigo}` : ""} · ${desfase.toFixed(1)}pp`,
-          descripcion: `Avance técnico ${pctTec.toFixed(1)}% vs financiero ${pctFin.toFixed(1)}% en ${periodo}.`,
+          descripcion: `Avance técnico ${pctTec.toFixed(1)} % frente a financiero ${pctFin.toFixed(1)} % en ${periodo}.`,
           datos_contexto: { actividad_id: actId, pct_tecnico: pctTec, pct_financiero: pctFin },
         });
       }

@@ -9,7 +9,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/mel/informes/ent
   validateSearch: validarBusquedaInformeAbierto,
   component: Page,
   head: () => ({
-    meta: [{ title: "Informe — Monitoreo · Monitoreo demo" }],
+    meta: [{ title: "Informe · Monitoreo · Monitoreo demo" }],
     links: INTER_LINKS,
   }),
 });

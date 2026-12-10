@@ -234,7 +234,7 @@ function PctCelda({ fuente, suma }: { fuente: FuenteMeta; suma: SumaMeta }) {
       {aporte > 0 && (
         <div
           className="text-right text-[10px] leading-tight text-muted-foreground"
-          title="Aporte de los socios por encima de la meta del trimestre. No es sobregiro."
+          title="Aporte de los socios por encima de la meta del trimestre. No cuenta como sobregiro."
         >
           Aporte adicional: {fmtUSD(aporte)}
         </div>

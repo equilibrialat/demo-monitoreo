@@ -13,7 +13,7 @@ import { fetchFinancieroEntidades } from "@/lib/estado-reportes";
 
 export const Route = createFileRoute("/_authenticated/dashboard/coordinador-cadenas/coherencia")({
   component: Page,
-  head: () => ({ meta: [{ title: "Coherencia y riesgos — Modalidad Productiva" }] }),
+  head: () => ({ meta: [{ title: "Coherencia y riesgos · Modalidad Productiva" }] }),
 });
 
 type Alerta = { entidadId: string; entidad: string; region: string; tipo: "técnica" | "financiera" | "contrapartida"; descripcion: string; severidad: "alta" | "media" };
