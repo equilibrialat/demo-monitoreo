@@ -103,12 +103,12 @@ function Landing() {
                 Demo interactiva · unos 5 minutos
               </p>
               <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[52px]">
-                Recorre un programa de desarrollo{" "}
-                <span className="text-[#005F5A]">desde adentro</span>.
+                Prueba la plataforma de monitoreo de{" "}
+                <span className="text-[#005F5A]">un programa de desarrollo</span>.
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600 sm:text-[19px]">
-                Cuatro entidades ficticias que planifican, reportan y rinden cuentas entre julio y
-                octubre de 2026. Elige quién quieres ser y entra con un clic, sin usuario ni
+                La demo tiene cuatro entidades ficticias que planifican, reportan y rinden cuentas
+                entre julio y octubre de 2026. Elige un perfil y entra con un clic, sin usuario ni
                 contraseña.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -132,13 +132,13 @@ function Landing() {
                   href="#como-funciona"
                   className="inline-flex min-h-11 items-center rounded-lg border border-slate-200 bg-white px-4 py-3.5 text-[15px] font-semibold text-slate-900 hover:border-slate-400"
                 >
-                  ¿Cómo funciona?
+                  Cómo funciona la demo
                 </a>
               </div>
               <dl className="mt-9 flex flex-wrap gap-7 text-sm text-slate-600">
                 {[
                   ["4", "entidades con ritmos distintos"],
-                  ["jul–oct", "datos de 2026"],
+                  ["4", "meses de datos, de julio a octubre de 2026"],
                   ["4", "perfiles con recorrido guiado"],
                 ].map(([cifra, texto]) => (
                   <div key={texto} className="flex flex-col-reverse">
@@ -156,7 +156,7 @@ function Landing() {
         <section id="perfiles" className="scroll-mt-4 pb-6 pt-16">
           <div className="mx-auto max-w-6xl px-6">
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-[34px]">
-              ¿Con qué perfil quieres entrar?
+              Elige con qué perfil entrar
             </h2>
             <p className="mt-2.5 max-w-3xl text-[17px] text-slate-600">
               Los cuatro perfiles trabajan sobre la misma información. Lo que envía el socio lo
@@ -184,8 +184,8 @@ function Landing() {
                 "Al cerrar sesión vuelves a esta página y puedes entrar con otro perfil para ver el mismo programa.",
               ],
               [
-                "Puedes tocar todo",
-                "Los datos son de práctica. Lo que cambies queda en la demo y otros visitantes también lo verán.",
+                "Puedes cambiar los datos",
+                "Los datos son de práctica. Lo que cambies queda guardado en la demo y también lo verán otras personas que la visiten.",
               ],
             ].map(([titulo, texto]) => (
               <div key={titulo}>
@@ -254,8 +254,8 @@ function VistaPrevia() {
             <div className="text-[13px] font-bold">Avance del programa · octubre 2026</div>
             <div className="grid grid-cols-3 gap-2.5">
               {[
-                ["Avance físico", "62%", "text-[#005F5A]"],
-                ["Ejecución", "48%", "text-acompana"],
+                ["Avance físico", "62 %", "text-[#005F5A]"],
+                ["Ejecución", "48 %", "text-acompana"],
                 ["Alertas", "3", "text-[var(--semaforo-rojo)]"],
               ].map(([l, v, c]) => (
                 <div key={l} className="rounded-lg border border-slate-200 p-2.5">
@@ -323,7 +323,7 @@ const PERFILES: Perfil[] = [
     paso: "3 · Valida",
     nombre: "Administración",
     quien: "Equipo del programa",
-    eres: "Cuidas que cada gasto esté bien rendido antes del desembolso.",
+    eres: "Revisas que cada gasto esté bien rendido antes del desembolso.",
     veras: ["Ejecución financiera", "Contratos y TDR", "Remesas y desembolsos"],
     boton: "Entrar como Administración",
     Icono: Landmark,
@@ -331,11 +331,11 @@ const PERFILES: Perfil[] = [
   },
   {
     id: "donante",
-    paso: "4 · Ve el resultado",
+    paso: "4 · Consulta",
     nombre: "Donante",
     quien: "Solo lectura",
-    eres: "Financias el programa y quieres ver qué se logra.",
-    veras: ["Avance del programa en cifras", "Informes ya revisados", "Nada que llenar"],
+    eres: "Financias el programa y revisas sus resultados.",
+    veras: ["Avance del programa en cifras", "Informes ya revisados", "Sin formularios que llenar"],
     boton: "Entrar como Donante",
     Icono: Eye,
     tinta: true,
