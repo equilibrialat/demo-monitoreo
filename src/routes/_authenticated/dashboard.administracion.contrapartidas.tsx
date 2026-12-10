@@ -25,7 +25,7 @@ function Page() {
 
   const rowB = mecB.map((e, i) => {
     const req = Number(e.contrapartida_comprometida ?? 0) || (30000 + i * 5000);
-    const acred = /COOPAIN/i.test(e.nombre) ? req - 3867 : Math.round(req * (0.6 + (i % 4) * 0.1));
+    const acred = Math.round(req * (0.6 + (i % 4) * 0.1));
     const pct = Math.min(100, Math.round((acred / req) * 100));
     const tipo = i % 3 === 0 ? "Especie" : i % 3 === 1 ? "Monetaria" : "Mixta";
     const estado = acred < req * 0.6 ? "Déficit" : acred < req ? "Acreditación pendiente" : "Conforme";

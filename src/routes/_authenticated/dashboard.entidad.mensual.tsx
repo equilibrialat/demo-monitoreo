@@ -369,7 +369,7 @@ function ReportePanel({
 
   // Cronograma de esas actividades (periodo TEXT 'YYYY-MM'). Solo se usa como
   // FALLBACK de fechas cuando actividades.fecha_inicio / fecha_fin vienen NULL
-  // (entidades cargadas "solo cronograma", p. ej. AGROINNOVA y COFIDE). Lectura
+  // (entidades cargadas "solo cronograma"). Lectura
   // bulk, read-only; mismo patrón que dashboard.entidad.planificacion.tsx. NO
   // vuelve a ser la fuente del filtro: la fuente sigue siendo el envelope.
   const { data: cronograma = [] } = useQuery({

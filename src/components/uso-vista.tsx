@@ -45,7 +45,7 @@ export type FiltroEstado = "todos" | EstadoUso;
 
 const ETIQUETA_MEC: Record<FiltroMec, string> = { todas: "Todas", A: "Mec A", B: "Mec B" };
 
-/** Minúsculas y sin tildes, para que "Concytec" encuentre "CONCYTEC". */
+/** Minúsculas y sin tildes, para que "Agencia" encuentre "AGENCIA". */
 export function normalizar(s: string | null | undefined): string {
   return (s ?? "")
     .normalize("NFD")

@@ -10,7 +10,7 @@
  *
  * Se considera operativo cuando el primer grupo numérico, tras el prefijo
  * opcional R/P/A, es cero — admite uno o más ceros para soportar nomenclaturas
- * equivalentes según la entidad (p. ej. COFIDE usa "R00", "P000"): "R0",
+ * equivalentes según la entidad (p. ej. hay entidades que usan "R00", "P000"): "R0",
  * "R00", "P0.2", "P000.1", "A0.1.3", "A000.1". No coincide con códigos como
  * "R10", "P1.0", "R01" o "A1.0.2".
  */

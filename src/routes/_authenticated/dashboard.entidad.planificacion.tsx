@@ -183,7 +183,7 @@ function useFechasMarcoLogico(ids: string[]) {
 
 // Cronograma por actividad (periodo TEXT 'YYYY-MM'). Solo se usa como fallback
 // de fechas cuando actividades.fecha_inicio / fecha_fin vienen NULL (entidades
-// cargadas "solo cronograma", p. ej. AGROINNOVA y COFIDE). Lectura bulk, read-only,
+// cargadas "solo cronograma"). Lectura bulk, read-only,
 // mismo patrón que dashboard.gestor.planificacion.tsx.
 type CronogramaRow = { actividad_id: string; periodo: string };
 
