@@ -9,7 +9,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/coordinador-cade
     periodo: typeof s.periodo === "string" ? s.periodo : undefined,
   }),
   component: Comp,
-  head: () => ({ meta: [{ title: "No objeción · Trimestral técnico 2.° nivel — Modalidad Productiva" }] }),
+  head: () => ({ meta: [{ title: "No objeción · Trimestral técnico 2.° nivel · Modalidad Productiva" }] }),
 });
 
 function Comp() {

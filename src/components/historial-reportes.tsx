@@ -263,7 +263,7 @@ export function HistorialReportes({
                 {!filtradas.length && (
                   <tr>
                     <td colSpan={6} className="py-8 text-center text-muted-foreground">
-                      {isLoading ? "Cargando…" : error ? "No se pudo leer el historial." : "Sin reportes en el motor para estos filtros."}
+                      {isLoading ? "Cargando…" : error ? "No se pudo leer el historial." : "No hay reportes con estos filtros."}
                     </td>
                   </tr>
                 )}

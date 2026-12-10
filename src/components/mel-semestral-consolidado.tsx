@@ -143,7 +143,7 @@ export function MelSemestralConsolidado({ periodo }: { periodo: string }) {
       {nadieReporto && (
         <div className="rounded-md border border-dashed px-4 py-4 text-sm text-muted-foreground">
           Las entidades aún no reportan el semestral {periodo}. La fecha límite se
-          mostrará aquí cuando exista el calendario de reportes (BD-1).
+          mostrará aquí cuando exista el calendario de reportes.
         </div>
       )}
 

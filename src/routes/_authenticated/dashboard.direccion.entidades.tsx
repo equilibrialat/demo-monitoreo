@@ -11,7 +11,7 @@ import { pasaFiltroCore, useCoreEntidad, VALOR_TODOS_CORE } from "@/lib/core-ent
 
 export const Route = createFileRoute("/_authenticated/dashboard/direccion/entidades")({
   component: EntidadesDirectorio,
-  head: () => ({ meta: [{ title: "Entidades — Monitoreo · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Entidades · Monitoreo · Monitoreo demo" }] }),
 });
 
 type MecFilter = "Todos" | "A" | "B";
@@ -100,7 +100,7 @@ function EntidadesDirectorio() {
       <div className="mb-[18px] flex flex-wrap items-end justify-between gap-3">
         <div>
           <div className="dg-page-title">Entidades</div>
-          <div className="dg-page-sub">Directorio completo del programa · Acceso en solo lectura al dashboard de cada entidad</div>
+          <div className="dg-page-sub">Directorio completo del programa · Acceso en solo lectura a las pantallas de cada entidad</div>
         </div>
         <CoreFiltro value={fCore} onChange={setFCore} />
         <div className="dg-seg">

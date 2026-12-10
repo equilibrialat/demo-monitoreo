@@ -311,7 +311,7 @@ function EditorVistaSeco() {
           className="text-sm"
         />
         <p className="text-xs text-muted-foreground">
-          Una línea = una viñeta. Las líneas en blanco se descartan al renderizar.
+          Cada línea es una viñeta. Las líneas en blanco no se muestran.
         </p>
         {contenidoQ.isError && (
           <p className="text-xs text-destructive">No se pudo cargar el contenido guardado.</p>

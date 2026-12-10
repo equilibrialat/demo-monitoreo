@@ -7,7 +7,7 @@ import { BandejaSemestralAnual } from "@/components/bandeja-semestral-anual";
 // indicadores del programa: la maqueta estática se había demolido.)
 export const Route = createFileRoute("/_authenticated/dashboard/direccion/semestral")({
   component: Page,
-  head: () => ({ meta: [{ title: "No objeción final · Semestral y anual — Monitoreo" }] }),
+  head: () => ({ meta: [{ title: "No objeción final · Semestral y anual · Monitoreo" }] }),
 });
 
 function Page() {
@@ -16,7 +16,7 @@ function Page() {
       perfil="direccion_general"
       tipos={["semestral", "anual"]}
       titulo="No objeción final · Semestral y anual"
-      descripcion="Reportes semestrales e informes anuales (Mec A y Mec B) que llegaron al último peldaño. Tu no objeción cierra la cadena."
+      descripcion="Reportes semestrales e informes anuales (Mec A y Mec B) que llegaron a la última revisión. Con tu no objeción quedan cerrados."
     />
   );
 }

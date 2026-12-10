@@ -18,7 +18,7 @@ import {
 
 export const Route = createFileRoute("/_authenticated/dashboard/admin/core-entidades")({
   component: Page,
-  head: () => ({ meta: [{ title: "Asignación CORE · Entidades — Admin" }] }),
+  head: () => ({ meta: [{ title: "Asignación CORE · Entidades · Admin" }] }),
 });
 
 function Page() {

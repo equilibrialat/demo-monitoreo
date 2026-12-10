@@ -20,7 +20,7 @@ import { AvisoEstados, EstadoReporteBadge, SelectorPeriodo } from "@/components/
 
 export const Route = createFileRoute("/_authenticated/dashboard/coordinador-regional/")({
   component: Page,
-  head: () => ({ meta: [{ title: "Panel de Coordinador Regional — Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Panel de Coordinador Regional · Monitoreo demo" }] }),
 });
 
 function Page() {

@@ -150,7 +150,7 @@ function Panel({ entidadId, tipo_periodo }: { entidadId: string; tipo_periodo: T
             Indicadores de Programa · {tipoLabel(tipo_periodo)}
           </h1>
           <p className="text-sm text-muted-foreground">
-            Avance de los indicadores del Marco Lógico a los que contribuye tu entidad — solo
+            Avance de los indicadores del Marco Lógico a los que contribuye tu entidad, en solo
             lectura.
           </p>
         </div>

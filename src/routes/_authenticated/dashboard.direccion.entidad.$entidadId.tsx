@@ -17,7 +17,7 @@ import { formatFechaNumerica } from "@/lib/fecha";
 
 export const Route = createFileRoute("/_authenticated/dashboard/direccion/entidad/$entidadId")({
   component: EntidadReadOnly,
-  head: () => ({ meta: [{ title: "Entidad (lectura) — Monitoreo · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Entidad (lectura) · Monitoreo · Monitoreo demo" }] }),
 });
 
 function EntidadReadOnly() {

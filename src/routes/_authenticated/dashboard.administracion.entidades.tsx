@@ -3,7 +3,7 @@ import { AdministracionEntidadesLista } from "@/components/administracion-entida
 
 export const Route = createFileRoute("/_authenticated/dashboard/administracion/entidades")({
   component: EntidadesLector,
-  head: () => ({ meta: [{ title: "Entidades — Administración · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Entidades · Administración · Monitoreo demo" }] }),
 });
 
 function EntidadesLector() {

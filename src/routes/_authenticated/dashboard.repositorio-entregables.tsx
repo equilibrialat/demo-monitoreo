@@ -24,7 +24,7 @@ import { hrefExterno } from "@/components/contratos-tablero";
 
 export const Route = createFileRoute("/_authenticated/dashboard/repositorio-entregables")({
   component: Page,
-  head: () => ({ meta: [{ title: "Repositorio de entregables — Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Repositorio de entregables · Monitoreo demo" }] }),
 });
 
 // Repositorio de entregables — pantalla única read-only de seguimiento técnico
@@ -368,8 +368,8 @@ function Repositorio({ perfil }: { perfil: PerfilUsuario }) {
         <p className="text-sm text-muted-foreground">Cargando…</p>
       ) : isError ? (
         <p className="text-sm text-red-700">
-          No se pudieron cargar los entregables. Si el problema persiste, puede tratarse de un
-          permiso de lectura (RLS) sobre las entidades visibles para tu rol.
+          No se pudieron cargar los entregables. Si el problema persiste, puede faltar un
+          permiso de lectura de tu perfil sobre esas entidades.
         </p>
       ) : grupos.length === 0 ? (
         <p className="text-sm text-muted-foreground">

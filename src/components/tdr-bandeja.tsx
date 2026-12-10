@@ -274,7 +274,7 @@ export function TdrBandeja({
                           <span className="font-medium text-foreground">
                             {p.orden != null ? `${p.orden}. ` : ""}
                             {perfilTdrLabel(p.perfil_requerido)}
-                            {p.es_paso_final ? " · peldaño final" : ""}
+                            {p.es_paso_final ? " · paso final" : ""}
                           </span>
                           <span className="text-muted-foreground">
                             {estadoPasoTdrLabel(p.estado)}

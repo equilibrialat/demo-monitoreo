@@ -9,7 +9,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/login")({
   component: LoginPage,
   head: () => ({
-    meta: [{ title: "Ingresar — Programa (demo)" }],
+    meta: [{ title: "Ingresar · Programa (demo)" }],
   }),
 });
 

@@ -31,7 +31,7 @@ export function AvisoExcedenteFinanciero({
     return (
       <div
         className={`text-xs text-muted-foreground ${className ?? ""}`}
-        title="Aporte de los socios por encima del vigente de contrapartida. No es sobregiro."
+        title="Aporte de los socios por encima del vigente de contrapartida. No cuenta como sobregiro."
       >
         {prefijo}Aporte adicional: {montoUSD(monto)}
       </div>

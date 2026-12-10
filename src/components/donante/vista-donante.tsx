@@ -487,7 +487,7 @@ function SeccionContribucion({
   );
 
   return (
-    <Seccion id="contribucion" n={2} titulo="¿A qué contribuye cada entidad?" sub="Elige una entidad y sigue su camino hasta el objetivo del programa.">
+    <Seccion id="contribucion" n={2} titulo="¿A qué contribuye cada entidad?" sub="Elige una entidad para ver cómo su trabajo contribuye al objetivo del programa.">
       <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4" role="tablist" aria-label="Entidades">
         {entidades.map((e) => {
           const activa = e.entidad_id === elegida.entidad_id;

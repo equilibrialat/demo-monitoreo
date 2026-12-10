@@ -19,7 +19,7 @@ import { AvisoEstados, EstadoReporteBadge, SelectorPeriodo } from "@/components/
 
 export const Route = createFileRoute("/_authenticated/dashboard/coordinador-cadenas/")({
   component: Page,
-  head: () => ({ meta: [{ title: "Panel — Monitoreo" }] }),
+  head: () => ({ meta: [{ title: "Panel · Monitoreo" }] }),
 });
 
 function Page() {

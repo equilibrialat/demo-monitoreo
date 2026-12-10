@@ -10,7 +10,7 @@ import { diasHastaFecha } from "@/lib/fecha";
 
 export const Route = createFileRoute("/_authenticated/dashboard/administracion/contrataciones")({
   component: Page,
-  head: () => ({ meta: [{ title: "Contrataciones — Administración" }] }),
+  head: () => ({ meta: [{ title: "Contrataciones · Administración" }] }),
 });
 
 function Page() {

@@ -14,7 +14,7 @@ import { semaforoDesdePct, promedioPct, SEMAFORO_TEXT, SEMAFORO_LABEL } from "@/
 
 export const Route = createFileRoute("/_authenticated/dashboard/direccion/")({
   component: PanelDireccion,
-  head: () => ({ meta: [{ title: "Panel de dirección — Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Panel de dirección · Monitoreo demo" }] }),
 });
 
 const COLOR_EJEC = "#4F9D69";
@@ -442,7 +442,7 @@ function PanelDireccion() {
         </div>
 
         <div className="dg-section">
-          <div className="dg-section-head"><div><div className="dg-section-title">Avance financiero por mecanismo</div><div className="text-[10px] text-[#a09f9a] mt-0.5">Ejecución acumulada del programa · el corte por periodo llega con BD-2</div></div></div>
+          <div className="dg-section-head"><div><div className="dg-section-title">Avance financiero por mecanismo</div><div className="text-[10px] text-[#a09f9a] mt-0.5">Ejecución acumulada del programa · el corte por periodo todavía no está disponible</div></div></div>
           <div className="dg-panel"><div className="dg-panel-body">
             {(["A", "B"] as const).map((m) => {
               const d = porMec[m];

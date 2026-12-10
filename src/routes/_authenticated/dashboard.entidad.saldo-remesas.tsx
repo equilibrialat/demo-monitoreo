@@ -14,7 +14,7 @@ import {
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/saldo-remesas")({
   component: SaldoRemesasEntidadPage,
-  head: () => ({ meta: [{ title: "Estado de desembolsos — Socio implementador · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Estado de desembolsos · Socio implementador · Monitoreo demo" }] }),
 });
 
 type SaldoRemesaRow = {
@@ -182,7 +182,7 @@ export function SaldoRemesasEntidadPage() {
               {globalQ.isLoading ? "…" : fmtUSD(saldoGlobal)}
             </div>
             <p className="mt-2 text-xs text-muted-foreground">
-              Cifra oficial — saldo global acumulado (v_saldo_global).
+              Cifra oficial: saldo global acumulado.
             </p>
           </CardContent>
         </Card>
@@ -300,7 +300,7 @@ export function SaldoRemesasEntidadPage() {
 
       <p className="text-xs text-muted-foreground">
         Nota: si la suma de saldos por remesa difiere por redondeo, la cifra oficial es el
-        saldo global de v_saldo_global. Modelo neto (valor de venta sin IGV).
+        saldo global. Los montos son netos, sobre el valor de venta sin IGV.
       </p>
     </div>
   );

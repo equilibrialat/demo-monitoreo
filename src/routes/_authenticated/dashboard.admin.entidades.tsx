@@ -35,7 +35,7 @@ function Page() {
           </tbody>
         </table>
       </CardContent></Card>
-      <p className="text-xs text-muted-foreground">Edición y creación de entidades llegará en Fase 2.</p>
+      <p className="text-xs text-muted-foreground">La edición y creación de entidades todavía no está disponible.</p>
     </div>
   );
 }

@@ -201,7 +201,7 @@ export function MecAReportPanel(props: MecAReportPanelProps) {
       {entidadId && nivel === "asesora" && !yaAprobadoPorGestor && totalActs > 0 && (
         <Alert>
           <Info className="h-4 w-4" />
-          <AlertDescription>Este reporte aún no ha sido aprobado por el gestor (1er nivel). La validación estratégica solo se habilita tras el primer nivel.</AlertDescription>
+          <AlertDescription>El gestor todavía no da la no objeción a este reporte (1.er nivel). La validación estratégica se habilita después de esa primera revisión.</AlertDescription>
         </Alert>
       )}
 
@@ -266,7 +266,7 @@ export function MecAReportPanel(props: MecAReportPanelProps) {
           <CardHeader><CardTitle className="text-base">Análisis estratégico semestral</CardTitle></CardHeader>
           <CardContent>
             <Textarea value={estrategia} onChange={(e) => setEstrategia(e.target.value)} placeholder="Lecciones aprendidas, recomendaciones de política, ajustes propuestos…" className="min-h-32" />
-            <p className="mt-2 text-xs text-muted-foreground">Este texto acompaña la validación de 2do nivel y queda registrado en el historial.</p>
+            <p className="mt-2 text-xs text-muted-foreground">Este texto acompaña la validación de 2.º nivel y queda registrado en el historial.</p>
           </CardContent>
         </Card>
       )}

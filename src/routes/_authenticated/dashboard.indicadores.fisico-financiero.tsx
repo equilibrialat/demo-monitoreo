@@ -568,8 +568,8 @@ function Page() {
 
           <TablaDetalle titulo="Progreso según iniciativa (Mecanismo A)" grupo={mecA} etiqueta="Iniciativa" total={total} soloEste="A" />
           <TablaDetalle titulo="Progreso según proyecto (Mecanismo B)" grupo={mecB} etiqueta="Proyecto" total={total} soloEste="B" />
-          <TablaEstados titulo="Avance físico según estado — iniciativas (Mec A)" grupo={mecA} etiqueta="Iniciativa" />
-          <TablaEstados titulo="Avance físico según estado — proyectos (Mec B)" grupo={mecB} etiqueta="Proyecto" />
+          <TablaEstados titulo="Avance físico según estado · iniciativas (Mec A)" grupo={mecA} etiqueta="Iniciativa" />
+          <TablaEstados titulo="Avance físico según estado · proyectos (Mec B)" grupo={mecB} etiqueta="Proyecto" />
           <Leyenda />
         </>
       )}

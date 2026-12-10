@@ -397,7 +397,7 @@ function Consolidar() {
                     </div>
                     {!f.hayValidado ? (
                       <p className="rounded-md bg-muted/50 p-2 text-xs text-muted-foreground">
-                        Todavía no hay reportes con no objeción: no hay valor que consolidar. Revísalos en el paso "Recoger".
+                        Todavía no hay reportes con no objeción, así que no hay valor que consolidar. Revísalos en el paso "Recoger".
                       </p>
                     ) : (
                       <>
@@ -429,7 +429,7 @@ function Consolidar() {
                         <Button className="w-full" disabled={guardar.isPending} onClick={() => guardar.mutate(f)}>
                           Guardar valor del programa
                         </Button>
-                        <p className="text-xs text-muted-foreground">Nadie aprueba después de Monitoreo: al guardar, el Donante lo ve en su vista.</p>
+                        <p className="text-xs text-muted-foreground">Después de Monitoreo no hay otra revisión. Al guardar, el Donante lo ve en su vista.</p>
                       </>
                     )}
                   </section>

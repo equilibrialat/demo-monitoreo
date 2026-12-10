@@ -18,7 +18,7 @@ import { demoDocxBlob } from "@/lib/demo-renombrar";
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/anual")({
   component: AnualEntidadPage,
-  head: () => ({ meta: [{ title: "Informe anual — Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Informe anual · Monitoreo demo" }] }),
 });
 
 type Estado = "no_iniciado" | "en_progreso" | "enviado" | "en_revision" | "observado" | "aprobado";

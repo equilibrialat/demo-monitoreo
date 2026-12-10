@@ -40,7 +40,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/direccion/monito
     tab: typeof search.tab === "string" ? search.tab : undefined,
   }),
   component: Monitoreo,
-  head: () => ({ meta: [{ title: "Monitoreo trimestral — Monitoreo" }] }),
+  head: () => ({ meta: [{ title: "Monitoreo trimestral · Monitoreo" }] }),
 });
 
 // ZOOM-21 (B5): antes esta pantalla era una maqueta (COHE[] con 5 entidades y

@@ -190,12 +190,12 @@ export function CoordinadorIndicadoresProgramaPanel({
           <h1 className="text-xl font-semibold">Seguimiento · Indicadores de Programa · {tipoLabel(tipo_periodo)}</h1>
           <p className="text-sm text-muted-foreground">
             {role === "regional"
-              ? "Entidades asignadas a tu coordinación — solo lectura."
+              ? "Entidades asignadas a tu coordinación, en solo lectura."
               : role === "cadenas"
-                ? "Entidades del mecanismo B — solo lectura."
+                ? "Entidades del mecanismo B, en solo lectura."
                 : role === "mecA"
-                  ? "Entidades del mecanismo A — solo lectura."
-                  : "Todas las entidades del programa — solo lectura."}
+                  ? "Entidades del mecanismo A, en solo lectura."
+                  : "Todas las entidades del programa, en solo lectura."}
           </p>
         </div>
         <div className="flex items-end gap-2">

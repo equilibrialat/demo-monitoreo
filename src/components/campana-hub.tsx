@@ -249,7 +249,7 @@ export function CampanaHub({ variant = "app" }: { variant?: "app" | "dg" }) {
                   tone="danger"
                   icon={<MessageSquareWarning className="h-4 w-4" />}
                   title={`${n.tipoLabel} · ${n.periodoLabel}`}
-                  subtitle={`Observado por ${n.rolObservador}${n.seccion ? ` (${n.seccion})` : ""} — corrige y reenvía`}
+                  subtitle={`Observado por ${n.rolObservador}${n.seccion ? ` (${n.seccion})` : ""} . Corrige y reenvía.`}
                 />
               ))}
               {reportes.aprobados.map((n) => (

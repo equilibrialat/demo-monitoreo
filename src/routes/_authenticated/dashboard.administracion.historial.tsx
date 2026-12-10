@@ -7,7 +7,7 @@ import { HistorialReportes } from "@/components/historial-reportes";
 
 export const Route = createFileRoute("/_authenticated/dashboard/administracion/historial")({
   component: Page,
-  head: () => ({ meta: [{ title: "Historial financiero — Administración" }] }),
+  head: () => ({ meta: [{ title: "Historial financiero · Administración" }] }),
 });
 
 // S2 (4-nov-2026): sale la "Cronología de ciclos" fija en el código (maqueta

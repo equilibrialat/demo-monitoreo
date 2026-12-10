@@ -453,8 +453,8 @@ function Importador({ userId }: { userId: string }) {
       <header>
         <h1 className="text-2xl font-semibold">Cargar trama de indicador</h1>
         <p className="text-sm text-muted-foreground">
-          Importa el Excel de trama del equipo: valida contra el esquema del indicador, guarda el
-          detalle nominal y recalcula el valor agregado por entidad y período.
+          Importa el Excel de trama del equipo. La plataforma revisa que tenga las columnas del
+          indicador, guarda el detalle por persona u organización y recalcula el valor por entidad y período.
         </p>
       </header>
 
@@ -580,7 +580,7 @@ function Importador({ userId }: { userId: string }) {
             {validacion.cabecerasFaltantes.length > 0 ? (
               <div className="rounded-md border border-destructive/40 bg-destructive/5 p-3">
                 <p className="flex items-center gap-1.5 font-medium text-destructive">
-                  <AlertTriangle className="h-4 w-4" /> Faltan columnas del esquema — no se puede importar:
+                  <AlertTriangle className="h-4 w-4" /> Faltan columnas del formato y no se puede importar:
                 </p>
                 <p className="mt-1 text-xs">{validacion.cabecerasFaltantes.join(" · ")}</p>
               </div>

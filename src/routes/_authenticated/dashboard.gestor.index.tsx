@@ -15,7 +15,7 @@ import { diasHastaFecha } from "@/lib/fecha";
 
 export const Route = createFileRoute("/_authenticated/dashboard/gestor/")({
   component: Page,
-  head: () => ({ meta: [{ title: "Panel de Coordinador de Mecanismo A — Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Panel de Coordinador de Mecanismo A · Monitoreo demo" }] }),
 });
 
 function currentQuarter() {

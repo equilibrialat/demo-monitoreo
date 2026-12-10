@@ -181,7 +181,7 @@ function Panel({ userId }: { userId: string }) {
       {error && <div className="text-sm text-destructive">Error: {String((error as Error).message)}</div>}
       {!loading && !error && rows.length === 0 && (
         <Card><CardContent className="p-6 text-sm text-muted-foreground">
-          No hay indicadores externos configurados aún. Contacte al administrador.
+          Todavía no hay indicadores externos configurados. Pide ayuda al administrador.
         </CardContent></Card>
       )}
 
@@ -349,7 +349,7 @@ function IndicadorCard({
                   rows={4}
                   value={descripcion}
                   onChange={(e) => setDescripcion(e.target.value)}
-                  placeholder="Describa el contexto del dato, metodología de medición, limitaciones..."
+                  placeholder="Describe el contexto del dato, cómo se midió y sus limitaciones…"
                 />
               </div>
             </div>

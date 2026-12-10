@@ -9,5 +9,5 @@ export const Route = createFileRoute("/_authenticated/dashboard/mel/avance")({
     const m = search.mec;
     return m === "A" || m === "B" ? { mec: m } : {};
   },
-  head: () => ({ meta: [{ title: "Avance de ejecución — Monitoreo · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Avance de ejecución · Monitoreo · Monitoreo demo" }] }),
 });

@@ -537,7 +537,7 @@ export function TrimestralFinancieroMecA({
           <div>
             <div className="text-sm font-medium">Comprobantes registrados (Mecanismo A)</div>
             <div className="text-xs text-muted-foreground">
-              Pago contra entregable de contrato (cascada Contrato → Producto) o gasto directo, sin contrato.
+              Pago contra entregable de contrato (eliges el contrato y luego el producto) o gasto directo, sin contrato.
             </div>
           </div>
           {!readOnly && (
@@ -1300,7 +1300,7 @@ function CnmDialogMecA({
           </div>
           <div className="md:col-span-2">
             <label className="text-xs font-medium mb-1 block">
-              Enlace al sustento (archivo o carpeta) — opcional
+              Enlace al sustento (archivo o carpeta, opcional)
             </label>
             <Input value={urlSustento} onChange={(e) => setUrlSustento(e.target.value)} placeholder="https://drive.google.com/..." />
           </div>

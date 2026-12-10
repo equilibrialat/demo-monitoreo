@@ -1051,7 +1051,7 @@ function hojaProductos(wb: ExcelJSTipos.Workbook, d: Datos) {
   nota(
     ws,
     r + 1,
-    "Avance de ejecución = ejecutado + comprometido, como en la plataforma, a la fecha de descarga. Avance del producto: el físico es el promedio de sus actividades (cada una hasta 100%) y el financiero es la suma de sus actividades.",
+    "Avance de ejecución = ejecutado + comprometido, como en la plataforma, a la fecha de descarga. Avance del producto: el físico es el promedio de sus actividades (cada una hasta 100 %) y el financiero es la suma de sus actividades.",
     N,
   );
 }

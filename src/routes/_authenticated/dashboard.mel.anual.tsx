@@ -9,7 +9,7 @@ import { MelMarcoLogicoComparison } from "@/components/mel-marco-logico-comparis
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/anual")({
   component: Page,
-  head: () => ({ meta: [{ title: "Anual consolidado — Monitoreo" }] }),
+  head: () => ({ meta: [{ title: "Anual consolidado · Monitoreo" }] }),
 });
 
 function Page() {
@@ -38,7 +38,7 @@ function Page() {
       />
       <MelPeriodConsolidated
         title="Cierre anual consolidado"
-        subtitle="Todas las entidades del programa · estado del motor de no objeción"
+        subtitle="Todas las entidades del programa · estado en el flujo de no objeción"
         periodo={p}
         showEntityDrilldown
         motorTipos={["anual"]}

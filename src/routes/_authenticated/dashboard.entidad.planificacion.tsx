@@ -31,7 +31,7 @@ import { demoWb } from "@/lib/demo-renombrar";
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/planificacion")({
   component: Page,
-  head: () => ({ meta: [{ title: "Planificación — Socio implementador · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Planificación · Socio implementador · Monitoreo demo" }] }),
 });
 
 type Resultado = { id: string; codigo: string; descripcion: string };
@@ -1681,7 +1681,7 @@ export function PlanificacionView({
           </p>
           <div className="mt-3 inline-flex items-center gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-1.5 text-[11px] text-amber-900">
             <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-            Presupuesto vigente — incorpora hasta la última reasignación aprobada.
+            Presupuesto vigente, con todas las reasignaciones que ya tienen no objeción.
           </div>
         </header>
 

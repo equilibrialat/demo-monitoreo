@@ -73,14 +73,14 @@ function pasosEntidad(entidadId: string | null): Paso[] {
         {
           titulo: "Informe trimestral con IA",
           texto:
-            "Elige el 4.º trimestre y pulsa \"Propuesta de redacción IA\": la IA lee tus reportes mensuales y propone el texto de cada producto, con sus fuentes. Luego responde sus preguntas e incorpóralas; al terminar todos los productos, arma el resumen ejecutivo. En el 3.er trimestre ves un informe ya trabajado con IA.",
+            "Elige el 4.º trimestre y pulsa \"Propuesta de redacción IA\". La IA lee tus reportes mensuales y propone el texto de cada producto, con sus fuentes. Luego responde sus preguntas e incorpora las respuestas. Cuando termines todos los productos, arma el resumen ejecutivo. En el 3.er trimestre ves un informe ya trabajado con IA.",
           ruta: "/dashboard/entidad/trimestral",
         },
         tablero,
         {
           titulo: "Un ajuste aplicado directo",
           texto:
-            "El ajuste de USD 1,500 entre recursos de operación se aplicó al enviarlo: los cambios dentro de una misma línea no necesitan no objeción.",
+            "El ajuste de USD 1,500 entre recursos de operación se aplicó al enviarlo, porque los cambios dentro de una misma línea no necesitan no objeción.",
           ruta: "/dashboard/entidad/reasignaciones/historial",
         },
       ];
@@ -89,12 +89,12 @@ function pasosEntidad(entidadId: string | null): Paso[] {
         {
           ...inicio,
           texto:
-            "Este proyecto va atrasado: menos de 15 % del aporte del Donante ejecutado. Compara en Inicio su avance físico y financiero con lo planificado.",
+            "Este proyecto va atrasado, con menos de 15 % del aporte del Donante ejecutado. Compara en Inicio su avance físico y financiero con lo planificado.",
         },
         {
           titulo: "Un mensual observado",
           texto:
-            "El reporte de setiembre está observado: el avance físico no coincide con las listas de asistencia. Octubre todavía no se envía.",
+            "El reporte de setiembre está observado porque el avance físico no coincide con las listas de asistencia. Octubre todavía no se envía.",
           ruta: "/dashboard/entidad/mensual",
         },
         {
@@ -110,7 +110,7 @@ function pasosEntidad(entidadId: string | null): Paso[] {
         {
           ...inicio,
           texto:
-            "Este proyecto va adelantado: más de 70 % del aporte del Donante ejecutado y todos sus informes aprobados.",
+            "Este proyecto va adelantado, con más de 70 % del aporte del Donante ejecutado y todos sus informes aprobados.",
         },
         {
           titulo: "Remesas",
@@ -142,7 +142,7 @@ const PASOS: Record<Exclude<PerfilUsuario, "entidad_implementadora">, Paso[]> = 
     {
       titulo: "Panel de Monitoreo",
       texto:
-        "Inicio reúne el programa: lo que requiere tu atención, las curvas de avance por modalidad y el cruce físico contra financiero. Filtra por modalidad, región o entidad y compara la Agencia (atrasada) con la Asociación (adelantada).",
+        "Inicio muestra lo que requiere tu atención en todo el programa, las curvas de avance por modalidad y el cruce físico contra financiero. Filtra por modalidad, región o entidad y compara la Agencia (atrasada) con la Asociación (adelantada).",
       ruta: "/dashboard/mel",
     },
     {
@@ -187,7 +187,7 @@ const PASOS: Record<Exclude<PerfilUsuario, "entidad_implementadora">, Paso[]> = 
     },
     {
       titulo: "Lo que ve el Donante",
-      texto: "El semáforo de ejecución y la narrativa por entidad que publicas en la vista del Donante.",
+      texto: "Aquí ves el semáforo de ejecución y escribes la narrativa por entidad que se publica en la vista del Donante.",
       ruta: "/dashboard/mel/semaforo-donante",
     },
   ],
@@ -225,7 +225,7 @@ const PASOS: Record<Exclude<PerfilUsuario, "entidad_implementadora">, Paso[]> = 
     {
       titulo: "Vista del Donante",
       texto:
-        "Arriba, cómo va tu aporte. Después elige una entidad y sigue su camino hasta el objetivo, revisa las metas y los riesgos. Al final están las fichas por entidad. Todo es de solo lectura.",
+        "Arriba ves cómo va tu aporte. Después puedes elegir una entidad para ver a qué objetivo del programa contribuye, y revisar las metas y los riesgos. Al final están las fichas por entidad. Todo es de solo lectura.",
       ruta: "/dashboard/donante",
     },
   ],

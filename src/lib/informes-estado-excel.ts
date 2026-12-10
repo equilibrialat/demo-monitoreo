@@ -256,9 +256,9 @@ const RELLENO_ESTADO: Record<EstadoExcel, string> = {
 };
 
 const LEYENDA: Record<EstadoExcel, string> = {
-  aprobado: "El último peldaño de la ruta lo aprobó o validó.",
-  en_revision: "Un peldaño ya lo pasó y está con el siguiente.",
-  enviado: "Esperando que el primer peldaño lo revise.",
+  aprobado: "El último paso de la ruta le dio la no objeción o lo validó.",
+  en_revision: "Ya pasó un paso de revisión y está en el siguiente.",
+  enviado: "Espera la primera revisión.",
   observado: "Devuelto a la entidad con una observación (ver hoja Observaciones).",
   en_elaboracion: "La entidad guardó al menos un dato del periodo y no lo ha enviado.",
   sin_iniciar: "No hay ningún dato guardado del periodo.",

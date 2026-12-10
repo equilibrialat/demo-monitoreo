@@ -18,7 +18,7 @@ import { todayStamp } from "@/lib/export";
 
 export const Route = createFileRoute("/_authenticated/dashboard/direccion/mecanismos")({
   component: Mecanismos,
-  head: () => ({ meta: [{ title: "Mecanismos A y B — Monitoreo" }] }),
+  head: () => ({ meta: [{ title: "Mecanismos A y B · Monitoreo" }] }),
 });
 
 /**

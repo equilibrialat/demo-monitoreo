@@ -16,7 +16,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/administracion/c
     throw redirect({ to: "/dashboard/administracion" });
   },
   component: Page,
-  head: () => ({ meta: [{ title: "Compromisos vs Gastos — Administración" }] }),
+  head: () => ({ meta: [{ title: "Compromisos vs Gastos · Administración" }] }),
 });
 
 function Page() {

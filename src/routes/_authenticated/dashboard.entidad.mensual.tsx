@@ -43,7 +43,7 @@ import { demoDocxBlob } from "@/lib/demo-renombrar";
 
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/mensual")({
   component: Page,
-  head: () => ({ meta: [{ title: "Reporte mensual técnico — Socio implementador · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Reporte mensual técnico · Socio implementador · Monitoreo demo" }] }),
 });
 
 type Estado = "no_iniciado" | "en_progreso" | "enviado" | "en_revision" | "observado" | "aprobado";
@@ -1197,7 +1197,7 @@ function ReportePanel({
             <div>
               <label className="text-sm font-medium">Resumen ejecutivo<Obligatorio /></label>
               <p className="text-xs italic text-muted-foreground mb-1">
-                Describa los principales logros estratégicos del período y su contribución a los resultados del proyecto. Priorice acciones críticas para la implementación, articulación institucional, sinergias con otras intervenciones, escalamiento y sostenibilidad. Presente la información agrupada por resultados
+                Describe los principales logros estratégicos del período y cómo contribuyen a los resultados del proyecto. Prioriza las acciones más importantes para la implementación, la articulación institucional, las sinergias con otras intervenciones, el escalamiento y la sostenibilidad. Presenta la información agrupada por resultados.
               </p>
               <Textarea
                 rows={5}
@@ -1572,7 +1572,7 @@ function ReportePanel({
           <CardHeader><CardTitle className="text-base">Próximos pasos</CardTitle></CardHeader>
           <CardContent className="space-y-2">
             <p className="text-xs italic text-muted-foreground">
-              Indique las acciones, hitos o decisiones más relevantes previstas para el próximo mes, que contribuyen al logro de resultados.
+              Indica las acciones, hitos o decisiones más relevantes previstas para el próximo mes que contribuyen al logro de resultados.
             </p>
             <Textarea
               rows={5}

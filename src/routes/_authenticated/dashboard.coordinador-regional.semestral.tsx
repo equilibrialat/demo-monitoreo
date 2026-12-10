@@ -3,7 +3,7 @@ import { BandejaSemestralAnual } from "@/components/bandeja-semestral-anual";
 
 export const Route = createFileRoute("/_authenticated/dashboard/coordinador-regional/semestral")({
   component: Page,
-  head: () => ({ meta: [{ title: "No objeción · Semestral y anual — Monitoreo" }] }),
+  head: () => ({ meta: [{ title: "No objeción · Semestral y anual · Monitoreo" }] }),
 });
 
 // FE-C3: cadenas semestral y anual Mec B (P75): CORE → cadenas → MEL →

@@ -49,7 +49,7 @@ function Page() {
           <Database className="h-5 w-5" /> Datos de demostración
         </h1>
         <p className="text-sm text-muted-foreground">
-          Carga información referencial para que todos los perfiles puedan navegar el prototipo. Al iniciar la operación real, purga aquí para dejar la base limpia.
+          Carga información de ejemplo para que todos los perfiles puedan recorrer la plataforma. Antes de empezar la operación real, borra aquí esos datos para dejar la base limpia.
         </p>
       </div>
 
@@ -65,7 +65,7 @@ function Page() {
           <CardHeader><CardTitle className="text-sm">Cargar datos de demostración</CardTitle></CardHeader>
           <CardContent className="space-y-3">
             <p className="text-xs text-muted-foreground">
-              Pobla indicadores, trama MEL, presupuesto trimestral, comprobantes adicionales, reasignaciones, alertas, observaciones y desembolsos de ejemplo para el período actual. Idempotente: vuelve a generar el lote desde cero.
+              Carga indicadores, trama MEL, presupuesto trimestral, comprobantes adicionales, reasignaciones, alertas, observaciones y desembolsos de ejemplo para el período actual. Si lo vuelves a usar, el lote se genera de nuevo desde cero, sin duplicar.
             </p>
             <Button onClick={() => seedMut.mutate()} disabled={seedMut.isPending}>
               {seedMut.isPending ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Database className="h-4 w-4 mr-2" />}

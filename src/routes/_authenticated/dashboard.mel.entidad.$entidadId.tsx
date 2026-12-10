@@ -3,7 +3,7 @@ import { MelEntidadShell } from "@/components/mel-entidad-shell";
 
 export const Route = createFileRoute("/_authenticated/dashboard/mel/entidad/$entidadId")({
   component: Layout,
-  head: () => ({ meta: [{ title: "Entidad (lectura) — Monitoreo · Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Entidad (lectura) · Monitoreo · Monitoreo demo" }] }),
 });
 
 // Ruta padre = layout: renderiza el shell de solo lectura (encabezado + pestaña

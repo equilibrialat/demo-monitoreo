@@ -162,7 +162,7 @@ export function Page() {
         <h1 className="text-2xl font-bold">Reasignaciones</h1>
         <p className="text-sm text-muted-foreground">
           {visa
-            ? `Arriba, las solicitudes que esperan tu visto (${perfilLabel(perfil)}). Abajo, toda la actividad de reasignaciones del año, incluidas las que no pasan por tu peldaño.`
+            ? `Arriba, las solicitudes que esperan tu visto (${perfilLabel(perfil)}). Abajo, toda la actividad de reasignaciones del año, incluidas las que no pasan por tu revisión.`
             : `Toda la actividad de reasignaciones del año, en lectura. ${perfilLabel(perfil)} no da visto a las reasignaciones.`}
         </p>
       </div>
@@ -536,7 +536,7 @@ export function AccionPasoDialog({
   const approvalLabel = etiquetaVisto(paso);
   const approvalDescription = paso?.es_paso_final
     ? `Al ${approvalLabel === "Visar" ? "visar" : "dar la no objeción"}, por ser el paso final, la solicitud se aplica al presupuesto vigente automáticamente. Comentario opcional.`
-    : "Al visar, el peldaño queda visado y la solicitud pasa al siguiente peldaño de la cadena. Comentario opcional.";
+    : "Al visar, la solicitud pasa al siguiente paso de la cadena. El comentario es opcional.";
   const rejectLabel = "Observar";
   const rejectDescription =
     "Observar devuelve la solicitud a la entidad para que la corrija y la reenvíe. El comentario es obligatorio y queda visible para el solicitante.";
@@ -986,7 +986,7 @@ function Detalle({ id, mode }: { id: string; mode: "inbox" | "observer" }) {
             <div className="flex-1">
               <div className="font-semibold">No Objeción SECO pendiente</div>
               <div>
-                No se puede visar el peldaño final hasta marcar la No Objeción SECO como recibida.
+                No se puede visar el último paso hasta marcar la No Objeción SECO como recibida.
               </div>
             </div>
             {usuario?.perfil === "responsable_administracion" && (
@@ -1141,7 +1141,7 @@ function Detalle({ id, mode }: { id: string; mode: "inbox" | "observer" }) {
       {miPaso && (
         <section className="rounded-lg border p-4">
           <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide">
-            Mi acción (peldaño #{miPaso.orden})
+            Mi acción (paso {miPaso.orden})
           </h3>
           <div className="flex flex-wrap gap-2">
             <Button onClick={() => setAccion("visar")} disabled={!!miPaso.bloqueado_por_seco}>

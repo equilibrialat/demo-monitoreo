@@ -52,7 +52,7 @@ const PASOS: { n: number; titulo: string; que: string; llena: string; revisa: st
     titulo: "Ver",
     que: "Marco lógico, tablero de control y fortalecimiento de capacidades, en solo lectura.",
     llena: "Nadie, se lee",
-    revisa: "Lo ven todos; el Donante, solo lo marcado",
+    revisa: "Lo ven todos los perfiles; el Donante ve solo lo marcado",
     tipos: ["Fichas", "Gráficas"],
     url: "/dashboard/indicadores",
   },
@@ -76,9 +76,9 @@ function Page() {
         <p className="text-xs font-semibold uppercase tracking-wide text-primary">Indicadores · antes de empezar</p>
         <h1 className="text-3xl font-semibold text-[#022f2e]">Cómo funciona Indicadores</h1>
         <p className="max-w-3xl text-[15px] leading-relaxed text-muted-foreground">
-          Aquí conviven dos cosas distintas. Los <b className="text-foreground">indicadores del programa</b> pasan por cuatro
-          pasos y Monitoreo los cierra. La <b className="text-foreground">ejecución de las iniciativas</b> no pasa por esos pasos:
-          se arma sola con lo que las entidades ya reportan en sus informes.
+          Esta sección reúne dos cosas distintas. Los <b className="text-foreground">indicadores del programa</b> pasan por cuatro
+          pasos y Monitoreo los cierra. La <b className="text-foreground">ejecución de las iniciativas</b> no pasa por esos pasos,
+          porque se arma sola con lo que las entidades ya reportan en sus informes.
         </p>
       </header>
 
@@ -95,14 +95,14 @@ function Page() {
           <p className="text-xs font-bold uppercase tracking-wide text-acompana">Grupo 2</p>
           <h2 className="text-xl font-semibold text-[#0b2a45]">Ejecución de las iniciativas</h2>
           <p className="text-sm leading-relaxed text-slate-800">
-            Indicadores propios de cada iniciativa y avance físico-financiero. Nadie los llena aquí: se leen de la
-            planificación, el gasto y los reportes semestral y anual.
+            Indicadores propios de cada iniciativa y avance físico-financiero. Se leen de la planificación, el
+            gasto y los reportes semestral y anual, así que no se llenan en esta sección.
           </p>
         </div>
       </div>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-semibold text-[#022f2e]">Grupo 1 · El camino de un número, en cuatro pasos</h2>
+        <h2 className="text-xl font-semibold text-[#022f2e]">Grupo 1 · Cómo se obtiene el valor de un indicador, en cuatro pasos</h2>
         <div className="grid gap-3 lg:grid-cols-5">
           <div className="space-y-2 rounded-xl border border-dashed border-slate-400 bg-slate-50 p-4">
             <p className="text-xs font-bold uppercase text-slate-600">De dónde llega</p>

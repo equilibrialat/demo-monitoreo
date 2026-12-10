@@ -109,7 +109,7 @@ export function EnCamino({
       <div className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-muted-foreground">
         <Clock3 className="h-3.5 w-3.5" /> {titulo} ({filas.length})
       </div>
-      <p className="text-[11px] text-muted-foreground">Enviados que todavía están en otro peldaño. Solo lectura.</p>
+      <p className="text-[11px] text-muted-foreground">Enviados que todavía están en otro paso de revisión. Solo lectura.</p>
       <ul className="space-y-1 text-xs">
         {filas.map((p) => (
           <li key={p.paso_id} className="rounded border border-border/60 px-2 py-1">

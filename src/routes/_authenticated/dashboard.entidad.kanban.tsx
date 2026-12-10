@@ -7,7 +7,7 @@ import { TableroProductos } from "@/components/tablero-productos";
 export const Route = createFileRoute("/_authenticated/dashboard/entidad/kanban")({
   component: Page,
   head: () => ({
-    meta: [{ title: "Tablero de productos — Socio implementador · Monitoreo demo" }],
+    meta: [{ title: "Tablero de productos · Socio implementador · Monitoreo demo" }],
   }),
 });
 

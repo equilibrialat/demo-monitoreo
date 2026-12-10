@@ -24,7 +24,7 @@ import {
 
 export const Route = createFileRoute("/_authenticated/dashboard/donante/")({
   component: VistaSecoRuta,
-  head: () => ({ meta: [{ title: "Vista SECO — Monitoreo demo" }] }),
+  head: () => ({ meta: [{ title: "Vista SECO · Monitoreo demo" }] }),
 });
 
 // S6·2b · El <IdiomaProvider> ya NO vive acá: subió a

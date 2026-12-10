@@ -5,7 +5,7 @@ import { HistorialReportes } from "@/components/historial-reportes";
 // v_reporte_traza), no desde avance_operativo. Alcance: todas las entidades.
 export const Route = createFileRoute("/_authenticated/dashboard/mel/historial")({
   component: Page,
-  head: () => ({ meta: [{ title: "Historial — Monitoreo" }] }),
+  head: () => ({ meta: [{ title: "Historial · Monitoreo" }] }),
 });
 
 function Page() {

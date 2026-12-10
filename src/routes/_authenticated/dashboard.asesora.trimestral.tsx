@@ -9,7 +9,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/asesora/trimestr
     entidad: typeof s.entidad === "string" && s.entidad ? s.entidad : undefined,
   }),
   component: Comp,
-  head: () => ({ meta: [{ title: "No objeción · Trimestral técnico — Monitoreo" }] }),
+  head: () => ({ meta: [{ title: "No objeción · Trimestral técnico · Monitoreo" }] }),
 });
 
 function Comp() {

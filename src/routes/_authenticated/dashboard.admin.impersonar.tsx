@@ -52,7 +52,7 @@ function Page() {
     <div className="space-y-4">
       <div>
         <h1 className="text-2xl font-bold">Ver como… (Impersonar)</h1>
-        <p className="text-sm text-muted-foreground">Genera un magic link para iniciar sesión como otro usuario. Toda acción queda registrada.</p>
+        <p className="text-sm text-muted-foreground">Genera un enlace de acceso para entrar como otro usuario. Cada acción queda registrada.</p>
       </div>
 
       <Card><CardContent className="p-4 space-y-3">

@@ -60,7 +60,7 @@ export function ConsultaPorEstado({
       </div>
       <MelPeriodConsolidated
         title={tipo === "mensual" ? "Reportes mensuales" : "Informes trimestrales técnicos"}
-        subtitle={`Mecanismo ${mecanismo} · estado y etapa por entidad (motor de no objeción)`}
+        subtitle={`Mecanismo ${mecanismo} · estado y etapa por entidad en el flujo de no objeción`}
         periodo={tipo === "mensual" ? mes : trim}
         mecanismo={mecanismo}
         showEntityDrilldown
